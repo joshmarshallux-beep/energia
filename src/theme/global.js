@@ -74,6 +74,48 @@ export const global = {
     red900: '#7F1D1D',
   },
 
+  /**
+   * ENERGIA PALETTE — named to match the Energia Figma library
+   * ("Primitive: Colour"), so `primary/pink/pink-02` in Figma is
+   * `global.primary.pink['pink-02']` here and `--global-primary-pink-pink-02`
+   * in CSS. Keep these names in step with the library.
+   */
+  primary: {
+    pink: {
+      'pink-01': '#A6255F',
+      'pink-02': '#E10078',
+    },
+    primary2: {
+      'primary2-600': '#D44385',
+    },
+    blue: {
+      'blue-02': '#0F2B5A',
+      'blue-03': '#1A438D',
+      'blue-04': '#2560A5',
+    },
+    mono: {
+      white: '#FFFFFF',
+    },
+  },
+
+  neutral: {
+    'neutral-300': '#CBD5E1',
+    'neutral-500': '#64748B',
+  },
+
+  /**
+   * ENERGIA TYPOGRAPHY — Figma "Typography Tokens". The family resolves to the
+   * Roboto face loaded with next/font in app/layout.js (exposed as
+   * --font-roboto); Figma stores the plain family name "Roboto".
+   */
+  font: {
+    'fontFamily-main': "var(--font-roboto), Roboto, system-ui, sans-serif",
+  },
+
+  fontWeight: {
+    'fontWeight-bold': 700, // "Bold" in Figma
+  },
+
   // Alpha values used for overlays and translucent states
   alphas: {
     overlayLight: 'rgba(9, 9, 11, 0.45)',

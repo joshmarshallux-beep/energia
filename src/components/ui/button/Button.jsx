@@ -1,6 +1,5 @@
 'use client';
 
-import Spinner from '@/components/ui/spinner';
 import { useInteractiveMotion } from '@/hooks/useInteractiveMotion';
 import { cx } from '@/lib/cx';
 import ButtonLabelWave from './ButtonLabelWave';
@@ -12,7 +11,8 @@ import styles from './Button.module.scss';
  * @param {'primary'|'secondary'|'tertiary'|'ghost'|'danger'} variant
  * @param {'sm'|'md'|'lg'} size
  * @param {boolean} fullWidth - stretch to the width of the container
- * @param {boolean} loading   - swaps the leading icon for a spinner and blocks input
+ * @param {boolean} loading   - replaces label and icons with three dots and blocks input
+ *                              (the label stays available to screen readers)
  * @param {boolean} iconOnly  - square button, `children` should then be an icon
  * @param {React.ReactNode} iconLeft
  * @param {React.ReactNode} iconRight
@@ -42,8 +42,6 @@ export default function Button({
     disabled: isInert,
   });
 
-  const spinnerSize = size === 'lg' ? 'md' : 'sm';
-
   return (
     <button
       ref={ref}
@@ -60,15 +58,26 @@ export default function Button({
       {...handlers}
       {...props}
     >
-      <span className={styles.label} data-motion-label>
-        {loading ? <Spinner size={spinnerSize} label="" /> : iconLeft}
-        {typeof children === 'string' && !isInert ? (
-          <ButtonLabelWave text={children} hostRef={ref} />
-        ) : (
-          children
-        )}
-        {!loading && iconRight}
-      </span>
+      {loading ? (
+        <span className={styles.label}>
+          <span className={styles.dots} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className={styles.labelText}>{children}</span>
+        </span>
+      ) : (
+        <span className={styles.label} data-motion-label>
+          {iconLeft}
+          {typeof children === 'string' && !isInert ? (
+            <ButtonLabelWave text={children} hostRef={ref} />
+          ) : (
+            children
+          )}
+          {iconRight}
+        </span>
+      )}
     </button>
   );
 }

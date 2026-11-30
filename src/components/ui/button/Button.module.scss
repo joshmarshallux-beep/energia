@@ -1,12 +1,20 @@
 @use '../../../theme/mixins' as *;
 
+/*
+ * Energia button. Size comes from padding, as in the Energia Figma library;
+ * the 1px border sits inside that padding so solid and outline buttons share
+ * one box (Standard = 51px tall).
+ */
+
 .root {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--components-button-fontFamily);
   font-weight: var(--components-button-fontWeight);
-  line-height: 1;
+  line-height: var(--components-button-lineHeight);
+  letter-spacing: var(--components-button-letterSpacing);
   white-space: nowrap;
   border-radius: var(--components-button-radius);
   border: var(--components-button-borderWidth) solid transparent;
@@ -14,12 +22,25 @@
   user-select: none;
   @include hover-transition;
 
+  // 2px focus colour, 4px clear of the button
   &:focus-visible {
-    @include focus-ring-only;
+    outline: var(--components-button-focus-width) solid var(--semantic-focus-focus);
+    outline-offset: var(--components-button-focus-offset);
   }
 
   &:disabled {
-    @include disabled-state;
+    cursor: not-allowed;
+  }
+
+  // Loading is inert too, but keeps its variant colour; only true disabled goes grey
+  &:disabled:not([aria-busy='true']) {
+    background: var(--semantic-button-button-disabled);
+    border-color: var(--semantic-button-button-disabled);
+    color: var(--semantic-button-button-disabled-text);
+  }
+
+  &[aria-busy='true'] {
+    cursor: progress;
   }
 
   svg {
@@ -27,89 +48,70 @@
   }
 }
 
-.sm {
-  height: var(--components-button-sizes-sm-height);
-  padding: 0 var(--components-button-sizes-sm-paddingX);
-  font-size: var(--components-button-sizes-sm-fontSize);
+@mixin size($s) {
+  min-height: var(--components-button-sizes-#{$s}-height);
+  padding: calc(var(--components-button-sizes-#{$s}-paddingY) - var(--components-button-borderWidth))
+    calc(var(--components-button-sizes-#{$s}-paddingX) - var(--components-button-borderWidth));
+  font-size: var(--components-button-sizes-#{$s}-fontSize);
 
   svg {
-    width: var(--components-button-sizes-sm-iconSize);
-    height: var(--components-button-sizes-sm-iconSize);
+    width: var(--components-button-sizes-#{$s}-iconSize);
+    height: var(--components-button-sizes-#{$s}-iconSize);
+  }
+
+  &.iconOnly {
+    width: var(--components-button-sizes-#{$s}-height);
+    height: var(--components-button-sizes-#{$s}-height);
   }
 }
 
-.md {
-  height: var(--components-button-sizes-md-height);
-  padding: 0 var(--components-button-sizes-md-paddingX);
-  font-size: var(--components-button-sizes-md-fontSize);
-
-  svg {
-    width: var(--components-button-sizes-md-iconSize);
-    height: var(--components-button-sizes-md-iconSize);
-  }
-}
-
-.lg {
-  height: var(--components-button-sizes-lg-height);
-  padding: 0 var(--components-button-sizes-lg-paddingX);
-  font-size: var(--components-button-sizes-lg-fontSize);
-
-  svg {
-    width: var(--components-button-sizes-lg-iconSize);
-    height: var(--components-button-sizes-lg-iconSize);
-  }
-}
+.sm { @include size(sm); }
+.md { @include size(md); }
+.lg { @include size(lg); }
 
 .iconOnly {
   padding: 0;
 }
 
-.sm.iconOnly { width: var(--components-button-sizes-sm-height); }
-.md.iconOnly { width: var(--components-button-sizes-md-height); }
-.lg.iconOnly { width: var(--components-button-sizes-lg-height); }
-
 .fullWidth { width: 100%; }
 
-.primary {
-  background: var(--semantic-colors-accent-default);
-  color: var(--semantic-colors-accent-onAccent);
-  border-color: var(--semantic-colors-accent-default);
+// Solid Energia fills: default → hover → pressed. Loading shows the hover fill.
+@mixin solid($role) {
+  background: var(--semantic-button-button-#{$role});
+  border-color: var(--semantic-button-button-#{$role});
+  color: var(--semantic-text-text-on-colour);
 
-  &:hover:not(:disabled) {
-    background: var(--semantic-colors-accent-hover);
-    border-color: var(--semantic-colors-accent-hover);
+  &:hover:not(:disabled),
+  &[aria-busy='true'] {
+    background: var(--semantic-button-button-#{$role}-hover);
+    border-color: var(--semantic-button-button-#{$role}-hover);
   }
 
   &:active:not(:disabled) {
-    background: var(--semantic-colors-accent-active);
-    border-color: var(--semantic-colors-accent-active);
+    background: var(--semantic-button-button-#{$role}-pressed);
+    border-color: var(--semantic-button-button-#{$role}-pressed);
   }
 }
 
-.secondary {
-  background: var(--semantic-colors-background-raised);
-  color: var(--semantic-colors-text-primary);
-  border-color: var(--semantic-colors-border-default);
+.primary { @include solid(primary); }
+.secondary { @include solid(secondary); }
 
-  @include hover-border;
-
-  &:active:not(:disabled) {
-    background: var(--semantic-colors-background-sunken);
-  }
-}
-
+// Outline that fills on hover
 .tertiary {
-  background: var(--semantic-colors-accent-subtle);
-  color: var(--semantic-colors-accent-text);
-  border-color: transparent;
+  background: transparent;
+  color: var(--semantic-button-button-tertiary);
+  border-color: var(--semantic-button-button-tertiary);
 
   &:hover:not(:disabled) {
-    background: var(--semantic-colors-accent-muted);
+    background: var(--semantic-button-button-tertiary-hover);
+    border-color: var(--semantic-button-button-tertiary-hover);
+    color: var(--semantic-text-text-on-colour);
   }
 
   &:active:not(:disabled) {
-    background: var(--semantic-colors-accent-muted);
-    color: var(--semantic-colors-accent-active);
+    background: var(--semantic-button-button-tertiary-pressed);
+    border-color: var(--semantic-button-button-tertiary-pressed);
+    color: var(--semantic-text-text-on-colour);
   }
 }
 
@@ -130,7 +132,8 @@
   color: var(--semantic-colors-feedback-danger-onSolid);
   border-color: var(--semantic-colors-feedback-danger-solid);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled),
+  &[aria-busy='true'] {
     background: var(--semantic-colors-feedback-danger-solidHover);
     border-color: var(--semantic-colors-feedback-danger-solidHover);
   }
@@ -157,4 +160,31 @@
 
 .labelText {
   @include visually-hidden;
+}
+
+// Loading: three dots in the label colour, replacing label and icons
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--components-button-loading-gap);
+
+  span {
+    width: var(--components-button-loading-dotSize);
+    height: var(--components-button-loading-dotSize);
+    border-radius: var(--global-radii-full);
+    background: currentColor;
+    animation: dot-pulse 1s ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: 0.15s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span { animation: none; }
+  }
+}
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { opacity: 1; }
+  40% { opacity: 0.4; }
 }
