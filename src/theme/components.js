@@ -60,30 +60,49 @@ export function createComponents(semantic) {
   return {
     field,
 
+    /**
+     * Energia button: size comes from padding (Small = sm, Standard = md),
+     * `height` is the resulting box, used as a floor and for iconOnly.
+     */
     button: {
-      radius: global.radii.md,
+      radius: global.radii.sm,
       borderWidth: global.borderWidths.thin,
-      fontWeight: global.fontWeights.semibold,
+      fontFamily: global.font['fontFamily-main'],
+      fontWeight: global.fontWeight['fontWeight-bold'],
+      lineHeight: global.lineHeights.tight,
+      letterSpacing: '-0.01em',
       gap: global.spacing.sm,
       sizes: {
         sm: {
-          height: global.sizes.control.sm,
-          paddingX: global.spacing.md,
-          fontSize: global.fontSizes.sm,
+          height: '2.6875rem', // 43px
+          paddingX: global.spacing.lg,
+          paddingY: global.spacing.md,
+          fontSize: global.fontSizes.md,
           iconSize: global.sizes.icon.sm,
         },
         md: {
-          height: global.sizes.control.md,
-          paddingX: global.spacing.lg,
-          fontSize: global.fontSizes.sm,
+          height: '3.1875rem', // 51px
+          paddingX: global.spacing.xl,
+          paddingY: global.spacing.lg,
+          fontSize: global.fontSizes.md,
           iconSize: global.sizes.icon.md,
         },
         lg: {
-          height: global.sizes.control.lg,
-          paddingX: global.spacing.xl,
-          fontSize: global.fontSizes.md,
+          height: '3.375rem', // 54px
+          paddingX: global.spacing.xxl,
+          paddingY: global.spacing.lg,
+          fontSize: global.fontSizes.lg,
           iconSize: global.sizes.icon.lg,
         },
+      },
+      focus: {
+        offset: global.spacing.xs,
+        width: global.borderWidths.thick,
+        radius: global.radii.md,
+      },
+      loading: {
+        dotSize: '0.5rem',
+        gap: '0.375rem',
       },
     },
 

@@ -37,7 +37,7 @@ for (const [name, value] of darkSemantic) {
   if (lightSemantic.get(name) !== value) darkOnly.set(name, value);
 }
 
-const css = `/* Generated from src/theme. Re-run: node --experimental-default-type=module --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs */\n\n${block(':root', new Map([...globalVars, ...lightSemantic, ...componentVars]))}\n${block('[data-theme="dark"]', darkOnly)}`;
+const css = `/* Generated from src/theme. Re-run: node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs */\n\n${block(':root', new Map([...globalVars, ...lightSemantic, ...componentVars]))}\n${block('[data-theme="dark"]', darkOnly)}`;
 
 writeFileSync(new URL('../src/theme/tokens.css', import.meta.url), css);
 console.log(`wrote tokens.css (${globalVars.size} global, ${lightSemantic.size} semantic, ${componentVars.size} component, ${darkOnly.size} dark overrides)`);

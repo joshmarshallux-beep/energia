@@ -83,6 +83,35 @@ const shared = {
     exit: `${cssDurations.press} ${curves.glassIn.css}`,
     travel: `${cssDurations.travel} ${curves.glassInOut.css}`,
   },
+
+  /**
+   * ENERGIA ROLES — named to match the Energia Figma library
+   * (".Semantic: Colours"): `button/button-primary` in Figma is
+   * `--semantic-button-button-primary` in CSS. The library has a single mode,
+   * so these are identical in light and dark.
+   */
+  button: {
+    'button-primary': global.primary.pink['pink-02'],
+    'button-primary-hover': global.primary.primary2['primary2-600'],
+    'button-primary-pressed': global.primary.pink['pink-01'],
+    'button-secondary': global.primary.blue['blue-03'],
+    'button-secondary-hover': global.primary.blue['blue-04'],
+    'button-secondary-pressed': global.primary.blue['blue-02'],
+    'button-tertiary': global.primary.pink['pink-02'],
+    'button-tertiary-hover': global.primary.pink['pink-02'],
+    'button-tertiary-pressed': global.primary.pink['pink-01'],
+    'button-disabled': global.neutral['neutral-300'],
+    'button-disabled-text': global.neutral['neutral-500'],
+  },
+  text: {
+    'text-on-colour': global.primary.mono.white,
+  },
+  icon: {
+    'icon-inverse': global.primary.mono.white,
+  },
+  focus: {
+    focus: global.primary.blue['blue-03'],
+  },
 };
 
 const light = {

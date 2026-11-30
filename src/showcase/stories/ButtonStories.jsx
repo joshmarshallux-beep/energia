@@ -47,7 +47,7 @@ export default function ButtonStories() {
 
       <Story
         title="Sizes"
-        description="Heights come from the shared control scale, so buttons line up with inputs and selects on the same row."
+        description="Energia sizing: height comes from padding. sm is Energia Small (43px), md is Standard (51px), lg steps up to 54px."
       >
         <Row>
           <Button size="sm">Small</Button>
