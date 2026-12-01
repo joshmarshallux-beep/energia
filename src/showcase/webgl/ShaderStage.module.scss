@@ -60,17 +60,17 @@
 }
 
 .name {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-primary);
 }
 
 .description {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-secondary);
 }
 
 .meta {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-muted);
 }

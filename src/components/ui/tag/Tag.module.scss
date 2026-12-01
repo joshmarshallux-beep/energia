@@ -3,8 +3,6 @@
 .root {
   display: inline-flex;
   align-items: center;
-  font-weight: var(--components-tag-fontWeight);
-  line-height: 1;
   white-space: nowrap;
   border-radius: var(--components-tag-radius);
   border: var(--components-tag-borderWidth) solid transparent;
@@ -14,14 +12,16 @@
   gap: var(--components-tag-sizes-sm-gap);
   height: var(--components-tag-sizes-sm-height);
   padding: 0 var(--components-tag-sizes-sm-paddingX);
-  font-size: var(--components-tag-sizes-sm-fontSize);
+  @include text-style(caption);
+  line-height: 1;
 }
 
 .md {
   gap: var(--components-tag-sizes-md-gap);
   height: var(--components-tag-sizes-md-height);
   padding: 0 var(--components-tag-sizes-md-paddingX);
-  font-size: var(--components-tag-sizes-md-fontSize);
+  @include text-style(filter);
+  line-height: 1;
 }
 
 .neutral {

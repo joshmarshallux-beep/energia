@@ -1,31 +1,10 @@
-'use client';
+import theme from './index';
 
-import { useLayoutEffect, useMemo } from 'react';
-import { ThemeModeProvider, useThemeMode } from '@/context/ThemeModeContext';
-import { createTheme } from './index';
-
-function ThemeAttribute() {
-  const { mode } = useThemeMode();
-
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = mode;
-    root.style.colorScheme = mode;
-  }, [mode]);
-
-  return null;
-}
-
+/**
+ * The resolved theme object for JavaScript readers (token stories, shader
+ * tints). There is one colour mode, so this is the same object everywhere;
+ * stylesheets read the identical values from tokens.css.
+ */
 export function useTheme() {
-  const { mode } = useThemeMode();
-  return useMemo(() => createTheme(mode), [mode]);
-}
-
-export default function ThemeProvider({ children, defaultMode = 'light' }) {
-  return (
-    <ThemeModeProvider defaultMode={defaultMode}>
-      <ThemeAttribute />
-      {children}
-    </ThemeModeProvider>
-  );
+  return theme;
 }

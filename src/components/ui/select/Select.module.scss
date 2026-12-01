@@ -91,7 +91,7 @@
   justify-content: space-between;
   gap: var(--global-spacing-sm);
   padding: var(--components-menu-option-paddingY) var(--components-menu-option-paddingX);
-  font-size: var(--components-menu-option-fontSize);
+  @include text-style(body);
   color: var(--semantic-colors-text-primary);
   border-radius: var(--components-menu-option-radius);
   cursor: pointer;
@@ -108,7 +108,7 @@
   &[aria-selected='true'] {
     background: var(--semantic-colors-state-selectedSurface);
     color: var(--semantic-colors-state-selectedText);
-    font-weight: var(--global-fontWeights-medium);
+    font-weight: var(--global-fontWeight-fontWeight-bold);
   }
 
   &[aria-disabled='true'] {
@@ -125,6 +125,6 @@
 
 .empty {
   padding: var(--components-menu-option-paddingY) var(--components-menu-option-paddingX);
-  font-size: var(--components-menu-option-fontSize);
+  @include text-style(body);
   color: var(--semantic-colors-text-muted);
 }

@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { createTheme } from '../src/theme/index.js';
+import { createTheme, textStyleResponsive } from '../src/theme/index.js';
 
 function walk(value, path, out) {
   if (value && typeof value === 'object' && !Array.isArray(value)) {
@@ -18,26 +18,31 @@ function block(selector, entries) {
   return `${selector} {\n${lines.join('\n')}\n}\n`;
 }
 
-const light = createTheme('light');
-const dark = createTheme('dark');
+const theme = createTheme();
 
 const globalVars = new Map();
-walk(light.global, ['global'], globalVars);
+walk(theme.global, ['global'], globalVars);
 
-const lightSemantic = new Map();
-const darkSemantic = new Map();
-walk(light.semantic, ['semantic'], lightSemantic);
-walk(dark.semantic, ['semantic'], darkSemantic);
+const semanticVars = new Map();
+walk(theme.semantic, ['semantic'], semanticVars);
 
 const componentVars = new Map();
-walk(light.components, ['components'], componentVars);
+walk(theme.components, ['components'], componentVars);
 
-const darkOnly = new Map();
-for (const [name, value] of darkSemantic) {
-  if (lightSemantic.get(name) !== value) darkOnly.set(name, value);
-}
+const css = `/* Generated from src/theme. Re-run: node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs */\n\n${block(':root', new Map([...globalVars, ...semanticVars, ...componentVars]))}`;
 
-const css = `/* Generated from src/theme. Re-run: node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs */\n\n${block(':root', new Map([...globalVars, ...lightSemantic, ...componentVars]))}\n${block('[data-theme="dark"]', darkOnly)}`;
+// Text styles that change below a breakpoint. Widest breakpoint first, so a
+// narrower one later in the file wins where both apply.
+const responsive = Object.entries(textStyleResponsive)
+  .sort(([a], [b]) => parseFloat(b) - parseFloat(a))
+  .map(([breakpoint, styles]) => {
+    const vars = new Map();
+    walk(styles, ['semantic', 'textStyle'], vars);
+    return `@media (max-width: ${breakpoint}) {\n${block(':root', vars).replace(/^/gm, '  ').trimEnd()}\n}\n`;
+  })
+  .join('\n');
 
-writeFileSync(new URL('../src/theme/tokens.css', import.meta.url), css);
-console.log(`wrote tokens.css (${globalVars.size} global, ${lightSemantic.size} semantic, ${componentVars.size} component, ${darkOnly.size} dark overrides)`);
+const output = responsive ? `${css}\n${responsive}` : css;
+
+writeFileSync(new URL('../src/theme/tokens.css', import.meta.url), output);
+console.log(`wrote tokens.css (${globalVars.size} global, ${semanticVars.size} semantic, ${componentVars.size} component)`);

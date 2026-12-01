@@ -24,7 +24,7 @@
 }
 
 .overflow {
-  @include typography(caption);
+  @include text-style(caption);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,8 +34,6 @@
   background: var(--semantic-colors-background-subtle);
   border: 2px solid var(--semantic-colors-background-canvas);
   color: var(--semantic-colors-text-muted);
-  font-weight: var(--global-fontWeights-semibold);
-  font-size: var(--global-fontSizes-xs);
   margin-left: -0.5rem;
   position: relative;
   z-index: 0;

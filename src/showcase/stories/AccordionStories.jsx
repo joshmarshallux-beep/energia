@@ -20,7 +20,7 @@ const items = [
     id: 'figma',
     title: 'How does this map to Figma?',
     content:
-      'Each token layer corresponds to a Figma variable collection, and light/dark map to modes on the semantic collection — so the two libraries can stay in sync.',
+      'Each token layer corresponds to a Figma variable collection, so the two libraries can stay in sync.',
   },
   { id: 'disabled', title: 'A disabled section', content: 'Never opens.', disabled: true },
 ];

@@ -7,69 +7,31 @@ import { cssDurations, curves } from './motion';
  * Maps primitives to *roles*. Components must never reach into `global`
  * for a colour — they read a role from here, so one edit re-skins everything.
  *
- * This layer is the equivalent of a "Semantic" variable collection in Figma
- * with two modes: Light and Dark. Both objects below have an identical shape,
- * which is what makes the Figma mode-swap a 1:1 mapping.
+ * This layer is the equivalent of a "Semantic" variable collection in Figma.
+ * The library has one colour mode (light), matching the UAT site.
  *
  * The `state` group is the important one: `state.focusRing` is a single token
  * shared by Input, Select, SearchBar, Button, Checkbox, Tabs and everything
  * else that can receive focus. Change it once, every component follows.
  */
 
-// Mode-independent roles (type scale, motion) — identical in light and dark.
-const shared = {
-  typography: {
-    display: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.xxxl,
-      weight: global.fontWeights.bold,
-      lineHeight: global.lineHeights.tight,
-      letterSpacing: global.letterSpacings.tight,
-    },
-    heading: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.xl,
-      weight: global.fontWeights.semibold,
-      lineHeight: global.lineHeights.snug,
-      letterSpacing: global.letterSpacings.tight,
-    },
-    subheading: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.lg,
-      weight: global.fontWeights.semibold,
-      lineHeight: global.lineHeights.snug,
-      letterSpacing: global.letterSpacings.normal,
-    },
-    body: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.md,
-      weight: global.fontWeights.regular,
-      lineHeight: global.lineHeights.normal,
-      letterSpacing: global.letterSpacings.normal,
-    },
-    label: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.sm,
-      weight: global.fontWeights.medium,
-      lineHeight: global.lineHeights.snug,
-      letterSpacing: global.letterSpacings.normal,
-    },
-    caption: {
-      family: global.fontFamilies.sans,
-      size: global.fontSizes.xs,
-      weight: global.fontWeights.regular,
-      lineHeight: global.lineHeights.snug,
-      letterSpacing: global.letterSpacings.normal,
-    },
-    code: {
-      family: global.fontFamilies.mono,
-      size: global.fontSizes.sm,
-      weight: global.fontWeights.regular,
-      lineHeight: global.lineHeights.normal,
-      letterSpacing: global.letterSpacings.normal,
-    },
-  },
+// Roles shared by the whole library (type, motion and the Energia roles).
+/**
+ * One UAT text style. Family, size and weight alias the Energia primitives;
+ * line height and letter spacing are kept exactly as UAT writes them (a
+ * unitless ratio or px).
+ */
+function textStyle(family, size, weight, lineHeight, letterSpacing = 'normal') {
+  return {
+    family: global.font[`fontFamily-${family}`],
+    size: global.fontSize[`fontSize-${size}`],
+    weight: global.fontWeight[`fontWeight-${weight}`],
+    lineHeight,
+    letterSpacing,
+  };
+}
 
+const shared = {
   /**
    * CSS transition shorthands, built from the same curves GSAP uses.
    * A CSS `transition` written with `motion.fast` and a GSAP tween written
@@ -87,8 +49,7 @@ const shared = {
   /**
    * ENERGIA ROLES — named to match the Energia Figma library
    * (".Semantic: Colours"): `button/button-primary` in Figma is
-   * `--semantic-button-button-primary` in CSS. The library has a single mode,
-   * so these are identical in light and dark.
+   * `--semantic-button-button-primary` in CSS.
    */
   /**
    * BACKGROUNDS AND SURFACES — measured across the One Account UAT pages
@@ -126,6 +87,54 @@ const shared = {
     'surface-card-header': global.primary['off-palette']['blue-grey'],
     'surface-strong': global.neutral['neutral-200'],
     'surface-accent': global.primary['purple-extended']['purple-100'],
+  },
+
+  /**
+   * TEXT STYLES — the One Account UAT type scale, desktop values. Ordered
+   * largest to smallest within each group: display and headings, block
+   * titles, body, then UI text. Each is copied from the UAT rule named in
+   * its comment. Smaller-screen overrides are in `textStyleResponsive`
+   * below and are written into tokens.css inside UAT's own breakpoints.
+   *
+   * Read one in SCSS with `@include text-style(heading-1)`.
+   */
+  textStyle: {
+    // Display and headings (Locator-Bold)
+    display: textStyle('main', 56, 'bold', '66px', '-1.68px'), // .banner-block__header
+    'heading-1': textStyle('main', 42, 'bold', 1.27), // h1
+    'heading-2': textStyle('main', 32, 'bold', 1.28), // h2
+    'heading-3': textStyle('main', 26, 'bold', 1.35), // h3
+    'heading-4': textStyle('main', 24, 'bold', 1.35), // h4
+    'heading-5': textStyle('main', 20, 'bold', 1.38), // h5
+    'heading-6': textStyle('main', 11, 'bold', 1.36), // h6
+    // Titles
+    'title-section': textStyle('main', 32, 'regular', '40px', '-0.96px'), // .mini-card-listing-block__title
+    'alert-title': textStyle('main', 22, 'bold', '28px', '0px'), // .alert__title (UAT: Locator-Regular, bold)
+    'title-modal': textStyle('body', 24, 'bold', '36px'), // .modal-title
+    'title-card': textStyle('body', 20, 'bold', '32px', '-0.2px'), // .mini-card-block__title
+    'title-card-header': textStyle('body', 18, 'bold', 1.29), // .card .card-header .card-title
+    // Body (Nunito)
+    'body-large': textStyle('body', 20, 'regular', 1.36), // .text-large
+    'body-paragraph': textStyle('body', 18, 'regular', 1.33), // .paragraph
+    body: textStyle('body', 16, 'regular', 1.5), // body
+    'body-small': textStyle('body', 14, 'regular', 1.5), // .text-small
+    'alert-body': textStyle('body', 14, 'regular', '20px', '0px'), // .alert__description
+    // Forms (Nunito)
+    label: textStyle('body', 16, 'bold', 1.2), // .form__input-wrapper label
+    input: textStyle('body', 15, 'bold', '22px'), // .base-form .input
+    option: textStyle('body', 16, 'bold', 1.5), // .radio--custom label (body size, bold)
+    error: textStyle('body', 14, 'bold', 1.38), // .field-validation-error
+    // Navigation and controls (Nunito)
+    nav: textStyle('body', 16, 'bold', 1.2), // header and drawer nav links
+    tab: textStyle('body', 18, 'bold', '27px'), // .swipe-tab (dashboard tabs)
+    accordion: textStyle('body', 18, 'bold', 1.5), // .accordion .panel-header label
+    button: textStyle('body', 16, 'bold', '20px'), // .btn
+    'button-small': textStyle('body', 14, 'bold', '20px'), // small .btn (View)
+    filter: textStyle('body', 14, 'bold', '19.2px', '-0.14px'), // .filter--primary / --white (year chips)
+    link: textStyle('body', 15, 'regular', 1.27), // .hyper-link (footer links)
+    breadcrumb: textStyle('body', 14, 'regular', 1.4), // .breadcrumbs
+    'table-header': textStyle('body', 14, 'bold', 1.2, '-0.14px'), // .table th
+    caption: textStyle('body', 11, 'bold', '14px'), // .nav-link__title (mobile bottom nav)
   },
 
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
@@ -381,135 +390,38 @@ const light = {
     },
   },
 
-  shadows: global.shadows.light,
+  shadows: global.shadows,
 };
 
-const dark = {
-  ...shared,
+/** The semantic layer. Consumed by createTheme() in index.js. */
+export const semantic = light;
 
-  colors: {
-    background: {
-      canvas: global.colors.neutral950,
-      subtle: global.colors.neutral900,
-      sunken: global.colors.black,
-      raised: global.colors.neutral900,
-      overlay: global.colors.neutral800,
-      inverse: global.colors.neutral0,
-      scrim: global.alphas.overlayDark,
-    },
-
-    text: {
-      primary: global.colors.neutral50,
-      secondary: global.colors.neutral300,
-      muted: global.colors.neutral400,
-      placeholder: global.colors.neutral500,
-      disabled: global.colors.neutral600,
-      inverse: global.colors.neutral900,
-      onAccent: global.colors.neutral0,
-      link: global.colors.neutral200,
-    },
-
-    border: {
-      subtle: global.colors.neutral800,
-      default: global.colors.neutral700,
-      strong: global.colors.neutral600,
-      inverse: global.colors.neutral300,
-    },
-
-    accent: {
-      subtle: global.alphas.whiteSubtle,
-      muted: global.alphas.whiteMuted,
-      border: global.colors.neutral600,
-      default: global.colors.neutral0,
-      hover: global.colors.neutral200,
-      active: global.colors.neutral300,
-      text: global.colors.neutral200,
-      onAccent: global.colors.neutral950,
-    },
-
-    feedback: {
-      info: {
-        surface: 'rgba(255, 255, 255, 0.08)',
-        border: 'rgba(255, 255, 255, 0.20)',
-        text: global.colors.neutral300,
-        solid: global.colors.neutral300,
-        onSolid: global.colors.neutral950,
-      },
-      success: {
-        surface: 'rgba(16, 185, 129, 0.14)',
-        border: 'rgba(16, 185, 129, 0.32)',
-        text: global.colors.green400,
-        solid: global.colors.green500,
-        onSolid: global.colors.neutral950,
-      },
-      warning: {
-        surface: 'rgba(245, 158, 11, 0.14)',
-        border: 'rgba(245, 158, 11, 0.32)',
-        text: global.colors.amber400,
-        solid: global.colors.amber500,
-        onSolid: global.colors.neutral950,
-      },
-      danger: {
-        surface: 'rgba(239, 68, 68, 0.14)',
-        border: 'rgba(239, 68, 68, 0.32)',
-        text: global.colors.red400,
-        solid: global.colors.red500,
-        solidHover: global.colors.red600,
-        solidActive: global.colors.red700,
-        onSolid: global.colors.neutral0,
-      },
-      neutral: {
-        surface: global.colors.neutral800,
-        border: global.colors.neutral700,
-        text: global.colors.neutral300,
-        solid: global.colors.neutral600,
-        onSolid: global.colors.neutral0,
-      },
-    },
-
-    state: {
-      hoverSurface: global.alphas.hoverDark,
-      activeSurface: global.alphas.activeDark,
-      hoverBorder: global.colors.neutral600,
-
-      focusBorder: global.colors.neutral300,
-      focusRing: global.alphas.brandRingDark,
-
-      selectedSurface: 'rgba(255, 255, 255, 0.12)',
-      selectedBorder: global.colors.neutral300,
-      selectedText: global.colors.neutral100,
-
-      errorBorder: global.colors.red400,
-      errorRing: global.alphas.dangerRingDark,
-      errorText: global.colors.red400,
-
-      disabledSurface: global.colors.neutral800,
-      disabledBorder: global.colors.neutral800,
-      disabledText: global.colors.neutral600,
-    },
-
-    glass: {
-      surface: 'rgba(24, 24, 27, 0.64)',
-      surfaceStrong: 'rgba(24, 24, 27, 0.86)',
-      highlight: 'rgba(255, 255, 255, 0.12)',
-      shade: 'rgba(0, 0, 0, 0.35)',
-    },
-
-    /* Brighter on dark, where the fringe has to survive a low-luminance
-       backdrop. Pushed to full vivid so the prismatic ring pops. */
-    dispersion: {
-      cyan: 'rgba(34, 211, 238, 0.90)',
-      violet: 'rgba(167, 139, 250, 0.88)',
-      amber: 'rgba(250, 204, 21, 0.78)',
-      rose: 'rgba(244, 114, 182, 0.82)',
-      sheen: 'rgba(255, 255, 255, 0.40)',
-    },
+/**
+ * Smaller-screen overrides for `textStyle`, keyed by UAT breakpoint. Only the
+ * properties UAT changes are listed. emit-tokens writes each set into
+ * tokens.css as `@media (max-width: <breakpoint>)`, so a component using
+ * `text-style()` resizes without a media query of its own.
+ *
+ * Headings and .paragraph step down below 1025px; the display, block titles,
+ * .text-large and body step down below 1200px.
+ */
+export const textStyleResponsive = {
+  [global.breakpoint['breakpoint-xl']]: {
+    display: { size: global.fontSize['fontSize-42'], lineHeight: '50px', letterSpacing: '-1.26px' },
+    'title-section': { size: global.fontSize['fontSize-24'], lineHeight: '30px', letterSpacing: '-0.72px' },
+    'title-card': { size: global.fontSize['fontSize-16'], lineHeight: '24px', letterSpacing: '-0.16px' },
+    'body-large': { size: global.fontSize['fontSize-16'] },
+    body: { size: global.fontSize['fontSize-18'] },
+    // .radio--custom label inherits the body size.
+    option: { size: global.fontSize['fontSize-18'] },
   },
-
-  shadows: global.shadows.dark,
+  [global.breakpoint['breakpoint-lg']]: {
+    'heading-1': { size: global.fontSize['fontSize-28'], lineHeight: 1.29 },
+    'heading-2': { size: global.fontSize['fontSize-22'], lineHeight: 1.27 },
+    'heading-3': { size: global.fontSize['fontSize-18'] },
+    'heading-4': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
+    'heading-5': { size: global.fontSize['fontSize-14'] },
+    'body-paragraph': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
+    accordion: { size: global.fontSize['fontSize-16'] },
+  },
 };
-
-/** Both modes, shaped identically. Consumed by createTheme() in index.js. */
-export const semantic = { light, dark };
-
-export const themeModes = ['light', 'dark'];

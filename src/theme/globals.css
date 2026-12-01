@@ -25,9 +25,11 @@ body {
   flex-direction: column;
   color: var(--semantic-colors-text-primary);
   background: var(--semantic-colors-background-canvas);
-  font-family: var(--semantic-typography-body-family);
-  font-size: var(--semantic-typography-body-size);
-  line-height: var(--semantic-typography-body-lineHeight);
+  font-family: var(--semantic-textStyle-body-family);
+  font-size: var(--semantic-textStyle-body-size);
+  font-weight: var(--semantic-textStyle-body-weight);
+  line-height: var(--semantic-textStyle-body-lineHeight);
+  letter-spacing: var(--semantic-textStyle-body-letterSpacing);
   transition:
     background var(--semantic-motion-base),
     color var(--semantic-motion-base);

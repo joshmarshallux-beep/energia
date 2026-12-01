@@ -51,9 +51,7 @@
   top: var(--global-spacing-xl);
   left: 50%;
   transform: translateX(-50%);
-  @include typography(caption);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
+  @include text-style(caption);
   color: var(--semantic-colors-text-muted);
 }
 
@@ -91,8 +89,8 @@
 }
 
 .controlLabel {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-muted);
   white-space: nowrap;
 }
@@ -107,8 +105,8 @@
 
 .segmentedOption {
   padding: var(--global-spacing-xs) var(--global-spacing-sm);
-  font-family: var(--global-fontFamilies-mono);
-  font-size: var(--global-fontSizes-xs);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   line-height: 1;
   white-space: nowrap;
   border: none;
@@ -140,7 +138,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--global-spacing-xs);
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-muted);
   white-space: nowrap;
 }
@@ -154,20 +152,17 @@
 }
 
 .eyebrow {
-  @include typography(caption);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
+  @include text-style(caption);
   color: var(--semantic-colors-accent-text);
 }
 
 .pageTitle {
-  @include typography(display);
-  font-size: var(--global-fontSizes-xxl);
+  @include text-style(heading-1);
   color: var(--semantic-colors-text-primary);
 }
 
 .pageSummary {
-  @include typography(body);
+  @include text-style(body);
   max-width: 48rem;
   color: var(--semantic-colors-text-secondary);
 }
@@ -192,13 +187,12 @@
 }
 
 .storyTitle {
-  @include typography(subheading);
-  font-size: var(--global-fontSizes-md);
+  @include text-style(heading-5);
   color: var(--semantic-colors-text-primary);
 }
 
 .storyDescription {
-  @include typography(caption);
+  @include text-style(body-small);
   max-width: 48rem;
   color: var(--semantic-colors-text-muted);
 }
@@ -288,18 +282,18 @@
 }
 
 .stateName {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-muted);
 
   code {
-    font-family: var(--global-fontFamilies-mono);
-    font-size: var(--global-fontSizes-xs);
+    @include text-style(body-small);
+    font-family: var(--global-font-fontFamily-mono);
     color: var(--semantic-colors-accent-text);
   }
 }
 
 .hint {
-  @include typography(caption);
+  @include text-style(body-small);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -310,8 +304,8 @@
   color: var(--semantic-colors-text-muted);
 
   kbd {
-    font-family: var(--global-fontFamilies-mono);
-    font-size: var(--global-fontSizes-xs);
+    @include text-style(body-small);
+    font-family: var(--global-font-fontFamily-mono);
     padding: 0.125rem 0.375rem;
     background: var(--semantic-colors-background-raised);
     border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-default);
@@ -329,7 +323,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--global-fontSizes-sm);
+  @include text-style(body-small);
 
   th,
   td {
@@ -344,9 +338,7 @@
   }
 
   th {
-    @include typography(caption);
-    text-transform: uppercase;
-    letter-spacing: var(--global-letterSpacings-wide);
+    @include text-style(caption);
     color: var(--semantic-colors-text-muted);
     background: var(--semantic-colors-background-subtle);
     white-space: nowrap;
@@ -358,22 +350,22 @@
 }
 
 .propName {
-  font-family: var(--global-fontFamilies-mono);
-  font-size: var(--global-fontSizes-xs);
-  font-weight: var(--global-fontWeights-semibold);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
+  font-weight: var(--global-fontWeight-fontWeight-bold);
   color: var(--semantic-colors-text-primary);
   white-space: nowrap;
 }
 
 .propType {
-  font-family: var(--global-fontFamilies-mono);
-  font-size: var(--global-fontSizes-xs);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-accent-text);
 }
 
 .propDefault {
-  font-family: var(--global-fontFamilies-mono);
-  font-size: var(--global-fontSizes-xs);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-muted);
   white-space: nowrap;
 }

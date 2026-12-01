@@ -14,10 +14,7 @@
 /* Energia label/label-m-bold. The library keeps the label colour when the
    field is disabled, so .disabled only changes the cursor. */
 .label {
-  font-family: var(--components-field-label-fontFamily);
-  font-size: var(--components-field-label-fontSize);
-  font-weight: var(--components-field-label-fontWeight);
-  line-height: var(--components-field-label-lineHeight);
+  @include text-style(label);
   color: var(--semantic-input-input-label);
 
   &.disabled {
@@ -30,14 +27,12 @@
   }
 }
 
-/* Energia body/body-xs */
 .help {
-  font-family: var(--components-field-help-fontFamily);
-  font-size: var(--components-field-help-fontSize);
-  line-height: var(--components-field-help-lineHeight);
+  @include text-style(body-small);
   color: var(--semantic-input-input-helper);
 
   &.error {
+    @include text-style(error);
     color: var(--semantic-input-input-error);
   }
 }

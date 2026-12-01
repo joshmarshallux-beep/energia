@@ -54,7 +54,7 @@
 }
 
 .title {
-  @include typography(label);
+  @include text-style(alert-title);
 
   &.info { color: var(--semantic-colors-feedback-info-text); }
   &.success { color: var(--semantic-colors-feedback-success-text); }
@@ -63,8 +63,7 @@
 }
 
 .message {
-  @include typography(body);
-  font-size: var(--global-fontSizes-sm);
+  @include text-style(alert-body);
   color: var(--semantic-colors-text-secondary);
 }
 

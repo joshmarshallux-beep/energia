@@ -11,10 +11,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--components-button-fontFamily);
-  font-weight: var(--components-button-fontWeight);
-  line-height: var(--components-button-lineHeight);
-  letter-spacing: var(--components-button-letterSpacing);
+  @include text-style(button);
   white-space: nowrap;
   border-radius: var(--components-button-radius);
   border: var(--components-button-borderWidth) solid transparent;
@@ -52,7 +49,11 @@
   min-height: var(--components-button-sizes-#{$s}-height);
   padding: calc(var(--components-button-sizes-#{$s}-paddingY) - var(--components-button-borderWidth))
     calc(var(--components-button-sizes-#{$s}-paddingX) - var(--components-button-borderWidth));
-  font-size: var(--components-button-sizes-#{$s}-fontSize);
+
+  // UAT: small buttons are 14/20, every other size is the 16/20 .btn label.
+  @if $s == sm {
+    @include text-style(button-small);
+  }
 
   svg {
     width: var(--components-button-sizes-#{$s}-iconSize);

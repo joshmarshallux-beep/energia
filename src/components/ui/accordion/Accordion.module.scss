@@ -6,7 +6,6 @@
   flex-direction: column;
   gap: var(--components-accordion-gap);
   width: 100%;
-  font-family: var(--components-accordion-fontFamily);
 }
 
 .item {
@@ -22,10 +21,7 @@
   gap: var(--components-accordion-trigger-gap);
   width: 100%;
   padding: var(--components-accordion-trigger-paddingY) var(--components-accordion-trigger-paddingX);
-  font-family: inherit;
-  font-size: var(--components-accordion-trigger-fontSize);
-  font-weight: var(--components-accordion-trigger-fontWeight);
-  line-height: var(--components-accordion-trigger-lineHeight);
+  @include text-style(accordion);
   text-align: left;
   border: none;
   border-radius: var(--components-accordion-radius);
@@ -87,7 +83,6 @@
 
 .content {
   padding: var(--components-accordion-panel-paddingY) var(--components-accordion-panel-paddingX);
-  font-size: var(--components-accordion-panel-fontSize);
-  line-height: var(--components-accordion-panel-lineHeight);
+  @include text-style(body);
   color: var(--semantic-accordion-accordion-body);
 }

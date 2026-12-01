@@ -16,12 +16,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--global-spacing-xs);
-  @include typography(caption);
+  @include text-style(breadcrumb);
   color: var(--semantic-colors-text-muted);
 
   &:last-child {
     color: var(--semantic-colors-text-primary);
-    font-weight: var(--global-fontWeights-medium);
+    font-weight: var(--global-fontWeight-fontWeight-bold);
   }
 }
 

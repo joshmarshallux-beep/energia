@@ -12,7 +12,7 @@
 }
 
 .item {
-  @include typography(label);
+  @include text-style(filter);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +21,6 @@
   border: none;
   background: transparent;
   color: var(--semantic-colors-text-muted);
-  font-size: var(--global-fontSizes-sm);
   cursor: pointer;
   border-radius: var(--global-radii-md);
   transition:

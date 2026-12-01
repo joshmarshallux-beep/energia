@@ -29,13 +29,13 @@
 }
 
 .columnTitle {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-primary);
   margin-bottom: var(--global-spacing-md);
 }
 
 .link {
-  @include typography(caption);
+  @include text-style(link);
   display: inline-flex;
   align-items: center;
   gap: var(--global-spacing-xs);
@@ -62,7 +62,7 @@
 }
 
 .copyright {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-muted);
   margin: 0;
 }

@@ -1,33 +1,26 @@
 import { global } from './global';
-import { semantic, themeModes } from './semantic';
+import { semantic, textStyleResponsive } from './semantic';
 import { createComponents } from './components';
 import { motion } from './motion';
 
 /**
  * Builds the theme object for JavaScript readers (token stories, shader tints).
- * CSS reads the same values as custom properties in tokens.css.
- *
- * The semantic layer is resolved for the requested mode *before* it reaches
- * callers, so every reader uses the same path regardless of light or dark:
+ * CSS reads the same values as custom properties in tokens.css:
  *
  *   theme.semantic.colors.state.focusRing
  *   var(--semantic-colors-state-focusRing)
- *
- * @param {'light'|'dark'} mode
  */
-export function createTheme(mode = 'light') {
-  const resolved = semantic[mode] ?? semantic.light;
-
+export function createTheme() {
   return {
-    mode,
     global,
-    semantic: resolved,
-    components: createComponents(resolved),
+    semantic,
+    components: createComponents(semantic),
     motion,
+    textStyleResponsive,
   };
 }
 
-export { global, semantic, themeModes, createComponents, motion };
+export { global, semantic, textStyleResponsive, createComponents, motion };
 
-const theme = createTheme('light');
+const theme = createTheme();
 export default theme;

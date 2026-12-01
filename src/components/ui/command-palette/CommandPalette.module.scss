@@ -21,14 +21,13 @@
 }
 
 .input {
-  @include typography(body);
+  @include text-style(body);
   width: 100%;
   padding: var(--global-spacing-lg) var(--global-spacing-xl);
   border: none;
   outline: none;
   background: transparent;
   color: var(--semantic-colors-text-primary);
-  font-size: var(--global-fontSizes-md);
 
   &::placeholder {
     color: var(--semantic-colors-text-muted);
@@ -43,16 +42,14 @@
 }
 
 .groupLabel {
-  @include typography(caption);
+  @include text-style(table-header);
   display: block;
   padding: var(--global-spacing-sm) var(--global-spacing-md);
   color: var(--semantic-colors-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
 }
 
 .result {
-  @include typography(body);
+  @include text-style(body);
   display: flex;
   align-items: center;
   gap: var(--global-spacing-sm);
@@ -61,7 +58,6 @@
   border: none;
   background: transparent;
   color: var(--semantic-colors-text-primary);
-  font-size: var(--global-fontSizes-sm);
   text-align: left;
   cursor: pointer;
   border-radius: var(--global-radii-md);
@@ -91,11 +87,9 @@
 }
 
 .shortcut {
-  @include typography(caption);
+  @include text-style(caption);
   margin-left: auto;
   padding: 0.125rem 0.375rem;
-  font-family: var(--global-fontFamilies-mono);
-  font-size: var(--global-fontSizes-xs);
   background: var(--semantic-colors-background-subtle);
   border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
   border-radius: var(--global-radii-sm);

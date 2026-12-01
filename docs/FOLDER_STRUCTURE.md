@@ -46,7 +46,6 @@ src/
 │       ├── textarea/
 │       └── tooltip/
 ├── context/                 React context providers
-│   └── ThemeModeContext.js  Light/dark mode state, persisted to localStorage
 ├── hooks/                   Custom React hooks
 │   ├── useCounter.js
 │   ├── useInteractiveMotion.js  Hover / press for every interactive component
@@ -69,14 +68,14 @@ src/
 │       └── …
 └── theme/                   Design tokens and theming system
     ├── _mixins.scss         Shared treatments (focus-ring, field-base, hover, glass)
-    ├── ThemeProvider.js     Sets data-theme for the active colour mode
+    ├── ThemeProvider.js     useTheme(): the theme object for JavaScript readers
     ├── components.js        Layer 3 — per-component geometry tokens
     ├── global.js            Layer 1 — raw primitive values
     ├── globals.css          Reset and document defaults
-    ├── index.js             createTheme(mode) — resolves all layers for JS
+    ├── index.js             createTheme() — resolves all layers for JS
     ├── motion.js            Curves, durations, gestures, amplitudes
-    ├── semantic.js          Layer 2 — purpose-driven roles, light + dark
-    └── tokens.css           Generated CSS variables for both modes
+    ├── semantic.js          Layer 2 — purpose-driven roles and text styles
+    └── tokens.css           Generated CSS variables
 ```
 
 Every component folder follows the same three-file pattern
@@ -98,7 +97,7 @@ All React components, organised into categories:
 See COMPONENTS.md for the full inventory and the rules for adding to it.
 
 ### `src/theme/`
-The complete theming system: tokens at three levels (global → semantic → component), shared SCSS mixins, generated CSS variables, a document reset, and a ThemeProvider that sets `data-theme` for the active colour mode. See THEMING.md for full details.
+The complete theming system: tokens at three levels (global → semantic → component), shared SCSS mixins, generated CSS variables, a document reset, and `useTheme()` for JavaScript readers. There is one colour mode. See THEMING.md for full details.
 
 ### `src/app/showcase/` and `src/showcase/`
 The component browser, modelled on Storybook: a sidebar of every entry, and **one page per component**. Each page opens with a full-viewport hero stage holding a single live instance of the component and nothing else, for looking at it in isolation while designing; every variant, state and the props table sit below the fold.

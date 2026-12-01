@@ -204,8 +204,12 @@ export const global = {
   font: {
     // Locator (Energia's brand face, an Adobe font) is used where it is
     // activated; Roboto stands in everywhere else.
-    'fontFamily-main': "Locator, var(--font-roboto), Roboto, system-ui, sans-serif",
+    // UAT loads the face as "Locator-Bold" (/dist/font/locator-bold-webfont.woff)
+    // and uses it for every heading. The licensed file is not in this repo.
+    'fontFamily-main': "Locator-Bold, Locator, var(--font-roboto), Roboto, system-ui, sans-serif",
     'fontFamily-body': "var(--font-nunito), Nunito, system-ui, sans-serif",
+    // Code samples in the showcase only. Not part of the UAT type scale.
+    'fontFamily-mono': "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
   },
 
   fontWeight: {
@@ -213,57 +217,41 @@ export const global = {
     'fontWeight-bold': 700, // "Bold" in Figma
   },
 
+  /**
+   * ENERGIA TYPE SCALE — every font size the One Account UAT type scale uses,
+   * in px as UAT writes them (UAT's root font size is 10px, so its 1.6rem
+   * body is 16px).
+   */
+  fontSize: {
+    'fontSize-11': '11px',
+    'fontSize-14': '14px',
+    'fontSize-15': '15px',
+    'fontSize-16': '16px',
+    'fontSize-18': '18px',
+    'fontSize-20': '20px',
+    'fontSize-22': '22px',
+    'fontSize-24': '24px',
+    'fontSize-26': '26px',
+    'fontSize-28': '28px',
+    'fontSize-32': '32px',
+    'fontSize-42': '42px',
+    'fontSize-56': '56px',
+  },
+
+  // UAT's two type breakpoints. Headings and .paragraph step down at
+  // 1024.98px; the display, block titles and body step down at 1199.98px.
+  breakpoint: {
+    'breakpoint-lg': '1024.98px',
+    'breakpoint-xl': '1199.98px',
+  },
+
   // Alpha values used for overlays and translucent states
   alphas: {
     overlayLight: 'rgba(9, 9, 11, 0.45)',
-    overlayDark: 'rgba(0, 0, 0, 0.65)',
     brandRingLight: 'rgba(9, 9, 11, 0.25)',
-    brandRingDark: 'rgba(255, 255, 255, 0.30)',
     dangerRingLight: 'rgba(239, 68, 68, 0.30)',
-    dangerRingDark: 'rgba(248, 113, 113, 0.35)',
     hoverLight: 'rgba(9, 9, 11, 0.04)',
-    hoverDark: 'rgba(255, 255, 255, 0.06)',
     activeLight: 'rgba(9, 9, 11, 0.08)',
-    activeDark: 'rgba(255, 255, 255, 0.10)',
-    // Translucent whites for accent surfaces on dark mode. Keep here so the
-    // dark accent.subtle/muted semantic tokens can alias a primitive.
-    whiteSubtle: 'rgba(255, 255, 255, 0.08)',
-    whiteMuted: 'rgba(255, 255, 255, 0.14)',
-  },
-
-  fontFamilies: {
-    sans: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
-  },
-
-  fontSizes: {
-    xs: '0.75rem', //   12px
-    sm: '0.875rem', //  14px
-    md: '1rem', //      16px
-    lg: '1.125rem', //  18px
-    xl: '1.375rem', //  22px
-    xxl: '1.75rem', //  28px
-    xxxl: '2.25rem', // 36px
-  },
-
-  fontWeights: {
-    regular: 400,
-    medium: 500,
-    semibold: 600,
-    bold: 700,
-  },
-
-  lineHeights: {
-    tight: 1.2,
-    snug: 1.35,
-    normal: 1.5,
-    relaxed: 1.65,
-  },
-
-  letterSpacings: {
-    tight: '-0.015em',
-    normal: '0',
-    wide: '0.03em',
   },
 
   spacing: {
@@ -309,20 +297,11 @@ export const global = {
   },
 
   shadows: {
-    light: {
-      none: 'none',
-      xs: '0 1px 2px rgba(9, 9, 11, 0.06)',
-      sm: '0 1px 3px rgba(9, 9, 11, 0.08), 0 1px 2px rgba(9, 9, 11, 0.04)',
-      md: '0 4px 12px rgba(9, 9, 11, 0.08), 0 2px 4px rgba(9, 9, 11, 0.04)',
-      lg: '0 12px 28px rgba(9, 9, 11, 0.12), 0 4px 8px rgba(9, 9, 11, 0.06)',
-    },
-    dark: {
-      none: 'none',
-      xs: '0 1px 2px rgba(0, 0, 0, 0.40)',
-      sm: '0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.30)',
-      md: '0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35)',
-      lg: '0 12px 28px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.45)',
-    },
+    none: 'none',
+    xs: '0 1px 2px rgba(9, 9, 11, 0.06)',
+    sm: '0 1px 3px rgba(9, 9, 11, 0.08), 0 1px 2px rgba(9, 9, 11, 0.04)',
+    md: '0 4px 12px rgba(9, 9, 11, 0.08), 0 2px 4px rgba(9, 9, 11, 0.04)',
+    lg: '0 12px 28px rgba(9, 9, 11, 0.12), 0 4px 8px rgba(9, 9, 11, 0.06)',
   },
 
   /* Backdrop blur strengths for glass surfaces */

@@ -123,11 +123,10 @@ CSS modules do not require it. A Server Component can import a `.module.scss` fi
 
 Files that need it in this project:
 - Interactive component `.jsx` files (hooks and event handlers)
-- `ThemeProvider.js` (writes `data-theme` on the document element)
 - Test pages that use hooks or events
 
 Files that do NOT need it:
-- `layout.js` (Server Component — it imports `tokens.css` and `globals.css`, and mounts ThemeProvider)
+- `layout.js` (Server Component — it imports `tokens.css` and `globals.css`)
 - `page.js` files with no interactivity
 - Theme token files (`global.js`, `semantic.js`, etc.) — plain JS objects
 - Stylesheets (`.module.scss`, `tokens.css`, `globals.css`) — no React
@@ -148,9 +147,9 @@ Files that do NOT need it:
 
 1. **No hardcoded values in a `.module.scss` file.** Every colour, size, radius, and duration comes from a CSS variable in `tokens.css`
 2. Raw values (hex colours, rem sizes) only appear in `global.js`
-3. `semantic.js` references `global.js` — never contains raw values — and exports `{ light, dark }` of identical shape
+3. `semantic.js` references `global.js` — never contains raw values — and exports one `semantic` object
 4. `components.js` exports `createComponents(semantic)`, referencing both layers
-5. **Components read `semantic` and `components`, never `global.colors`.** Global primitives are the same in both modes, so reaching for one breaks dark mode
+5. **Components read `semantic` and `components`, never `global.colors`.** Reaching for a primitive skips the semantic layer, so a re-skin would not reach it
 6. Geometry belongs in `components.js`; colour comes from `semantic` at the point of use
 7. Interaction states come from `semantic.colors.state.*`, so every component shares one definition of focus, hover, selected, error and disabled
 8. Stylesheets read CSS variables. JavaScript reads `useTheme()` from `@/theme/ThemeProvider`. Do not import `createTheme` into a component to paint with it
@@ -164,12 +163,6 @@ See MOTION.md for the full system. The rules that matter when writing a componen
 3. A placement transform and an animated transform cannot share an element — split them across two
 4. Every motion hook respects `prefers-reduced-motion`; preserve that in anything new
 5. **Do not animate `transform` in CSS on an element GSAP already transforms.**
-
-## Colour Mode Rules
-
-1. A component must never branch on the mode. If you write `theme.mode === 'dark'` in a component, the missing token belongs in `semantic.js` instead
-2. Both mode objects must keep the same shape — a key present in `light` must exist in `dark`
-3. Read the active mode with `useThemeMode()` from `@/context/ThemeModeContext`, only for UI that *controls* the mode (like a toggle)
 
 ## Project Setup Checklist
 

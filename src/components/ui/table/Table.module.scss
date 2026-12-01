@@ -9,7 +9,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--global-fontSizes-sm);
+  @include text-style(body);
 }
 
 .head {
@@ -17,12 +17,10 @@
 }
 
 .headerCell {
-  @include typography(caption);
+  @include text-style(table-header);
   text-align: left;
   padding: var(--global-spacing-md) var(--global-spacing-lg);
   color: var(--semantic-colors-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
   white-space: nowrap;
   border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
   user-select: none;
