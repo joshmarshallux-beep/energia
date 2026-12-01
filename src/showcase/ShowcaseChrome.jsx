@@ -2,10 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Button from '@/components/ui/button';
 import Tag from '@/components/ui/tag';
-import { MoonIcon, SunIcon } from '@/components/icons';
-import { useThemeMode } from '@/context/ThemeModeContext';
 import { cx } from '@/lib/cx';
 import { getGroupedRegistry, registry } from './registry';
 import styles from './ShowcaseChrome.module.scss';
@@ -18,7 +15,6 @@ import styles from './ShowcaseChrome.module.scss';
  * flash, which is what makes it feel like an app rather than a set of docs.
  */
 export default function ShowcaseChrome({ children }) {
-  const { mode, toggleMode } = useThemeMode();
   const pathname = usePathname();
   const groups = getGroupedRegistry();
 
@@ -34,14 +30,6 @@ export default function ShowcaseChrome({ children }) {
           <Tag variant="accent" size="sm">
             {registry.length} entries
           </Tag>
-          <Button
-            variant="secondary"
-            size="sm"
-            iconLeft={mode === 'light' ? <MoonIcon /> : <SunIcon />}
-            onClick={toggleMode}
-          >
-            {mode === 'light' ? 'Dark' : 'Light'}
-          </Button>
         </div>
       </header>
 

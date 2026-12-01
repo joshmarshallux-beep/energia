@@ -47,12 +47,12 @@
 }
 
 .title {
-  @include typography(subheading);
+  @include text-style(title-modal);
   color: var(--semantic-colors-text-primary);
 }
 
 .subtitle {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-muted);
 }
 
@@ -60,8 +60,7 @@
   padding: 0 var(--components-modal-padding);
   overflow-y: auto;
   color: var(--semantic-colors-text-secondary);
-  font-size: var(--global-fontSizes-sm);
-  line-height: var(--global-lineHeights-relaxed);
+  @include text-style(body);
 }
 
 .footer {

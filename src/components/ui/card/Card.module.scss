@@ -58,13 +58,12 @@
 }
 
 .title {
-  @include typography(subheading);
+  @include text-style(title-card-header);
   color: var(--semantic-colors-text-primary);
 }
 
 .description {
-  @include typography(body);
-  font-size: var(--global-fontSizes-sm);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-secondary);
 }
 

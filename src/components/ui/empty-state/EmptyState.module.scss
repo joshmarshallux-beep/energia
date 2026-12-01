@@ -26,13 +26,13 @@
 }
 
 .title {
-  @include typography(subheading);
+  @include text-style(heading-4);
   color: var(--semantic-colors-text-primary);
   margin: 0;
 }
 
 .description {
-  @include typography(body);
+  @include text-style(body);
   color: var(--semantic-colors-text-secondary);
   max-width: 24rem;
   margin: 0;

@@ -72,8 +72,6 @@ There are no hex codes. Every colour is a CSS variable generated from a semantic
 }
 ```
 
-Because the variables change under `[data-theme="dark"]`, the same class is correct in both modes. No stylesheet contains an `if (dark)`.
-
 Pass the variant name as a class. `styles[variant]` looks up `.primary`, `.secondary`, and the rest:
 
 ```jsx
@@ -100,7 +98,7 @@ Pass the variant name as a class. `styles[variant]` looks up `.primary`, `.secon
 | `semantic.motion.fast` | `var(--semantic-motion-fast)` |
 | `semantic.shadows.sm` | `var(--semantic-shadows-sm)` |
 
-Light values sit on `:root`. Dark mode overrides only the values that differ, under `[data-theme="dark"]`. After editing `global.js`, `semantic.js`, or `components.js`, regenerate the file:
+Values sit on `:root`, with text-style overrides for smaller screens in media queries. After editing `global.js`, `semantic.js`, or `components.js`, regenerate the file:
 
 ```bash
 node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs
@@ -117,8 +115,9 @@ JavaScript that needs the resolved object (shader tints, the token stories) call
 | A component's height, padding, or radius | `--components-<name>-*` |
 | A generic spacing, radius, or z-index | `--global-spacing-*`, `--global-radii-*`, `--global-zIndex-*` |
 | A transition | `--semantic-motion-fast`, `--semantic-motion-base`, `--semantic-motion-slow` |
+| Any text | `@include text-style(name)` — never a raw `font-size` or `font-weight` |
 
-Reaching into `global.colors` from a component defeats the mode system, because those primitives are the same in light and dark.
+Reaching into `global.colors` from a component skips the semantic layer, so a re-skin in `semantic.js` would not reach it.
 
 ## Shared mixins
 
@@ -142,7 +141,7 @@ Tokens make the *values* shared. Mixins make the *treatment* shared. They live i
 | `disabled-state` | Standard disabled treatment |
 | `visually-hidden` | Hides an element but keeps it for screen readers |
 | `truncate` | Single-line ellipsis |
-| `typography($role)` | Applies a semantic type role in one line |
+| `text-style($name)` | Applies an Energia text style (family, size, weight, line height, letter spacing) in one line, including its smaller-screen size |
 | `hover-surface` | The shared hover tint — ghost buttons, menu items, tabs, rows |
 | `hover-border` | The shared hover border — fields, cards, secondary buttons |
 | `hover-text` | The shared hover for bare text links |
@@ -161,13 +160,13 @@ Sizes are classes, same as variants. Dimensions come from component tokens:
 .sm {
   height: var(--components-button-sizes-sm-height);
   padding: 0 var(--components-button-sizes-sm-paddingX);
-  font-size: var(--components-button-sizes-sm-fontSize);
+  @include text-style(button-small);
 }
 
 .md {
   height: var(--components-button-sizes-md-height);
   padding: 0 var(--components-button-sizes-md-paddingX);
-  font-size: var(--components-button-sizes-md-fontSize);
+  @include text-style(button);
 }
 ```
 

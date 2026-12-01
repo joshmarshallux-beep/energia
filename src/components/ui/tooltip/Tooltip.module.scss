@@ -49,8 +49,7 @@
   width: max-content;
   max-width: var(--components-tooltip-maxWidth);
   padding: var(--components-tooltip-paddingY) var(--components-tooltip-paddingX);
-  font-size: var(--components-tooltip-fontSize);
-  line-height: var(--global-lineHeights-snug);
+  @include text-style(body-small);
   text-align: center;
   color: var(--semantic-colors-text-primary);
   border-radius: var(--components-tooltip-radius);

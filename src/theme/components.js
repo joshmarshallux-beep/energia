@@ -8,8 +8,10 @@ import { global } from './global';
  * in Figma.
  *
  * Rule of thumb used throughout this library:
- *   - GEOMETRY (height, padding, radius, font size) lives here.
+ *   - GEOMETRY (height, padding, radius) lives here.
  *   - COLOUR comes from semantic tokens at the point of use.
+ *   - TYPE comes from the semantic text styles: a stylesheet uses
+ *     `@include text-style(name)`, so no component sets its own font size.
  *
  * That split is deliberate: it means a rebrand touches semantic.js only, while
  * a density/shape change touches this file only.
@@ -23,34 +25,27 @@ export function createComponents(semantic) {
    */
   /**
    * Energia field: md is the library's input (52px, 16px padding, 4px
-   * radius, Nunito P2 16/26). sm and lg are not drawn in the library and
-   * step down and up from it.
+   * radius). sm and lg are not drawn in the library and step down and up
+   * from it. Text is the UAT `input` text style at every size.
    */
   const field = {
     radius: global.radii.sm,
     borderWidth: global.borderWidths.thin,
-    fontFamily: global.font['fontFamily-body'],
-    fontWeight: global.fontWeight['fontWeight-regular'],
-    fontSize: global.fontSizes.md,
-    lineHeight: '1.625rem', // 26px, Paragraph/P2
     gap: global.spacing.md,
     sizes: {
       sm: {
         height: '2.75rem', // 44px
         paddingX: global.spacing.md,
-        fontSize: global.fontSizes.sm,
         iconSize: global.sizes.icon.lg,
       },
       md: {
         height: '3.25rem', // 52px
         paddingX: global.spacing.lg,
-        fontSize: global.fontSizes.md,
         iconSize: '1.5rem', // 24px
       },
       lg: {
         height: '3.5rem', // 56px
         paddingX: '1.25rem', // 20px
-        fontSize: global.fontSizes.lg,
         iconSize: '1.5rem', // 24px
       },
     },
@@ -61,16 +56,9 @@ export function createComponents(semantic) {
     },
     label: {
       gap: global.spacing.xs,
-      fontFamily: global.font['fontFamily-body'],
-      fontSize: global.fontSizes.md,
-      fontWeight: global.fontWeight['fontWeight-bold'],
-      lineHeight: global.lineHeights.tight, // 120%, label/label-m-bold
     },
     help: {
       gap: global.spacing.xs,
-      fontFamily: global.font['fontFamily-body'],
-      fontSize: global.fontSizes.xs,
-      lineHeight: global.lineHeights.normal, // 150%, body/body-xs
     },
   };
 
@@ -85,31 +73,24 @@ export function createComponents(semantic) {
     button: {
       radius: '0.3125rem', // 5px
       borderWidth: global.borderWidths.thin,
-      fontFamily: global.font['fontFamily-main'],
-      fontWeight: global.fontWeight['fontWeight-bold'],
-      lineHeight: '1.25rem', // 20px
-      letterSpacing: '-0.02em',
       gap: '0.375rem', // 6px
       sizes: {
         sm: {
           height: '2.25rem', // 36px
           paddingX: global.spacing.md,
           paddingY: global.spacing.sm,
-          fontSize: global.fontSizes.sm,
           iconSize: global.sizes.icon.sm,
         },
         md: {
           height: '2.75rem', // 44px
           paddingX: '1.125rem', // 18px
           paddingY: global.spacing.md,
-          fontSize: global.fontSizes.sm,
           iconSize: global.sizes.icon.md,
         },
         lg: {
           height: '3rem', // 48px
           paddingX: '1.25rem', // 20px
           paddingY: '0.875rem', // 14px
-          fontSize: global.fontSizes.md,
           iconSize: '1.125rem', // 18px
         },
       },
@@ -137,18 +118,15 @@ export function createComponents(semantic) {
     tag: {
       radius: global.radii.full,
       borderWidth: global.borderWidths.thin,
-      fontWeight: global.fontWeights.medium,
       sizes: {
         sm: {
           height: '1.375rem',
           paddingX: global.spacing.sm,
-          fontSize: global.fontSizes.xs,
           gap: global.spacing.xs,
         },
         md: {
           height: '1.75rem',
           paddingX: global.spacing.md,
-          fontSize: global.fontSizes.sm,
           gap: global.spacing.xs,
         },
       },
@@ -182,15 +160,14 @@ export function createComponents(semantic) {
         radius: global.radii.sm,
         paddingX: global.spacing.md,
         paddingY: global.spacing.sm,
-        fontSize: global.fontSizes.sm,
       },
     },
 
     choice: {
       // Checkbox / Radio box
       sizes: {
-        sm: { box: '1rem', font: global.fontSizes.sm },
-        md: { box: '1.25rem', font: global.fontSizes.md },
+        sm: { box: '1rem' },
+        md: { box: '1.25rem' },
       },
       radius: global.radii.sm,
       borderWidth: global.borderWidths.thick,
@@ -198,12 +175,13 @@ export function createComponents(semantic) {
     },
 
     // Energia radio (Checkbox component set, Type=Radio): 24px circle with a
-    // 1px border, 13.09px selected dot, 12px gap and a Nunito Bold 16/150%
-    // label. The library has one size; sm keeps the previous 16px circle.
+    // 1px border, 13.09px selected dot and 12px gap. The label is the UAT
+    // `option` text style. The library has one size; sm keeps the previous
+    // 16px circle.
     radio: {
       sizes: {
-        sm: { circle: '1rem', font: global.fontSizes.sm },
-        md: { circle: '1.5rem', font: global.fontSizes.md },
+        sm: { circle: '1rem' },
+        md: { circle: '1.5rem' },
       },
       dot: '59.5%', // 13.09px dot inside the 22px area within the 1px border
       // Checkbox (Type=Multi-Select) uses the same tokens with a 2px box radius
@@ -212,9 +190,6 @@ export function createComponents(semantic) {
       check: '68.2%', // 15px exported tick (14px glyph plus stroke) in the 22px area within the 1px border
       borderWidth: global.borderWidths.thin,
       gap: global.spacing.md,
-      fontFamily: global.font['fontFamily-body'],
-      fontWeight: global.fontWeight['fontWeight-bold'],
-      lineHeight: global.lineHeights.normal,
       focus: {
         width: global.borderWidths.thick,
         offset: global.spacing.xxs,
@@ -238,8 +213,6 @@ export function createComponents(semantic) {
       tab: {
         paddingX: global.spacing.lg,
         paddingY: global.spacing.md,
-        fontSize: global.fontSizes.sm,
-        fontWeight: global.fontWeights.medium,
         radius: global.radii.md,
       },
     },
@@ -248,7 +221,6 @@ export function createComponents(semantic) {
       radius: global.radii.sm,
       paddingX: global.spacing.md,
       paddingY: global.spacing.sm,
-      fontSize: global.fontSizes.xs,
       maxWidth: '16rem',
       offset: global.spacing.sm,
     },
@@ -257,21 +229,15 @@ export function createComponents(semantic) {
     accordion: {
       radius: global.radii.sm, // 4px
       gap: global.spacing.sm, // 8px between items (not drawn in the library)
-      fontFamily: global.font['fontFamily-body'],
       trigger: {
         paddingX: global.spacing.xl, // 24px
         paddingY: '1.25rem', // 20px
         gap: global.spacing.sm, // 8px
-        fontSize: global.fontSizes.lg, // 18px
-        fontWeight: global.fontWeight['fontWeight-bold'],
-        lineHeight: '1.25rem', // 20px
         iconSize: '1.5rem', // 24px
       },
       panel: {
         paddingX: '1.25rem', // 20px
         paddingY: global.spacing.xxl, // 32px
-        fontSize: global.fontSizes.md, // 16px
-        lineHeight: global.lineHeights.normal, // 150%
       },
     },
 

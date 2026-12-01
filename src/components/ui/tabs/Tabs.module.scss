@@ -61,8 +61,7 @@
   align-items: center;
   gap: var(--global-spacing-sm);
   padding: var(--components-tabs-tab-paddingY) var(--components-tabs-tab-paddingX);
-  font-size: var(--components-tabs-tab-fontSize);
-  font-weight: var(--components-tabs-tab-fontWeight);
+  @include text-style(tab);
   white-space: nowrap;
   border: none;
   background: transparent;
@@ -95,8 +94,7 @@
 
 .panel {
   color: var(--semantic-colors-text-secondary);
-  font-size: var(--global-fontSizes-sm);
-  line-height: var(--global-lineHeights-relaxed);
+  @include text-style(body);
 
   &:focus-visible {
     @include focus-ring-only;

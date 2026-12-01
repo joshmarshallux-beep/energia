@@ -38,13 +38,16 @@
   white-space: nowrap;
 }
 
-@mixin typography($role) {
-  font-family: var(--semantic-typography-#{$role}-family);
-  font-size: var(--semantic-typography-#{$role}-size);
-  font-weight: var(--semantic-typography-#{$role}-weight);
-  line-height: var(--semantic-typography-#{$role}-lineHeight);
-  letter-spacing: var(--semantic-typography-#{$role}-letterSpacing);
+// Energia text style from the UAT type scale (semantic textStyle). The
+// smaller-screen sizes come from tokens.css, so no media query is needed here.
+@mixin text-style($name) {
+  font-family: var(--semantic-textStyle-#{$name}-family);
+  font-size: var(--semantic-textStyle-#{$name}-size);
+  font-weight: var(--semantic-textStyle-#{$name}-weight);
+  line-height: var(--semantic-textStyle-#{$name}-lineHeight);
+  letter-spacing: var(--semantic-textStyle-#{$name}-letterSpacing);
 }
+
 
 /*
  * The one hover state the library shares. Choose by the element's resting look:
@@ -114,10 +117,9 @@
  */
 @mixin field-base($size: md) {
   width: 100%;
-  font-family: var(--components-field-fontFamily);
-  font-weight: var(--components-field-fontWeight);
-  font-size: var(--components-field-sizes-#{$size}-fontSize);
-  line-height: var(--components-field-lineHeight);
+  // UAT has one input text style at every field size (.base-form .input);
+  // $size only changes the field's height and padding.
+  @include text-style(input);
   color: var(--semantic-input-input-text);
   background: var(--semantic-input-input-surface);
   border: var(--components-field-borderWidth) solid var(--semantic-input-input-border);

@@ -62,13 +62,13 @@
 }
 
 .title {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-primary);
   margin: 0;
 }
 
 .description {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-secondary);
   margin: var(--global-spacing-xxs) 0 0;
 }

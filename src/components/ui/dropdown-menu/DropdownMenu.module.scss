@@ -24,7 +24,7 @@
 }
 
 .item {
-  @include typography(body);
+  @include text-style(body);
   display: flex;
   align-items: center;
   gap: var(--global-spacing-sm);
@@ -33,7 +33,6 @@
   border: none;
   background: transparent;
   color: var(--semantic-colors-text-primary);
-  font-size: var(--global-fontSizes-sm);
   text-align: left;
   cursor: pointer;
   border-radius: var(--components-menu-option-radius);
@@ -74,10 +73,8 @@
 }
 
 .label {
-  @include typography(caption);
+  @include text-style(table-header);
   display: block;
   padding: var(--global-spacing-sm) var(--components-menu-option-paddingX);
   color: var(--semantic-colors-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
 }

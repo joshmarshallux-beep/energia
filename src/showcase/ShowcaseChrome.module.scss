@@ -43,12 +43,11 @@
   border-radius: var(--global-radii-md);
   background: var(--semantic-colors-accent-default);
   color: var(--semantic-colors-accent-onAccent);
-  font-size: var(--global-fontSizes-xs);
-  font-weight: var(--global-fontWeights-bold);
+  @include text-style(caption);
 }
 
 .brandName {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-primary);
 }
 
@@ -106,9 +105,7 @@
 }
 
 .groupLabel {
-  @include typography(caption);
-  text-transform: uppercase;
-  letter-spacing: var(--global-letterSpacings-wide);
+  @include text-style(caption);
   color: var(--semantic-colors-text-muted);
   padding: 0 var(--global-spacing-md) var(--global-spacing-xs);
 }
@@ -116,8 +113,7 @@
 .navLink {
   display: block;
   padding: var(--global-spacing-sm) var(--global-spacing-md);
-  font-size: var(--global-fontSizes-sm);
-  font-weight: var(--global-fontWeights-regular);
+  @include text-style(body-small);
   border-radius: var(--global-radii-md);
   color: var(--semantic-colors-text-secondary);
   background: transparent;
@@ -126,7 +122,7 @@
     color var(--semantic-motion-fast);
 
   &.active {
-    font-weight: var(--global-fontWeights-medium);
+    font-weight: var(--global-fontWeight-fontWeight-bold);
     color: var(--semantic-colors-state-selectedText);
     background: var(--semantic-colors-state-selectedSurface);
   }

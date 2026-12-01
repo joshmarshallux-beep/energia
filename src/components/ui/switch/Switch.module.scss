@@ -65,7 +65,7 @@
   height: var(--components-switchControl-sizes-md-thumb);
   border-radius: var(--components-switchControl-thumbRadius);
   background: var(--global-colors-white);
-  box-shadow: var(--global-shadows-light-sm);
+  box-shadow: var(--global-shadows-sm);
   transform: translateX(0);
   transition: transform var(--semantic-motion-base);
 }
@@ -97,7 +97,6 @@
 }
 
 .label {
-  @include typography(body);
-  font-size: var(--global-fontSizes-sm);
+  @include text-style(option);
   color: var(--semantic-colors-text-primary);
 }

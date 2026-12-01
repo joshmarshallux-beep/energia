@@ -59,8 +59,7 @@ export default function Overview() {
         <Hint>
           <span>
             Interaction states are real, not simulated. Hover with the mouse, press <kbd>Tab</kbd>{' '}
-            to see focus rings, and <kbd>Esc</kbd> to close overlays. The toggle in the header
-            switches every token to its dark-mode value.
+            to see focus rings, and <kbd>Esc</kbd> to close overlays.
           </span>
         </Hint>
       </StoryList>

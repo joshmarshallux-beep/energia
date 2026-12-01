@@ -75,15 +75,12 @@
 }
 
 .label {
-  font-family: var(--components-radio-fontFamily);
-  font-size: var(--components-radio-sizes-md-font);
-  font-weight: var(--components-radio-fontWeight);
-  line-height: var(--components-radio-lineHeight);
+  @include text-style(option);
   color: var(--semantic-radio-radio-label);
 }
 
 .sm .label {
-  font-size: var(--components-radio-sizes-sm-font);
+  @include text-style(button-small);
 }
 
 .disabled .label {
@@ -91,7 +88,7 @@
 }
 
 .description {
-  @include typography(caption);
+  @include text-style(body-small);
   display: block;
   color: var(--semantic-colors-text-muted);
 }

@@ -14,13 +14,13 @@
 }
 
 .label {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-secondary);
 }
 
 .value {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-variant-numeric: tabular-nums;
   color: var(--semantic-colors-text-muted);
 }
 

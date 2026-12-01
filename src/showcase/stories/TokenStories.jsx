@@ -1,6 +1,5 @@
 'use client';
 
-import { useThemeMode } from '@/context/ThemeModeContext';
 import { Grid, Stack, Story } from '../kit';
 import { useTheme } from '@/theme/ThemeProvider';
 import styles from './token.module.scss';
@@ -68,12 +67,46 @@ const textUsage = {
   'text-error': ['Validation messages', 'light'],
 };
 
+// Where each text style comes from on UAT, in token order.
+const textStyleSource = {
+  display: 'Banner header',
+  'heading-1': 'h1, page titles',
+  'heading-2': 'h2',
+  'heading-3': 'h3',
+  'heading-4': 'h4',
+  'heading-5': 'h5',
+  'heading-6': 'h6',
+  'title-section': 'Block section titles',
+  'title-card': 'Mini card titles',
+  'body-large': '.text-large',
+  'body-paragraph': '.paragraph',
+  body: 'Body copy, table cells, links',
+  'body-small': '.text-small',
+  label: 'Form labels',
+  nav: 'Header and drawer nav',
+  button: 'Buttons',
+  'button-small': 'Small buttons',
+  link: 'Footer links',
+  'table-header': 'Table headers',
+  caption: 'Mobile bottom nav labels',
+};
+
+/** "56px / 66px" for a style, with any smaller-screen change after it. */
+function describeTextStyle(name, style, responsive) {
+  const spec = (s) => `${s.size} / ${s.lineHeight}${s.letterSpacing && s.letterSpacing !== 'normal' ? ` · ${s.letterSpacing}` : ''}`;
+  const desktop = `${spec(style)} · ${style.weight}`;
+  const step = Object.entries(responsive ?? {}).find(([, styles]) => styles[name]);
+  if (!step) return desktop;
+  const [breakpoint, styles] = step;
+  const change = styles[name];
+  return `${desktop} → ${spec({ ...style, ...change })} below ${parseFloat(breakpoint) + 0.02}px`;
+}
+
 /** Reads a dotted path off the resolved semantic colours. */
 const read = (colors, path) => path.split('.').reduce((value, key) => value?.[key], colors);
 
 export default function TokenStories() {
   const theme = useTheme();
-  const { mode } = useThemeMode();
 
   const spacingScale = Object.entries(theme.global.spacing).filter(([key]) => key !== 'none');
   const radiiScale = Object.entries(theme.global.radii).filter(([key]) => key !== 'none');
@@ -144,8 +177,37 @@ export default function TokenStories() {
       </Story>
 
       <Story
+        title="Text styles"
+        description="The UAT type scale, largest to smallest within each group: display and headings in Locator-Bold, then block titles, body and UI text in Nunito. Samples resize at UAT's breakpoints, so narrow the window to see the smaller sizes."
+      >
+        <div className={styles.typeList}>
+          {Object.entries(theme.semantic.textStyle).map(([name, style]) => (
+            <div key={name} className={styles.typeRow}>
+              <div className={styles.typeMeta}>
+                <span className={styles.roleName}>{name}</span>
+                <span className={styles.roleValue}>{describeTextStyle(name, style, theme.textStyleResponsive)}</span>
+                <span className={styles.roleUsage}>{textStyleSource[name]}</span>
+              </div>
+              <p
+                className={styles.typeSample}
+                style={{
+                  fontFamily: `var(--semantic-textStyle-${name}-family)`,
+                  fontSize: `var(--semantic-textStyle-${name}-size)`,
+                  fontWeight: `var(--semantic-textStyle-${name}-weight)`,
+                  lineHeight: `var(--semantic-textStyle-${name}-lineHeight)`,
+                  letterSpacing: `var(--semantic-textStyle-${name}-letterSpacing)`,
+                }}
+              >
+                Manage your energy account
+              </p>
+            </div>
+          ))}
+        </div>
+      </Story>
+
+      <Story
         title="Semantic colours"
-        description={`Resolved for the active mode (${mode}). Toggle the theme in the header and every value here — and every component in the library — resolves against the other mode.`}
+        description="The library's general colour roles, read by components alongside the Energia roles above."
       >
         <div className={styles.swatchGrid}>
           {colorTokenPaths.map((path) => (
@@ -183,25 +245,6 @@ export default function TokenStories() {
             </div>
           ))}
         </div>
-      </Story>
-
-      <Story title="Type scale" description="Semantic roles, not raw sizes.">
-        <Stack $gap="md">
-          {['display', 'heading', 'subheading', 'body', 'label', 'caption'].map((role) => (
-            <div key={role} className={styles.scaleRow}>
-              <span className={styles.scaleLabel}>{role}</span>
-              <span
-                style={{
-                  fontSize: theme.semantic.typography[role].size,
-                  fontWeight: theme.semantic.typography[role].weight,
-                  lineHeight: theme.semantic.typography[role].lineHeight,
-                }}
-              >
-                The quick brown fox
-              </span>
-            </div>
-          ))}
-        </Stack>
       </Story>
 
       <Story title="Spacing scale">

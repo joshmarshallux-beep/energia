@@ -19,8 +19,8 @@
 }
 
 .swatchName {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-secondary);
   word-break: break-all;
 }
@@ -38,8 +38,8 @@
 }
 
 .scaleLabel {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   min-width: 7rem;
   color: var(--semantic-colors-text-secondary);
 }
@@ -80,14 +80,13 @@
 }
 
 .curveName {
-  @include typography(label);
+  @include text-style(label);
   color: var(--semantic-colors-text-primary);
 }
 
 .curveMeta {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
-  font-size: 0.6875rem;
+  @include text-style(caption);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-muted);
   word-break: break-all;
 }
@@ -131,20 +130,20 @@
 }
 
 .roleName {
-  @include typography(label);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(label);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-primary);
   word-break: break-all;
 }
 
 .roleValue {
-  @include typography(caption);
-  font-family: var(--global-fontFamilies-mono);
+  @include text-style(body-small);
+  font-family: var(--global-font-fontFamily-mono);
   color: var(--semantic-colors-text-secondary);
 }
 
 .roleUsage {
-  @include typography(caption);
+  @include text-style(body-small);
   color: var(--semantic-colors-text-secondary);
 }
 
@@ -154,7 +153,40 @@
   height: 2.5rem;
   border-radius: var(--global-radii-md);
   border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  font-family: var(--global-font-fontFamily-main);
-  font-size: 1.125rem;
-  font-weight: 700;
+  @include text-style(heading-5);
+}
+
+.typeList {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) 1fr;
+  align-items: baseline;
+  gap: var(--global-spacing-lg);
+  padding-block: var(--global-spacing-md);
+  border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 48rem) {
+    grid-template-columns: 1fr;
+    gap: var(--global-spacing-sm);
+  }
+}
+
+.typeMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--global-spacing-xs);
+}
+
+.typeSample {
+  margin: 0;
+  color: var(--semantic-colors-text-primary);
+  overflow-wrap: anywhere;
 }

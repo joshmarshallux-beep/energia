@@ -3,7 +3,7 @@
  *
  * No icon dependency is installed on purpose — this keeps the boilerplate
  * portable. Every icon draws with `currentColor`, so it inherits whatever
- * semantic text token its parent component sets, in both light and dark mode.
+ * semantic text token its parent component sets.
  *
  * Icons are the one exception to the three-file component pattern: they are
  * single-element presentational primitives, so they live together here as

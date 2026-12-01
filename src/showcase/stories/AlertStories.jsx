@@ -22,7 +22,7 @@ export function Hero({ variant, title, dismissible }) {
         title={title ? 'Heads up' : undefined}
         onDismiss={dismissible ? () => {} : undefined}
       >
-        This library ships light and dark modes from one set of semantic tokens.
+        Every colour in this library comes from one set of semantic tokens.
       </Alert>
     </div>
   );
@@ -36,7 +36,7 @@ export default function AlertStories() {
       <Story title="Variants" description="The four feedback families.">
         <Stack>
           <Alert variant="info" title="Heads up">
-            This library ships light and dark modes from one set of semantic tokens.
+            Every colour in this library comes from one set of semantic tokens.
           </Alert>
           <Alert variant="success" title="Saved">
             Your changes have been published.

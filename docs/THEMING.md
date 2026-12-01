@@ -2,7 +2,7 @@
 
 ## Overview
 
-Styling uses **SCSS modules** and CSS variables, driven by a three-layer token system that mirrors a Figma variable hierarchy: **global → semantic → component**. `src/theme/tokens.css` is generated from those JS tokens. Light and dark switch with `data-theme` on the document element.
+Styling uses **SCSS modules** and CSS variables, driven by a three-layer token system that mirrors a Figma variable hierarchy: **global → semantic → component**. `src/theme/tokens.css` is generated from those JS tokens. There is one colour mode, light, matching the One Account UAT site.
 
 The guiding rule of this library:
 
@@ -16,21 +16,19 @@ Figma variable collections
        ↓
 src/theme/global.js          Layer 1 — raw primitives
        ↓
-src/theme/semantic.js        Layer 2 — purpose, with light + dark modes
+src/theme/semantic.js        Layer 2 — purpose: colour roles and text styles
        ↓
 src/theme/components.js      Layer 3 — per-component geometry
        ↓
 src/theme/_mixins.scss       Shared treatments, including the hover state and glass
 src/theme/motion.js          Curves, durations, gestures, amplitudes
        ↓
-src/theme/index.js           createTheme(mode) resolves the JS object
+src/theme/index.js           createTheme() resolves the JS object
        ↓
 src/theme/tokens.css         The same values as CSS variables (generated)
 src/theme/globals.css        Reset and document defaults
        ↓
-src/theme/ThemeProvider.js   Sets data-theme for the active colour mode
-       ↓
-src/app/layout.js            Imports the CSS and mounts ThemeProvider
+src/app/layout.js            Imports the CSS
 ```
 
 Motion and the glass material are part of the same token system but large
@@ -38,7 +36,7 @@ enough to document separately — see **MOTION.md**.
 
 ## Layer 1 — Global tokens (`global.js`)
 
-Raw values with no meaning attached: colour ramps, the type scale, spacing, radii, border widths, control heights, shadows, motion, z-index and opacities.
+Raw values with no meaning attached: colour ramps, the Energia fonts, font sizes and weights, spacing, radii, border widths, control heights, shadows, motion, z-index and opacities.
 
 ```javascript
 export const global = {
@@ -61,15 +59,13 @@ export const global = {
 
 Maps primitives to *roles*. This is the layer components actually read.
 
-It exports **two objects of identical shape**, one per colour mode:
+It exports one object, the library's single (light) colour mode:
 
 ```javascript
-export const semantic = { light, dark };
+export const semantic = light;
 ```
 
-That identical shape is what makes the Figma mapping 1:1 — a "Semantic" collection with Light and Dark modes.
-
-Each mode contains:
+It contains the Energia roles taken from UAT (`background`, `surface`, `text`, `button`, `input` and the rest), the text styles (`textStyle`, see below), and the library's general roles:
 
 | Group | Purpose |
 |-------|---------|
@@ -81,8 +77,22 @@ Each mode contains:
 | **`colors.state`** | **the shared interaction tokens — see below** |
 | `colors.glass` | translucent surface, inner highlight and shade for frosted panes |
 | `colors.dispersion` | decorative accents for backdrops behind glass — never interactive states |
-| `shadows` | elevation set for that mode |
-| `typography`, `motion` | mode-independent, shared by both |
+| `shadows` | elevation set |
+| `motion` | CSS transitions |
+
+### The `textStyle` group
+
+The library's one type scale, taken from the One Account UAT site, which is the source of truth. There is no other set of type roles: every component, the page body and the showcase read these.
+
+- **Display and headings** in Locator-Bold: `display`, `heading-1` to `heading-6`.
+- **Titles**: `title-section`, `alert-title`, `title-modal`, `title-card`, `title-card-header`.
+- **Body** in Nunito: `body-large`, `body-paragraph`, `body`, `body-small`, `alert-body`.
+- **Forms**: `label`, `input`, `option`, `error`.
+- **Navigation and controls**: `nav`, `tab`, `accordion`, `button`, `button-small`, `filter`, `link`, `breadcrumb`, `table-header`, `caption`.
+
+Each style's comment names the UAT rule it was copied from. Sizes that change on smaller screens are in `textStyleResponsive`, keyed by UAT's two breakpoints (1024.98px and 1199.98px), and `tokens.css` writes them into media queries. So `@include text-style(heading-1)` gives 42px on desktop and 28px below 1025px with no media query in the component.
+
+To add a style, copy it from a UAT rule, add it to `textStyle` (and to `textStyleResponsive` if UAT changes it on smaller screens), then regenerate `tokens.css`.
 
 ### The `state` group
 
@@ -112,8 +122,9 @@ export function createComponents(semantic) {
 
 The split used throughout:
 
-- **Geometry** (height, padding, radius, font size) → lives here.
+- **Geometry** (height, padding, radius) → lives here.
 - **Colour** → comes from semantic tokens at the point of use.
+- **Type** → comes from the semantic text styles, through `@include text-style(name)`.
 
 The `field` entry is shared: Input, Textarea, Select and SearchBar all read it, which is why they are pixel-identical.
 
@@ -129,7 +140,8 @@ Tokens make the *values* shared; mixins make the *treatment* shared.
 | `field-base($size)` | Input, Textarea, Select trigger, SearchBar |
 | `disabled-state` | anything disableable |
 | `visually-hidden` | the native inputs behind Checkbox / Radio / Switch |
-| `truncate`, `typography($role)` | general |
+| `truncate` | general |
+| `text-style($name)` | Energia text styles from the UAT type scale; resizes at UAT's breakpoints with no media query |
 | `hover-surface`, `hover-border`, `hover-text` | the shared hover state — see MOTION.md |
 | `glass-panel`, `glass-panel-strong` | frosted panes: menus, modals, tooltips, glass Cards |
 
@@ -145,58 +157,32 @@ Tokens make the *values* shared; mixins make the *treatment* shared.
 ## Resolving the theme (`index.js`)
 
 ```javascript
-export function createTheme(mode = 'light') {
-  const resolved = semantic[mode] ?? semantic.light;
-
+export function createTheme() {
   return {
-    mode,
     global,
-    semantic: resolved,
-    components: createComponents(resolved),
+    semantic,
+    components: createComponents(semantic),
+    motion,
+    textStyleResponsive,
   };
 }
 ```
 
-`scripts/emit-tokens.mjs` writes those resolved values to `src/theme/tokens.css`. A path such as `semantic.colors.text.primary` becomes `--semantic-colors-text-primary`. Light values are on `:root`. Dark overrides, only where the value differs, sit under `[data-theme="dark"]`.
+`scripts/emit-tokens.mjs` writes those resolved values to `src/theme/tokens.css`. A path such as `semantic.colors.text.primary` becomes `--semantic-colors-text-primary`. Every value is on `:root`. Text styles that change on smaller screens get their overrides in `@media (max-width: …)` blocks at UAT's breakpoints, generated from `textStyleResponsive` in `semantic.js`.
 
-Stylesheets then read one variable in either mode:
+Stylesheets then read the variable:
 
 ```scss
 color: var(--semantic-colors-text-primary);
 ```
 
-No stylesheet contains an `if (dark)`. Regenerate after a token edit:
+Regenerate after a token edit:
 
 ```bash
 node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs
 ```
 
 JavaScript that needs the object — token stories, shader tints — calls `useTheme()` from `@/theme/ThemeProvider`.
-
-## Colour mode (`src/context/ThemeModeContext.js`)
-
-The active mode lives in a context and persists to `localStorage`.
-
-```javascript
-'use client';
-import { useThemeMode } from '@/context/ThemeModeContext';
-
-function ModeToggle() {
-  const { mode, toggleMode } = useThemeMode();
-  return <Button onClick={toggleMode}>{mode === 'light' ? 'Dark' : 'Light'}</Button>;
-}
-```
-
-`localStorage` is read through `useSyncExternalStore` rather than copied into state in an effect. Two benefits:
-
-- **No hydration mismatch** — React uses `getServerSnapshot` for the server render *and* the first client render, then re-renders with the stored value.
-- **Cross-tab sync** — via the `storage` event, for free.
-
-Set the starting mode in `layout.js`:
-
-```javascript
-<ThemeProvider defaultMode="dark">{children}</ThemeProvider>
-```
 
 ## Document styles (`globals.css`)
 
@@ -207,14 +193,12 @@ Set the starting mode in `layout.js`:
 - provides a fallback `:focus-visible` outline;
 - honours `prefers-reduced-motion`.
 
-`color-scheme` is set in JavaScript, not in this file. `ThemeProvider` writes `document.documentElement.dataset.theme` and `style.colorScheme`. An inline script in `layout.js` does the same from `localStorage` before paint, so the first frame matches the stored mode. The storage key is `ui-theme-mode`.
-
 ## Mapping to Figma
 
 | Code | Figma |
 |------|-------|
 | `global.js` | "Primitives" variable collection |
-| `semantic.js` | "Semantic" collection, **modes: Light / Dark** |
+| `semantic.js` | "Semantic" collection (one mode) |
 | `components.js` | "Components" collection |
 | A component's props | Component properties / variant set |
 | `state.*` tokens | The variables bound to interaction states |
@@ -223,4 +207,4 @@ Because both sides share the same names and the same layering, a change in eithe
 
 ## How a page receives the theme
 
-`layout.js` imports `tokens.css` and `globals.css`, then mounts `ThemeProvider`. CSS modules are ordinary stylesheets, so they do not need a style registry or a compiler flag. The only mode switch is the `data-theme` attribute on `<html>`.
+`layout.js` imports `tokens.css` and `globals.css`. CSS modules are ordinary stylesheets, so they do not need a style registry or a compiler flag.
