@@ -97,6 +97,8 @@
   --components-modal-widths-md: 32rem;
   --components-modal-widths-sm: 22rem;
   --components-radio-borderWidth: 1px;
+  --components-radio-boxRadius: 0.125rem;
+  --components-radio-check: 68.2%;
   --components-radio-dot: 59.5%;
   --components-radio-focus-offset: 0.125rem;
   --components-radio-focus-width: 2px;
@@ -422,6 +424,7 @@
   --semantic-radio-radio-border-disabled: #C2C2C2;
   --semantic-radio-radio-border-error: #EF4444;
   --semantic-radio-radio-border-hover: #797A7A;
+  --semantic-radio-radio-check: #FFFFFF;
   --semantic-radio-radio-label: #474747;
   --semantic-radio-radio-label-disabled: #C2C2C2;
   --semantic-radio-radio-selected: #AF195F;

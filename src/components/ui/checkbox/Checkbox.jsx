@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { CheckIcon, MinusIcon } from '@/components/icons';
+import { CheckMarkIcon, MinusIcon } from '@/components/icons';
 import { useInteractiveMotion } from '@/hooks/useInteractiveMotion';
 import { useStateMotion } from '@/hooks/useStateMotion';
 import { cx } from '@/lib/cx';
@@ -17,6 +17,9 @@ import styles from './Checkbox.module.scss';
  * @param {'sm'|'md'} size
  *
  * States: hover, focus, checked, indeterminate, disabled, error.
+ *
+ * Styled to the Energia library's Checkbox set (Type=Multi-Select) and shares
+ * the radio/* tokens with Radio, which is the same set's Type=Radio.
  *
  * Motion: the box takes the shared hover and press gestures at the `choice`
  * amplitude; the tick pops in separately so the mark reads as landing in the
@@ -88,7 +91,7 @@ export default function Checkbox({
         aria-hidden="true"
       >
         <span className={styles.mark} ref={markRef}>
-          {indeterminate ? <MinusIcon /> : <CheckIcon />}
+          {indeterminate ? <MinusIcon className={styles.minus} /> : <CheckMarkIcon />}
         </span>
       </span>
 

@@ -123,6 +123,8 @@ const shared = {
     'radio-label': global.tertiary['tertiary-1']['800'],
     'radio-label-disabled': global.tertiary['tertiary-1']['200'],
     'radio-border-error': global.colors.red500,
+    // Checkbox (Type=Multi-Select) shares the radio roles; the tick is white.
+    'radio-check': global.shades.white,
   },
   text: {
     'text-on-colour': global.neutral['neutral-50'],
