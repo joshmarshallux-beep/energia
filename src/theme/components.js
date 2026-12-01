@@ -253,18 +253,25 @@ export function createComponents(semantic) {
       offset: global.spacing.sm,
     },
 
+    // Energia molecule/accordion: each item is its own white card.
     accordion: {
-      radius: global.radii.lg,
-      borderWidth: global.borderWidths.thin,
+      radius: global.radii.sm, // 4px
+      gap: global.spacing.sm, // 8px between items (not drawn in the library)
+      fontFamily: global.font['fontFamily-body'],
       trigger: {
-        paddingX: global.spacing.lg,
-        paddingY: global.spacing.lg,
-        fontSize: global.fontSizes.md,
-        fontWeight: global.fontWeights.medium,
+        paddingX: global.spacing.xl, // 24px
+        paddingY: '1.25rem', // 20px
+        gap: global.spacing.sm, // 8px
+        fontSize: global.fontSizes.lg, // 18px
+        fontWeight: global.fontWeight['fontWeight-bold'],
+        lineHeight: '1.25rem', // 20px
+        iconSize: '1.5rem', // 24px
       },
       panel: {
-        paddingX: global.spacing.lg,
-        paddingBottom: global.spacing.lg,
+        paddingX: '1.25rem', // 20px
+        paddingY: global.spacing.xxl, // 32px
+        fontSize: global.fontSizes.md, // 16px
+        lineHeight: global.lineHeights.normal, // 150%
       },
     },
 

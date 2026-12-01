@@ -126,6 +126,18 @@ const shared = {
     // Checkbox (Type=Multi-Select) shares the radio roles; the tick is white.
     'radio-check': global.shades.white,
   },
+  /**
+   * Accordion roles, from the Energia library molecule/accordion. Hover is
+   * not drawn in the library; it reuses the radio hover grey.
+   */
+  accordion: {
+    'accordion-surface': global.shades.white,
+    'accordion-surface-hover': global.tertiary['tertiary-2']['100'],
+    'accordion-title': global.primary['purple-extended']['purple-850'],
+    'accordion-icon': global.primary['purple-extended']['purple-850'],
+    'accordion-body': global.shades.black,
+    'accordion-disabled': global.tertiary['tertiary-1']['200'],
+  },
   text: {
     'text-on-colour': global.neutral['neutral-50'],
     'text-on-colour-disabled': global.neutral['neutral-400'],

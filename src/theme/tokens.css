@@ -1,14 +1,20 @@
 /* Generated from src/theme. Re-run: node --import ./scripts/register-loader.mjs scripts/emit-tokens.mjs */
 
 :root {
-  --components-accordion-borderWidth: 1px;
-  --components-accordion-panel-paddingBottom: 1rem;
-  --components-accordion-panel-paddingX: 1rem;
-  --components-accordion-radius: 0.75rem;
-  --components-accordion-trigger-fontSize: 1rem;
-  --components-accordion-trigger-fontWeight: 500;
-  --components-accordion-trigger-paddingX: 1rem;
-  --components-accordion-trigger-paddingY: 1rem;
+  --components-accordion-fontFamily: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --components-accordion-gap: 0.5rem;
+  --components-accordion-panel-fontSize: 1rem;
+  --components-accordion-panel-lineHeight: 1.5;
+  --components-accordion-panel-paddingX: 1.25rem;
+  --components-accordion-panel-paddingY: 2rem;
+  --components-accordion-radius: 0.25rem;
+  --components-accordion-trigger-fontSize: 1.125rem;
+  --components-accordion-trigger-fontWeight: 700;
+  --components-accordion-trigger-gap: 0.5rem;
+  --components-accordion-trigger-iconSize: 1.5rem;
+  --components-accordion-trigger-lineHeight: 1.25rem;
+  --components-accordion-trigger-paddingX: 1.5rem;
+  --components-accordion-trigger-paddingY: 1.25rem;
   --components-alert-borderWidth: 1px;
   --components-alert-gap: 0.75rem;
   --components-alert-iconSize: 1.25rem;
@@ -262,6 +268,7 @@
   --global-primary-pink-pink-01: #A6255F;
   --global-primary-pink-pink-02: #E10078;
   --global-primary-primary2-primary2-600: #D44385;
+  --global-primary-purple-extended-purple-850: #3F297B;
   --global-radii-full: 9999px;
   --global-radii-lg: 0.75rem;
   --global-radii-md: 0.5rem;
@@ -271,6 +278,7 @@
   --global-secondary-orange-extended-orange-500: #E57F4E;
   --global-secondary-orange-extended-orange-700: #CB6634;
   --global-secondary-orange-orange-600: #E2713A;
+  --global-shades-black: #000000;
   --global-shades-white: #FFFFFF;
   --global-shadows-dark-lg: 0 12px 28px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.45);
   --global-shadows-dark-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
@@ -310,6 +318,12 @@
   --global-zIndex-raised: 10;
   --global-zIndex-sticky: 1100;
   --global-zIndex-tooltip: 1400;
+  --semantic-accordion-accordion-body: #000000;
+  --semantic-accordion-accordion-disabled: #C2C2C2;
+  --semantic-accordion-accordion-icon: #3F297B;
+  --semantic-accordion-accordion-surface: #FFFFFF;
+  --semantic-accordion-accordion-surface-hover: #F2F3F3;
+  --semantic-accordion-accordion-title: #3F297B;
   --semantic-button-button-disabled: #E2E8F0;
   --semantic-button-button-primary: #AF195F;
   --semantic-button-button-primary-hover: #D95892;
