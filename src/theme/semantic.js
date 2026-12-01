@@ -106,6 +106,24 @@ const shared = {
     'button-tertiary-disabled': global.neutral['neutral-100'],
     'button-disabled': global.neutral['neutral-200'],
   },
+  /**
+   * Radio roles, from the Energia Checkbox component set (Type=Radio). The
+   * library binds primitives directly, so these follow the `input/*` naming.
+   * Disabled is drawn in greys rather than faded. Focus reuses focus/focus
+   * and error reuses the input error red; neither is drawn in the library.
+   */
+  radio: {
+    'radio-surface': global.shades.white,
+    'radio-border': global.tertiary['tertiary-1']['600'],
+    'radio-surface-hover': global.tertiary['tertiary-2']['100'],
+    'radio-border-hover': global.tertiary['tertiary-2']['600'],
+    'radio-selected': global.primary['pink-extended']['pink-700'],
+    'radio-surface-disabled': global.tertiary['tertiary-1']['50'],
+    'radio-border-disabled': global.tertiary['tertiary-1']['200'],
+    'radio-label': global.tertiary['tertiary-1']['800'],
+    'radio-label-disabled': global.tertiary['tertiary-1']['200'],
+    'radio-border-error': global.colors.red500,
+  },
   text: {
     'text-on-colour': global.neutral['neutral-50'],
     'text-on-colour-disabled': global.neutral['neutral-400'],
