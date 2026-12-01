@@ -206,6 +206,10 @@ export function createComponents(semantic) {
         md: { circle: '1.5rem', font: global.fontSizes.md },
       },
       dot: '59.5%', // 13.09px dot inside the 22px area within the 1px border
+      // Checkbox (Type=Multi-Select) uses the same tokens with a 2px box radius
+      // and a 14x10 tick in the 24px box. No radii step is 2px, so it is set here.
+      boxRadius: '0.125rem',
+      check: '68.2%', // 15px exported tick (14px glyph plus stroke) in the 22px area within the 1px border
       borderWidth: global.borderWidths.thin,
       gap: global.spacing.md,
       fontFamily: global.font['fontFamily-body'],

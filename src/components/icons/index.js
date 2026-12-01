@@ -49,6 +49,30 @@ export const CheckIcon = (props) => (
   </Icon>
 );
 
+/**
+ * Energia checkbox tick, exported from the library's Checkbox component
+ * (Type=Multi-Select). A filled glyph with its own 15x11 viewBox, so it does
+ * not use the stroked 24px Icon wrapper.
+ */
+export const CheckMarkIcon = ({ size = '1em', ...props }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 15 11"
+    fill="currentColor"
+    stroke="currentColor"
+    aria-hidden="true"
+    focusable="false"
+    {...props}
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M4.30491 7.16598C4.69256 7.54095 5.30773 7.54095 5.69539 7.16598L12.3432 0.735835C12.6683 0.421386 13.1842 0.421387 13.5093 0.735835C13.85 1.06544 13.85 1.61177 13.5093 1.94138L5.69539 9.49941C5.30773 9.87438 4.69256 9.87438 4.30491 9.49941L0.755622 6.06634C0.414858 5.73673 0.414858 5.1904 0.755622 4.8608C1.08071 4.54635 1.5966 4.54635 1.92169 4.8608L4.30491 7.16598Z"
+    />
+  </svg>
+);
+
 export const MinusIcon = (props) => (
   <Icon {...props}>
     <path d="M5 12h14" />
