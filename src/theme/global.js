@@ -99,20 +99,30 @@ export const global = {
   },
 
   neutral: {
+    'neutral-100': '#F1F5F9',
     'neutral-300': '#CBD5E1',
+    'neutral-400': '#94A3B8',
     'neutral-500': '#64748B',
+    'neutral-600': '#475569',
+    'neutral-800': '#1E293B',
   },
 
   /**
-   * ENERGIA TYPOGRAPHY — Figma "Typography Tokens". The family resolves to the
-   * Roboto face loaded with next/font in app/layout.js (exposed as
-   * --font-roboto); Figma stores the plain family name "Roboto".
+   * ENERGIA TYPOGRAPHY — Figma "Typography Tokens". The families resolve to
+   * the faces loaded with next/font in app/layout.js (exposed as
+   * --font-roboto and --font-nunito); Figma stores the plain family names
+   * "Roboto" and "Nunito".
+   *
+   * `fontFamily-body` is the Nunito face the library's form text styles use
+   * (label/label-m-bold, Paragraph/P2/Regular, body/body-xs).
    */
   font: {
     'fontFamily-main': "var(--font-roboto), Roboto, system-ui, sans-serif",
+    'fontFamily-body': "var(--font-nunito), Nunito, system-ui, sans-serif",
   },
 
   fontWeight: {
+    'fontWeight-regular': 400, // "Regular" in Figma
     'fontWeight-bold': 700, // "Bold" in Figma
   },
 

@@ -11,25 +11,33 @@
   width: 100%;
 }
 
+/* Energia label/label-m-bold. The library keeps the label colour when the
+   field is disabled, so .disabled only changes the cursor. */
 .label {
-  @include typography(label);
-  color: var(--semantic-colors-text-secondary);
+  font-family: var(--components-field-label-fontFamily);
+  font-size: var(--components-field-label-fontSize);
+  font-weight: var(--components-field-label-fontWeight);
+  line-height: var(--components-field-label-lineHeight);
+  color: var(--semantic-input-input-label);
 
   &.disabled {
-    color: var(--semantic-colors-text-disabled);
+    cursor: not-allowed;
   }
 
   span[data-required] {
-    color: var(--semantic-colors-state-errorText);
+    color: var(--semantic-input-input-error);
     margin-left: var(--global-spacing-xxs);
   }
 }
 
+/* Energia body/body-xs */
 .help {
-  @include typography(caption);
-  color: var(--semantic-colors-text-muted);
+  font-family: var(--components-field-help-fontFamily);
+  font-size: var(--components-field-help-fontSize);
+  line-height: var(--components-field-help-lineHeight);
+  color: var(--semantic-input-input-helper);
 
   &.error {
-    color: var(--semantic-colors-state-errorText);
+    color: var(--semantic-input-input-error);
   }
 }

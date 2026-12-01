@@ -34,17 +34,17 @@
 
 .value {
   @include truncate;
-  color: var(--semantic-colors-text-primary);
+  color: var(--semantic-input-input-text);
 
   &.placeholder {
-    color: var(--semantic-colors-text-placeholder);
+    color: var(--semantic-input-input-placeholder);
   }
 }
 
 .chevron {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--semantic-colors-text-muted);
+  color: var(--semantic-input-input-icon);
   transition: transform var(--semantic-motion-fast);
   transform: rotate(0deg);
 

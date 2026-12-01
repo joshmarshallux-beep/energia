@@ -37,13 +37,13 @@
   font: inherit;
 
   &::placeholder {
-    color: var(--semantic-colors-text-placeholder);
+    color: var(--semantic-input-input-placeholder);
   }
 
   &:disabled {
     cursor: not-allowed;
-    color: var(--semantic-colors-text-disabled);
-    -webkit-text-fill-color: var(--semantic-colors-text-disabled);
+    color: var(--semantic-input-input-text-disabled);
+    -webkit-text-fill-color: var(--semantic-input-input-text-disabled);
   }
 }
 
@@ -52,7 +52,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--semantic-colors-text-muted);
+  color: var(--semantic-input-input-icon);
 }
 
 .sm .icon svg {
