@@ -91,3 +91,59 @@
   color: var(--semantic-colors-text-muted);
   word-break: break-all;
 }
+
+.roleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--global-spacing-xs);
+  padding: var(--global-spacing-md);
+  border-radius: var(--global-radii-md);
+
+  &[data-on='brand'] {
+    .roleName,
+    .roleValue,
+    .roleUsage {
+      color: var(--semantic-text-text-on-colour);
+    }
+  }
+}
+
+.roleRow {
+  display: grid;
+  grid-template-columns: 4rem minmax(14rem, 1fr) minmax(10rem, auto) 2fr;
+  align-items: center;
+  gap: var(--global-spacing-md);
+
+  @media (max-width: 48rem) {
+    grid-template-columns: 3rem 1fr;
+
+    .roleValue,
+    .roleUsage {
+      grid-column: 2;
+    }
+  }
+}
+
+.roleChip {
+  height: 2.5rem;
+  border-radius: var(--global-radii-md);
+  border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
+}
+
+.roleName {
+  @include typography(label);
+  font-family: var(--global-fontFamilies-mono);
+  color: var(--semantic-colors-text-primary);
+  word-break: break-all;
+}
+
+.roleValue {
+  @include typography(caption);
+  font-family: var(--global-fontFamilies-mono);
+  color: var(--semantic-colors-text-secondary);
+}
+
+.roleUsage {
+  @include typography(caption);
+  color: var(--semantic-colors-text-secondary);
+}
