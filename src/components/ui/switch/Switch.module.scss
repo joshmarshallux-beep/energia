@@ -63,7 +63,7 @@
 .thumb {
   width: var(--components-switchControl-sizes-md-thumb);
   height: var(--components-switchControl-sizes-md-thumb);
-  border-radius: var(--global-radii-full);
+  border-radius: var(--components-switchControl-thumbRadius);
   background: var(--global-colors-white);
   box-shadow: var(--global-shadows-light-sm);
   transform: translateX(0);

@@ -101,6 +101,7 @@
   --components-switchControl-sizes-sm-height: 1.125rem;
   --components-switchControl-sizes-sm-thumb: 0.875rem;
   --components-switchControl-sizes-sm-width: 2rem;
+  --components-switchControl-thumbRadius: 9999px;
   --components-tabs-gap: 0.25rem;
   --components-tabs-indicatorWidth: 2px;
   --components-tabs-tab-fontSize: 0.875rem;
