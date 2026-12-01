@@ -47,6 +47,27 @@ const surfaceUsage = {
   'surface-accent': 'Icon chips',
 };
 
+// Where each text role was found on UAT, and the background it sits on there.
+const textUsage = {
+  'text-strong': ['Page and section titles, balances, emphasised figures', 'light'],
+  'text-default': ['Default copy: nav drawer, alerts, form labels, unstyled text', 'light'],
+  'text-soft': ['Table rows, card bodies, meter readings', 'light'],
+  'text-secondary': ['Banner copy, FAQ items, table headers', 'light'],
+  'text-subtle': ['Panel selector titles, bottom nav labels', 'light'],
+  'text-heading': ['Headings, modal titles, nav links', 'light'],
+  'text-brand': ['Tabs, accordion headers, guide links', 'light'],
+  'text-alert-title': ['Alert titles, notification subjects', 'light'],
+  'text-accent': ['Active nav, pink links, ghost buttons', 'light'],
+  'text-accent-strong': ['Card titles, account selector', 'light'],
+  'text-link': ['Default links, list bullets, detail labels', 'light'],
+  'text-on-brand': ['Everything on the brand canvas; filled Button labels', 'brand'],
+  'text-on-colour': ['Figma value, unused: Button now uses text-on-brand', 'colour'],
+  'text-on-colour-disabled': ['Library Button disabled label (Figma)', 'colour'],
+  'text-placeholder': ['Form placeholders', 'light'],
+  'text-disabled': ['Disabled buttons and controls', 'light'],
+  'text-error': ['Validation messages', 'light'],
+};
+
 /** Reads a dotted path off the resolved semantic colours. */
 const read = (colors, path) => path.split('.').reduce((value, key) => value?.[key], colors);
 
@@ -94,6 +115,32 @@ export default function TokenStories() {
         description="Containers placed on background-default or background-subtle: the base card first, then its tints and states."
       >
         <div className={styles.roleList}>{lightSurfaces.map((entry) => roleRow(entry, surfaceUsage))}</div>
+      </Story>
+
+      <Story
+        title="Text"
+        description="Ordered by the background the text sits on, then from strongest to weakest. Each sample is drawn on the background UAT uses it on."
+      >
+        <div className={styles.roleList}>
+          {Object.entries(theme.semantic.text).map(([name, value]) => {
+            const [usage, on] = textUsage[name] ?? ['', 'light'];
+            const sampleBg = {
+              light: background['background-default'],
+              brand: background['background-brand'],
+              colour: theme.semantic.button['button-primary'],
+            }[on];
+            return (
+              <div key={name} className={styles.roleRow}>
+                <div className={styles.textSample} style={{ background: sampleBg, color: value }}>
+                  Aa
+                </div>
+                <span className={styles.roleName}>{name}</span>
+                <span className={styles.roleValue}>{value}</span>
+                <span className={styles.roleUsage}>{usage}</span>
+              </div>
+            );
+          })}
+        </div>
       </Story>
 
       <Story

@@ -102,6 +102,7 @@ export const global = {
       'pink-50': '#F5D5E4',
       'pink-500': '#D95892',
       'pink-700': '#AF195F',
+      'pink-800': '#B72666',
       'pink-900': '#A6255F',
     },
     // Library "primary/purple-extended--(primary-1)/…". 850 is the Accordion
@@ -128,6 +129,17 @@ export const global = {
       'lilac-grey': '#B1ADBD',
       'purple-muted': '#7767A5',
       'blue-grey': '#E4EBF3',
+      // Text colours hard-coded in UAT CSS:
+      // black-soft   .table-row--light td, .radio--custom label
+      // grey-dark    .table tr, .card .card-body, .meter-readings__* p
+      // purple-alert .alert__title, .notification-subject
+      'black-soft': '#0B0B0B',
+      'grey-dark': '#434343',
+      'purple-alert': '#4B2E8A',
+    },
+    // One Account --eg-misc-validation, the error text red.
+    misc: {
+      'misc-validation': '#BF1515',
     },
   },
 
@@ -156,6 +168,7 @@ export const global = {
       200: '#C2C2C2',
       600: '#707070',
       800: '#474747',
+      900: '#333333',
     },
     'tertiary-2': {
       100: '#F2F3F3',
