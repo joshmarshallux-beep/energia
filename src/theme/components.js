@@ -203,6 +203,7 @@ export function createComponents(semantic) {
         md: { width: '2.75rem', height: '1.5rem', thumb: '1.25rem' },
       },
       radius: global.radii.full,
+      thumbRadius: global.radii.full,
       padding: '0.125rem',
       gap: global.spacing.sm,
     },
