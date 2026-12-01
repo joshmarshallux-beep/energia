@@ -96,10 +96,32 @@ export const global = {
     mono: {
       white: '#FFFFFF',
     },
+    // Energia button pinks: pink-700 is the library's "pink(primary2-700)",
+    // the rest are "pink-extended--(primary-2)/…"
+    'pink-extended': {
+      'pink-50': '#F5D5E4',
+      'pink-500': '#D95892',
+      'pink-700': '#AF195F',
+      'pink-900': '#A6255F',
+    },
+  },
+
+  secondary: {
+    orange: {
+      'orange-600': '#E2713A',
+    },
+    'orange-extended': {
+      'orange-500': '#E57F4E',
+      'orange-700': '#CB6634',
+    },
   },
 
   neutral: {
+    'neutral-50': '#F8FAFC',
+    'neutral-100': '#F1F5F9',
+    'neutral-200': '#E2E8F0',
     'neutral-300': '#CBD5E1',
+    'neutral-400': '#94A3B8',
     'neutral-500': '#64748B',
   },
 
@@ -109,7 +131,9 @@ export const global = {
    * --font-roboto); Figma stores the plain family name "Roboto".
    */
   font: {
-    'fontFamily-main': "var(--font-roboto), Roboto, system-ui, sans-serif",
+    // Locator (Energia's brand face) is a licensed font with no web files in
+    // the repo yet, so Roboto stands in until they are added.
+    'fontFamily-main': "Locator, var(--font-roboto), Roboto, system-ui, sans-serif",
   },
 
   fontWeight: {

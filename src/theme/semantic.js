@@ -90,21 +90,25 @@ const shared = {
    * `--semantic-button-button-primary` in CSS. The library has a single mode,
    * so these are identical in light and dark.
    */
+  // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
+  // its border and label; it only fills when pressed or disabled.
   button: {
-    'button-primary': global.primary.pink['pink-02'],
-    'button-primary-hover': global.primary.primary2['primary2-600'],
-    'button-primary-pressed': global.primary.pink['pink-01'],
-    'button-secondary': global.primary.blue['blue-03'],
-    'button-secondary-hover': global.primary.blue['blue-04'],
-    'button-secondary-pressed': global.primary.blue['blue-02'],
-    'button-tertiary': global.primary.pink['pink-02'],
-    'button-tertiary-hover': global.primary.pink['pink-02'],
-    'button-tertiary-pressed': global.primary.pink['pink-01'],
-    'button-disabled': global.neutral['neutral-300'],
-    'button-disabled-text': global.neutral['neutral-500'],
+    'button-primary': global.primary['pink-extended']['pink-700'],
+    'button-primary-hover': global.primary['pink-extended']['pink-500'],
+    'button-primary-pressed': global.primary['pink-extended']['pink-900'],
+    'button-secondary': global.secondary.orange['orange-600'],
+    'button-secondary-hover': global.secondary['orange-extended']['orange-500'],
+    'button-secondary-pressed': global.secondary['orange-extended']['orange-700'],
+    'button-tertiary': global.primary['pink-extended']['pink-700'],
+    'button-tertiary-hover': global.primary['pink-extended']['pink-500'],
+    'button-tertiary-pressed': global.primary['pink-extended']['pink-500'],
+    'button-tertiary-pressed-fill': global.primary['pink-extended']['pink-50'],
+    'button-tertiary-disabled': global.neutral['neutral-100'],
+    'button-disabled': global.neutral['neutral-200'],
   },
   text: {
-    'text-on-colour': global.primary.mono.white,
+    'text-on-colour': global.neutral['neutral-50'],
+    'text-on-colour-disabled': global.neutral['neutral-400'],
   },
   icon: {
     'icon-inverse': global.primary.mono.white,

@@ -61,38 +61,39 @@ export function createComponents(semantic) {
     field,
 
     /**
-     * Energia button: size comes from padding (Small = sm, Standard = md),
-     * `height` is the resulting box, used as a floor and for iconOnly.
+     * Energia button: size comes from padding (sm = Small, md = Regular,
+     * lg = Large), `height` is the resulting box, used as a floor and for
+     * iconOnly. Label is 20px line height at every size.
      */
     button: {
-      radius: global.radii.sm,
+      radius: '0.3125rem', // 5px
       borderWidth: global.borderWidths.thin,
       fontFamily: global.font['fontFamily-main'],
       fontWeight: global.fontWeight['fontWeight-bold'],
-      lineHeight: global.lineHeights.tight,
-      letterSpacing: '-0.01em',
-      gap: global.spacing.sm,
+      lineHeight: '1.25rem', // 20px
+      letterSpacing: '-0.02em',
+      gap: '0.375rem', // 6px
       sizes: {
         sm: {
-          height: '2.6875rem', // 43px
-          paddingX: global.spacing.lg,
-          paddingY: global.spacing.md,
-          fontSize: global.fontSizes.md,
+          height: '2.25rem', // 36px
+          paddingX: global.spacing.md,
+          paddingY: global.spacing.sm,
+          fontSize: global.fontSizes.sm,
           iconSize: global.sizes.icon.sm,
         },
         md: {
-          height: '3.1875rem', // 51px
-          paddingX: global.spacing.xl,
-          paddingY: global.spacing.lg,
-          fontSize: global.fontSizes.md,
+          height: '2.75rem', // 44px
+          paddingX: '1.125rem', // 18px
+          paddingY: global.spacing.md,
+          fontSize: global.fontSizes.sm,
           iconSize: global.sizes.icon.md,
         },
         lg: {
-          height: '3.375rem', // 54px
-          paddingX: global.spacing.xxl,
-          paddingY: global.spacing.lg,
-          fontSize: global.fontSizes.lg,
-          iconSize: global.sizes.icon.lg,
+          height: '3rem', // 48px
+          paddingX: '1.25rem', // 20px
+          paddingY: '0.875rem', // 14px
+          fontSize: global.fontSizes.md,
+          iconSize: '1.125rem', // 18px
         },
       },
       focus: {

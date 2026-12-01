@@ -36,7 +36,7 @@
   &:disabled:not([aria-busy='true']) {
     background: var(--semantic-button-button-disabled);
     border-color: var(--semantic-button-button-disabled);
-    color: var(--semantic-button-button-disabled-text);
+    color: var(--semantic-text-text-on-colour-disabled);
   }
 
   &[aria-busy='true'] {
@@ -96,22 +96,28 @@
 .primary { @include solid(primary); }
 .secondary { @include solid(secondary); }
 
-// Outline that fills on hover
+// Energia "Ghost CTA": pink outline, lighter on hover, pale fill when pressed
 .tertiary {
   background: transparent;
   color: var(--semantic-button-button-tertiary);
   border-color: var(--semantic-button-button-tertiary);
 
   &:hover:not(:disabled) {
-    background: var(--semantic-button-button-tertiary-hover);
+    color: var(--semantic-button-button-tertiary-hover);
     border-color: var(--semantic-button-button-tertiary-hover);
-    color: var(--semantic-text-text-on-colour);
   }
 
   &:active:not(:disabled) {
-    background: var(--semantic-button-button-tertiary-pressed);
+    background: var(--semantic-button-button-tertiary-pressed-fill);
     border-color: var(--semantic-button-button-tertiary-pressed);
-    color: var(--semantic-text-text-on-colour);
+    color: var(--semantic-button-button-tertiary-pressed);
+  }
+
+  // Disabled keeps the outline, in grey
+  &:disabled:not([aria-busy='true']) {
+    background: var(--semantic-button-button-tertiary-disabled);
+    border-color: var(--semantic-text-text-on-colour-disabled);
+    color: var(--semantic-text-text-on-colour-disabled);
   }
 }
 

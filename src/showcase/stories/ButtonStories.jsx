@@ -47,7 +47,7 @@ export default function ButtonStories() {
 
       <Story
         title="Sizes"
-        description="Energia sizing: height comes from padding. sm is Energia Small (43px), md is Standard (51px), lg steps up to 54px."
+        description="Energia sizing: height comes from padding. sm is Energia Small (36px), md is Regular (44px), lg is Large (48px)."
       >
         <Row>
           <Button size="sm">Small</Button>
