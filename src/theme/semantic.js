@@ -176,9 +176,39 @@ const shared = {
     'accordion-body': global.shades.black,
     'accordion-disabled': global.tertiary['tertiary-1']['200'],
   },
+  /**
+   * TEXT — measured across the same One Account UAT pages as the surfaces.
+   * Ordered by the background the text sits on, then from strongest to
+   * weakest: neutral copy on light, brand and accent copy on light, copy on
+   * brand or colour, then states.
+   */
   text: {
+    // Neutral copy on light, strongest to weakest. UAT draws five
+    // near-blacks (#0B0B0B, #0F172A, #1E2B38, #212529, #333333); they are
+    // consolidated to text-strong and text-default by design decision.
+    'text-strong': global.primary['off-palette']['black-soft'],
+    'text-default': global.tertiary['tertiary-1']['900'],
+    'text-soft': global.primary['off-palette']['grey-dark'],
+    'text-secondary': global.neutral['neutral-600'],
+    'text-subtle': global.tertiary['tertiary-1']['600'],
+    // Brand and accent copy on light
+    'text-heading': global.primary['purple-extended']['purple-900'],
+    'text-brand': global.primary['purple-extended']['purple-850'],
+    'text-alert-title': global.primary['off-palette']['purple-alert'],
+    'text-accent': global.primary['pink-extended']['pink-700'],
+    'text-accent-strong': global.primary['pink-extended']['pink-800'],
+    'text-link': global.secondary.orange['orange-600'],
+    // On brand backgrounds and filled buttons
+    'text-on-brand': global.shades.white,
+    // Library roles from Figma. Button's filled label now reads
+    // text-on-brand to match UAT's pure white; text-on-colour is kept as the
+    // Figma value and is unused. The disabled role is still used by Button.
     'text-on-colour': global.neutral['neutral-50'],
     'text-on-colour-disabled': global.neutral['neutral-400'],
+    // States
+    'text-placeholder': global.neutral['neutral-400'],
+    'text-disabled': global.neutral['neutral-400'],
+    'text-error': global.primary.misc['misc-validation'],
   },
   icon: {
     'icon-inverse': global.primary.mono.white,

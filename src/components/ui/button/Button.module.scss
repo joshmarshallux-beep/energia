@@ -79,7 +79,9 @@
 @mixin solid($role) {
   background: var(--semantic-button-button-#{$role});
   border-color: var(--semantic-button-button-#{$role});
-  color: var(--semantic-text-text-on-colour);
+  // UAT draws filled button labels in pure white, so this reads
+  // text-on-brand rather than the Figma text-on-colour (neutral-50).
+  color: var(--semantic-text-text-on-brand);
 
   &:hover:not(:disabled),
   &[aria-busy='true'] {

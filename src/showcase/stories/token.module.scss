@@ -147,3 +147,14 @@
   @include typography(caption);
   color: var(--semantic-colors-text-secondary);
 }
+
+.textSample {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border-radius: var(--global-radii-md);
+  border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
+  font-family: var(--global-font-fontFamily-main);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
