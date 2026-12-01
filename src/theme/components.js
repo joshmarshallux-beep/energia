@@ -21,39 +21,56 @@ export function createComponents(semantic) {
    * Shared "field" tokens. Input, Textarea, Select and SearchBar all read from
    * this one object, which is what keeps them pixel-identical to each other.
    */
+  /**
+   * Energia field: md is the library's input (52px, 16px padding, 4px
+   * radius, Nunito P2 16/26). sm and lg are not drawn in the library and
+   * step down and up from it.
+   */
   const field = {
-    radius: global.radii.md,
+    radius: global.radii.sm,
     borderWidth: global.borderWidths.thin,
+    fontFamily: global.font['fontFamily-body'],
+    fontWeight: global.fontWeight['fontWeight-regular'],
     fontSize: global.fontSizes.md,
-    gap: global.spacing.sm,
+    lineHeight: '1.625rem', // 26px, Paragraph/P2
+    gap: global.spacing.md,
     sizes: {
       sm: {
-        height: global.sizes.control.sm,
-        paddingX: global.spacing.sm,
-        fontSize: global.fontSizes.sm,
-        iconSize: global.sizes.icon.sm,
-      },
-      md: {
-        height: global.sizes.control.md,
+        height: '2.75rem', // 44px
         paddingX: global.spacing.md,
-        fontSize: global.fontSizes.md,
-        iconSize: global.sizes.icon.md,
-      },
-      lg: {
-        height: global.sizes.control.lg,
-        paddingX: global.spacing.lg,
-        fontSize: global.fontSizes.md,
+        fontSize: global.fontSizes.sm,
         iconSize: global.sizes.icon.lg,
       },
+      md: {
+        height: '3.25rem', // 52px
+        paddingX: global.spacing.lg,
+        fontSize: global.fontSizes.md,
+        iconSize: '1.5rem', // 24px
+      },
+      lg: {
+        height: '3.5rem', // 56px
+        paddingX: '1.25rem', // 20px
+        fontSize: global.fontSizes.lg,
+        iconSize: '1.5rem', // 24px
+      },
+    },
+    // Extra ring outside the border on focus, so the edge reads as 2px
+    // without shifting layout.
+    focus: {
+      width: global.borderWidths.thin,
     },
     label: {
       gap: global.spacing.xs,
-      fontSize: semantic.typography.label.size,
-      fontWeight: semantic.typography.label.weight,
+      fontFamily: global.font['fontFamily-body'],
+      fontSize: global.fontSizes.md,
+      fontWeight: global.fontWeight['fontWeight-bold'],
+      lineHeight: global.lineHeights.tight, // 120%, label/label-m-bold
     },
     help: {
       gap: global.spacing.xs,
-      fontSize: semantic.typography.caption.size,
+      fontFamily: global.font['fontFamily-body'],
+      fontSize: global.fontSizes.xs,
+      lineHeight: global.lineHeights.normal, // 150%, body/body-xs
     },
   };
 

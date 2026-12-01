@@ -107,13 +107,20 @@
   -webkit-backdrop-filter: blur(var(--global-blurs-strong)) saturate(180%);
 }
 
+/*
+ * Energia field surface, shared by Input, Select and Textarea. Colours are the
+ * Energia `input/*` roles; focus thickens the edge with a ring the width of
+ * the border so nothing shifts.
+ */
 @mixin field-base($size: md) {
   width: 100%;
-  font-family: var(--semantic-typography-body-family);
+  font-family: var(--components-field-fontFamily);
+  font-weight: var(--components-field-fontWeight);
   font-size: var(--components-field-sizes-#{$size}-fontSize);
-  color: var(--semantic-colors-text-primary);
-  background: var(--semantic-colors-background-raised);
-  border: var(--components-field-borderWidth) solid var(--semantic-colors-border-default);
+  line-height: var(--components-field-lineHeight);
+  color: var(--semantic-input-input-text);
+  background: var(--semantic-input-input-surface);
+  border: var(--components-field-borderWidth) solid var(--semantic-input-input-border);
   border-radius: var(--components-field-radius);
   transition:
     border-color var(--semantic-motion-fast),
@@ -121,34 +128,40 @@
     background var(--semantic-motion-fast);
 
   &::placeholder {
-    color: var(--semantic-colors-text-placeholder);
+    color: var(--semantic-input-input-placeholder);
   }
 
-  @include hover-border;
+  @include hover {
+    border-color: var(--semantic-input-input-border-hover);
+  }
 
   &:focus-visible,
   &[data-focused='true'] {
-    @include focus-ring;
+    outline: none;
+    border-color: var(--semantic-input-input-border-focus);
+    box-shadow: 0 0 0 var(--components-field-focus-width) var(--semantic-input-input-border-focus);
   }
 
   &[data-invalid='true'] {
-    border-color: var(--semantic-colors-state-errorBorder);
+    border-color: var(--semantic-input-input-border-error);
 
     &:hover:not(:disabled):not([aria-disabled='true']) {
-      border-color: var(--semantic-colors-state-errorBorder);
+      border-color: var(--semantic-input-input-border-error);
     }
 
     &:focus-visible,
     &[data-focused='true'] {
-      @include error-focus-ring;
+      outline: none;
+      border-color: var(--semantic-input-input-border-error);
+      box-shadow: 0 0 0 var(--components-field-focus-width) var(--semantic-input-input-border-error);
     }
   }
 
   &:disabled,
   &[aria-disabled='true'] {
-    background: var(--semantic-colors-state-disabledSurface);
-    border-color: var(--semantic-colors-state-disabledBorder);
-    color: var(--semantic-colors-text-disabled);
+    background: var(--semantic-input-input-surface-disabled);
+    border-color: var(--semantic-input-input-border);
+    color: var(--semantic-input-input-text-disabled);
     cursor: not-allowed;
   }
 }

@@ -116,6 +116,29 @@ const shared = {
   focus: {
     focus: global.primary.blue['blue-03'],
   },
+
+  /**
+   * Form field roles (Input, Select, Textarea), from the Energia input
+   * component. The library binds primitives directly there, so these roles
+   * follow the `button/*` naming. Hover and focus are not drawn in the
+   * library: hover steps the border to neutral-500 and focus reuses
+   * focus/focus. The library's error red is unbound #EF4444, i.e. red500.
+   */
+  input: {
+    'input-surface': global.primary.mono.white,
+    'input-surface-disabled': global.neutral['neutral-100'],
+    'input-border': global.neutral['neutral-300'],
+    'input-border-hover': global.neutral['neutral-500'],
+    'input-border-focus': global.primary.blue['blue-03'],
+    'input-border-error': global.colors.red500,
+    'input-label': global.neutral['neutral-600'],
+    'input-text': global.neutral['neutral-800'],
+    'input-placeholder': global.neutral['neutral-400'],
+    'input-text-disabled': global.neutral['neutral-400'],
+    'input-helper': global.neutral['neutral-500'],
+    'input-error': global.colors.red500,
+    'input-icon': global.neutral['neutral-600'],
+  },
 };
 
 const light = {
