@@ -7,29 +7,21 @@
 .root {
   display: inline-flex;
   align-items: flex-start;
-  gap: var(--components-choice-gap);
+  gap: var(--components-radio-gap);
   cursor: pointer;
 
   &.disabled {
     cursor: not-allowed;
-    opacity: var(--global-opacities-disabled);
   }
 
   input:focus-visible + [data-box] {
-    border-color: var(--semantic-colors-state-focusBorder);
-    box-shadow: 0 0 0 var(--global-borderWidths-ring) var(--semantic-colors-state-focusRing);
+    outline: var(--components-radio-focus-width) solid var(--semantic-focus-focus);
+    outline-offset: var(--components-radio-focus-offset);
   }
 
-  &:hover [data-box] {
-    border-color: var(--semantic-colors-state-hoverBorder);
-  }
-
-  &.checked:hover [data-box] {
-    border-color: var(--semantic-colors-accent-hover);
-  }
-
-  &.disabled:hover [data-box] {
-    border-color: var(--semantic-colors-state-disabledBorder);
+  &:hover:not(.checked):not(.disabled) [data-box] {
+    border-color: var(--semantic-radio-radio-border-hover);
+    background: var(--semantic-radio-radio-surface-hover);
   }
 }
 
@@ -38,48 +30,64 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--components-choice-sizes-md-box);
-  height: var(--components-choice-sizes-md-box);
-  margin-top: 0.0625rem;
-  border: var(--components-choice-borderWidth) solid var(--semantic-colors-border-default);
+  width: var(--components-radio-sizes-md-circle);
+  height: var(--components-radio-sizes-md-circle);
+  border: var(--components-radio-borderWidth) solid var(--semantic-radio-radio-border);
   border-radius: var(--global-radii-full);
-  background: var(--semantic-colors-background-raised);
+  background: var(--semantic-radio-radio-surface);
   transition:
     border-color var(--semantic-motion-fast),
-    box-shadow var(--semantic-motion-fast);
+    background var(--semantic-motion-fast);
 }
 
+/* The 16px circle sits on the first line of the 14px / 150% label. */
 .sm .circle {
-  width: var(--components-choice-sizes-sm-box);
-  height: var(--components-choice-sizes-sm-box);
+  width: var(--components-radio-sizes-sm-circle);
+  height: var(--components-radio-sizes-sm-circle);
+  margin-top: 0.15625rem;
 }
 
 .checked .circle {
-  border-color: var(--semantic-colors-accent-default);
+  border-color: var(--semantic-radio-radio-selected);
 }
 
 .circle[data-invalid='true'] {
-  border-color: var(--semantic-colors-state-errorBorder);
+  border-color: var(--semantic-radio-radio-border-error);
+}
+
+.disabled .circle {
+  border-color: var(--semantic-radio-radio-border-disabled);
+  background: var(--semantic-radio-radio-surface-disabled);
 }
 
 /* Resting scale is the off state. GSAP owns the pop, so transform is not transitioned. */
 .dot {
-  width: 50%;
-  height: 50%;
+  width: var(--components-radio-dot);
+  height: var(--components-radio-dot);
   border-radius: var(--global-radii-full);
-  background: var(--semantic-colors-accent-default);
+  background: var(--semantic-radio-radio-selected);
   opacity: 0;
   transform: scale(0.3);
 }
 
+.disabled .dot {
+  background: var(--semantic-radio-radio-border-disabled);
+}
+
 .label {
-  @include typography(body);
-  font-size: var(--components-choice-sizes-md-font);
-  color: var(--semantic-colors-text-primary);
+  font-family: var(--components-radio-fontFamily);
+  font-size: var(--components-radio-sizes-md-font);
+  font-weight: var(--components-radio-fontWeight);
+  line-height: var(--components-radio-lineHeight);
+  color: var(--semantic-radio-radio-label);
 }
 
 .sm .label {
-  font-size: var(--components-choice-sizes-sm-font);
+  font-size: var(--components-radio-sizes-sm-font);
+}
+
+.disabled .label {
+  color: var(--semantic-radio-radio-label-disabled);
 }
 
 .description {

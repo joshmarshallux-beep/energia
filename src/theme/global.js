@@ -116,6 +116,25 @@ export const global = {
     },
   },
 
+  // Energia greys used by the form controls (Checkbox / Radio):
+  // `tertiary/tertiary-1/600` in Figma is `global.tertiary['tertiary-1']['600']`.
+  tertiary: {
+    'tertiary-1': {
+      50: '#EBEBEB',
+      200: '#C2C2C2',
+      600: '#707070',
+      800: '#474747',
+    },
+    'tertiary-2': {
+      100: '#F2F3F3',
+      600: '#797A7A',
+    },
+  },
+
+  shades: {
+    white: '#FFFFFF',
+  },
+
   neutral: {
     'neutral-50': '#F8FAFC',
     'neutral-100': '#F1F5F9',

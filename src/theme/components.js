@@ -197,6 +197,26 @@ export function createComponents(semantic) {
       gap: global.spacing.sm,
     },
 
+    // Energia radio (Checkbox component set, Type=Radio): 24px circle with a
+    // 1px border, 13.09px selected dot, 12px gap and a Nunito Bold 16/150%
+    // label. The library has one size; sm keeps the previous 16px circle.
+    radio: {
+      sizes: {
+        sm: { circle: '1rem', font: global.fontSizes.sm },
+        md: { circle: '1.5rem', font: global.fontSizes.md },
+      },
+      dot: '59.5%', // 13.09px dot inside the 22px area within the 1px border
+      borderWidth: global.borderWidths.thin,
+      gap: global.spacing.md,
+      fontFamily: global.font['fontFamily-body'],
+      fontWeight: global.fontWeight['fontWeight-bold'],
+      lineHeight: global.lineHeights.normal,
+      focus: {
+        width: global.borderWidths.thick,
+        offset: global.spacing.xxs,
+      },
+    },
+
     switchControl: {
       sizes: {
         sm: { width: '2rem', height: '1.125rem', thumb: '0.875rem' },
