@@ -90,6 +90,44 @@ const shared = {
    * `--semantic-button-button-primary` in CSS. The library has a single mode,
    * so these are identical in light and dark.
    */
+  /**
+   * BACKGROUNDS AND SURFACES — measured across the One Account UAT pages
+   * (billing dashboard, usage, bills, payments, letters, details, meter
+   * readings, notifications, half-hourly usage, renew, help).
+   *
+   * `background/*` is the full-bleed layer a page or band sits on.
+   * `surface/*` is anything placed on a background: cards, panels, rows,
+   * tiles. Both are ordered from furthest back to closest to the viewer,
+   * and surfaces are split by the background they sit on, light or brand.
+   */
+  background: {
+    // Furthest back: the dark brand canvases
+    'background-brand-deep': global.primary['purple-misc']['purple-dark'],
+    'background-brand': global.primary['purple-extended']['purple-850'],
+    // Light canvases
+    'background-subtle': global.neutral['neutral-100'],
+    'background-default': global.shades.white,
+    // In front of everything: the dimmer behind a modal
+    'background-scrim': global.alpha['black-48'],
+  },
+  surface: {
+    // On a brand background, from sunken to raised
+    'surface-brand-sunken': global.primary['purple-misc']['purple-data-box'],
+    'surface-brand-inset': global.primary['purple-extended']['purple-900'],
+    'surface-brand-raised': global.primary['purple-extended']['purple-800'],
+    'surface-brand-raised-strong': global.primary['off-palette']['purple-muted'],
+    'surface-brand-translucent': global.alpha['white-10'],
+    'surface-brand-translucent-strong': global.alpha['white-40'],
+    'surface-brand-tab': global.primary['off-palette']['lilac-grey'],
+    // On a light background, from the base card to its tints and states
+    'surface-default': global.shades.white,
+    'surface-subtle': global.neutral['neutral-100'],
+    'surface-muted': global.tertiary['tertiary-2']['100'],
+    'surface-card-header': global.primary['off-palette']['blue-grey'],
+    'surface-strong': global.neutral['neutral-200'],
+    'surface-accent': global.primary['purple-extended']['purple-100'],
+  },
+
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
   // its border and label; it only fills when pressed or disabled.
   button: {

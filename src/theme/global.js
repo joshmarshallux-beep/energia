@@ -104,10 +104,38 @@ export const global = {
       'pink-700': '#AF195F',
       'pink-900': '#A6255F',
     },
-    // Library "primary/purple-extended--(primary-1)/850", the Accordion title.
+    // Library "primary/purple-extended--(primary-1)/…". 850 is the Accordion
+    // title and the signed-in page background; the rest are the surface
+    // steps measured on the One Account UAT site (its --bs-primary1-* ramp).
     'purple-extended': {
+      'purple-100': '#E5DEF8',
+      'purple-800': '#5D4396',
       'purple-850': '#3F297B',
+      'purple-900': '#3C2373',
     },
+    // One Account "misc" purples: primary--dark and data-box, both darker
+    // than the purple ramp.
+    'purple-misc': {
+      'purple-dark': '#37226F',
+      'purple-data-box': '#261B55',
+    },
+    // Hard-coded in the One Account UAT stylesheet, outside its palette
+    // variables. UAT is the source of truth, so these are kept exact:
+    // lilac-grey  .slider-dashboard .slick-slide (inactive tab)
+    // purple-muted .odp (half-hourly download panel)
+    // blue-grey   .card .card-header (My Details card header)
+    'off-palette': {
+      'lilac-grey': '#B1ADBD',
+      'purple-muted': '#7767A5',
+      'blue-grey': '#E4EBF3',
+    },
+  },
+
+  // Translucent overlays measured on the One Account site.
+  alpha: {
+    'white-10': 'rgba(255, 255, 255, 0.10)',
+    'white-40': 'rgba(255, 255, 255, 0.40)',
+    'black-48': 'rgba(0, 0, 0, 0.48)',
   },
 
   secondary: {
