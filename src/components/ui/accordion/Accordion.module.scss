@@ -1,44 +1,51 @@
 @use '../../../theme/mixins' as *;
 
+/* Energia molecule/accordion: each item is its own white card. */
 .root {
   display: flex;
   flex-direction: column;
+  gap: var(--components-accordion-gap);
   width: 100%;
-  border: var(--components-accordion-borderWidth) solid var(--semantic-colors-border-subtle);
-  border-radius: var(--components-accordion-radius);
-  background: var(--semantic-colors-background-raised);
-  overflow: hidden;
+  font-family: var(--components-accordion-fontFamily);
 }
 
-.item + .item {
-  border-top: var(--components-accordion-borderWidth) solid var(--semantic-colors-border-subtle);
+.item {
+  border-radius: var(--components-accordion-radius);
+  background: var(--semantic-accordion-accordion-surface);
+  overflow: hidden;
 }
 
 .trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--global-spacing-md);
+  gap: var(--components-accordion-trigger-gap);
   width: 100%;
   padding: var(--components-accordion-trigger-paddingY) var(--components-accordion-trigger-paddingX);
+  font-family: inherit;
   font-size: var(--components-accordion-trigger-fontSize);
   font-weight: var(--components-accordion-trigger-fontWeight);
+  line-height: var(--components-accordion-trigger-lineHeight);
   text-align: left;
   border: none;
-  background: transparent;
-  color: var(--semantic-colors-text-primary);
+  border-radius: var(--components-accordion-radius);
+  background: var(--semantic-accordion-accordion-surface);
+  color: var(--semantic-accordion-accordion-title);
   cursor: pointer;
   @include hover-transition;
-  @include hover-surface;
+
+  &:hover:not(:disabled) {
+    background: var(--semantic-accordion-accordion-surface-hover);
+  }
 
   &:focus-visible {
-    @include focus-ring-only;
-    /* Ring sits inside the rounded container. */
-    box-shadow: inset 0 0 0 var(--global-borderWidths-ring) var(--semantic-colors-state-focusRing);
+    outline: none;
+    /* Ring sits inside the card so overflow: hidden doesn't clip it. */
+    box-shadow: inset 0 0 0 var(--global-borderWidths-thick) var(--semantic-focus-focus);
   }
 
   &:disabled {
-    color: var(--semantic-colors-text-disabled);
+    color: var(--semantic-accordion-accordion-disabled);
     cursor: not-allowed;
   }
 }
@@ -46,7 +53,7 @@
 .icon {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--semantic-colors-text-muted);
+  color: var(--semantic-accordion-accordion-icon);
   transition: transform var(--semantic-motion-base);
   transform: rotate(0deg);
 
@@ -55,9 +62,13 @@
   }
 
   svg {
-    width: var(--global-sizes-icon-md);
-    height: var(--global-sizes-icon-md);
+    width: var(--components-accordion-trigger-iconSize);
+    height: var(--components-accordion-trigger-iconSize);
   }
+}
+
+.trigger:disabled .icon {
+  color: var(--semantic-accordion-accordion-disabled);
 }
 
 .panel {
@@ -75,8 +86,8 @@
 }
 
 .content {
-  padding: 0 var(--components-accordion-panel-paddingX) var(--components-accordion-panel-paddingBottom);
-  font-size: var(--global-fontSizes-sm);
-  line-height: var(--global-lineHeights-relaxed);
-  color: var(--semantic-colors-text-secondary);
+  padding: var(--components-accordion-panel-paddingY) var(--components-accordion-panel-paddingX);
+  font-size: var(--components-accordion-panel-fontSize);
+  line-height: var(--components-accordion-panel-lineHeight);
+  color: var(--semantic-accordion-accordion-body);
 }

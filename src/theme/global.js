@@ -104,6 +104,10 @@ export const global = {
       'pink-700': '#AF195F',
       'pink-900': '#A6255F',
     },
+    // Library "primary/purple-extended--(primary-1)/850", the Accordion title.
+    'purple-extended': {
+      'purple-850': '#3F297B',
+    },
   },
 
   secondary: {
@@ -133,6 +137,7 @@ export const global = {
 
   shades: {
     white: '#FFFFFF',
+    black: '#000000',
   },
 
   neutral: {
