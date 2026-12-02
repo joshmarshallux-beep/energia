@@ -22,13 +22,19 @@ const items = [
   { id: 'billing', label: 'Billing', content: 'Not reachable.', disabled: true },
 ];
 
+const dashboardItems = [
+  { id: 'billing', label: 'Billing', content: 'Account summary, balance and the latest bill.' },
+  { id: 'estimate', label: 'Estimate Usage', content: 'Estimate your next bill from a meter reading.' },
+];
+
 export const heroControls = {
-  variant: { type: 'select', options: ['underline', 'pill'], default: 'underline' },
+  variant: { type: 'select', options: ['folder', 'underline', 'pill'], default: 'folder' },
   panel: { type: 'boolean', default: true },
 };
 
 export function Hero({ variant, panel }) {
-  const shown = panel ? items : items.map(({ content, ...rest }) => rest);
+  const source = variant === 'folder' ? dashboardItems : items;
+  const shown = panel ? source : source.map(({ content, ...rest }) => rest);
 
   return (
     <div style={{ width: '100%' }}>
@@ -41,6 +47,14 @@ export function Hero({ variant, panel }) {
 export default function TabsStories() {
   return (
     <>
+      <Story
+        title="Folder"
+        description="UAT's billing dashboard tabs (the default): a centred 550px strip of equal tabs on a white panel, the inactive tab in lilac grey."
+        surface="brand"
+      >
+        <Tabs items={dashboardItems} variant="folder" />
+      </Story>
+
       <Story
         title="Underline"
         description="The indicator uses the selected-border token, and unselected tabs take the shared hover tint."
@@ -63,7 +77,7 @@ export default function TabsStories() {
         title="Controlled"
         description="Pass value and onChange to drive the selection from outside."
       >
-        <Tabs items={items} value="activity" onChange={() => {}} />
+        <Tabs items={items} variant="underline" value="activity" onChange={() => {}} />
       </Story>
 
       <PropsTable
@@ -76,8 +90,8 @@ export default function TabsStories() {
           },
           {
             name: 'variant',
-            type: "'underline' | 'pill'",
-            default: "'underline'",
+            type: "'folder' | 'underline' | 'pill'",
+            default: "'folder'",
             description: 'Indicator treatment.',
           },
           { name: 'value', type: 'string', description: 'Controlled active tab id.' },

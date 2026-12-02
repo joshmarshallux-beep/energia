@@ -101,3 +101,51 @@
     border-radius: var(--global-radii-md);
   }
 }
+
+/* ---- folder (UAT .swipe-tabs on the billing dashboard) ---- */
+.folderRoot {
+  gap: 0;
+}
+
+.list.folder {
+  width: 100%;
+  max-width: var(--components-tabs-folder-maxWidth);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.indicator.folder {
+  display: none;
+}
+
+.tab.folder {
+  flex: 1 1 0;
+  justify-content: center;
+  height: var(--components-tabs-folder-height);
+  padding: 0 var(--global-spacing-sm);
+  border-radius: var(--components-tabs-folder-radius) var(--components-tabs-folder-radius) 0 0;
+  background: var(--semantic-tabs-tab-surface-inactive);
+  color: var(--semantic-tabs-tab-text);
+
+  &:hover:not(:disabled) {
+    background: var(--semantic-tabs-tab-surface-inactive);
+    color: var(--semantic-tabs-tab-text-active);
+  }
+
+  &[aria-selected='true'],
+  &[aria-selected='true']:hover {
+    background: var(--semantic-tabs-tab-surface);
+    color: var(--semantic-tabs-tab-text-active);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-tabs-tab-text-active);
+    outline-offset: -2px;
+  }
+}
+
+.folderPanel {
+  padding: var(--global-spacing-xl);
+  background: var(--semantic-tabs-tab-surface);
+  color: var(--semantic-text-text-soft);
+}

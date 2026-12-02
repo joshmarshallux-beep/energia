@@ -12,6 +12,7 @@ import * as button from './stories/ButtonStories';
 import * as card from './stories/CardStories';
 import * as checkbox from './stories/CheckboxStories';
 import * as commandPalette from './stories/CommandPaletteStories';
+import * as detailList from './stories/DetailListStories';
 import * as divider from './stories/DividerStories';
 import * as drawer from './stories/DrawerStories';
 import * as dropdownMenu from './stories/DropdownMenuStories';
@@ -32,6 +33,7 @@ import * as progress from './stories/ProgressStories';
 import * as radio from './stories/RadioStories';
 import * as searchbar from './stories/SearchBarStories';
 import * as select from './stories/SelectStories';
+import * as sideNav from './stories/SideNavStories';
 import * as skeleton from './stories/SkeletonStories';
 import * as slider from './stories/SliderStories';
 import * as spinner from './stories/SpinnerStories';
@@ -85,6 +87,7 @@ const modulesBySlug = {
   badge,
   card,
   tag,
+  'detail-list': detailList,
   accordion,
   divider,
   skeleton,
@@ -112,6 +115,7 @@ const modulesBySlug = {
   'tab-bar': tabBar,
 
   link,
+  'side-nav': sideNav,
 };
 
 export default function StoryRenderer({ slug, entry }) {

@@ -84,3 +84,50 @@
   gap: var(--global-spacing-sm);
   margin-top: var(--global-spacing-xs);
 }
+
+/* ---- section (UAT .card on My Details) ---- */
+.section {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--semantic-surface-surface-default);
+  border: var(--components-card-borderWidth) solid var(--semantic-card-card-border);
+  border-radius: var(--components-card-section-radius);
+  box-shadow: var(--components-card-section-shadow);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--components-card-section-headerGap);
+  padding: var(--components-card-section-padding);
+  background: var(--semantic-card-card-header-surface);
+  border-bottom: var(--components-card-borderWidth) solid var(--semantic-card-card-border);
+}
+
+.sectionIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--semantic-card-card-title);
+
+  svg {
+    width: var(--components-card-section-iconSize);
+    height: var(--components-card-section-iconSize);
+  }
+}
+
+.sectionTitle {
+  @include text-style(title-card-header);
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--semantic-card-card-title);
+}
+
+.sectionAction {
+  flex-shrink: 0;
+}
+
+.sectionBody {
+  padding: var(--components-card-section-padding);
+}

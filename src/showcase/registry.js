@@ -152,6 +152,12 @@ export const registry = [
     summary: 'Surfaces for grouping content, with image, glass and interactive variants.',
   },
   {
+    slug: 'detail-list',
+    name: 'DetailList',
+    category: 'Data display',
+    summary: 'Label and value pairs in a grid, from My Details.',
+  },
+  {
     slug: 'tag',
     name: 'Tag',
     category: 'Data display',
@@ -286,6 +292,12 @@ export const registry = [
     name: 'TabBar',
     category: 'Layout',
     summary: 'Mobile bottom navigation that replaces the header links below 992px.',
+  },
+  {
+    slug: 'side-nav',
+    name: 'SideNav',
+    category: 'Navigation',
+    summary: 'Section menu beside page content, from My Details.',
   },
   {
     slug: 'link',

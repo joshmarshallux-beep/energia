@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, Card } from '@/components/ui';
+import { Button, Card, DetailList } from '@/components/ui';
+import { PersonalDetailsIcon } from '@/components/icons';
 import { Grid, Hint, PropsTable, Story } from '../kit';
 
 /**
@@ -57,6 +58,30 @@ export default function CardStories() {
           />
           <Card variant="filled" title="Filled" description="Tinted surface with no border." />
         </Grid>
+      </Story>
+
+      <Story
+        title="Section"
+        surface="brand"
+        description="UAT's My Details card: title, 24px icon and an Edit button in a blue-grey header strip; content in the body. Pairs with DetailList."
+      >
+        <Card
+          variant="section"
+          title="Personal details"
+          icon={<PersonalDetailsIcon />}
+          action={<Button size="sm">Edit</Button>}
+        >
+          <DetailList
+            items={[
+              { label: 'Name:', value: 'Jane Doe' },
+              { label: 'Email address:', value: 'name@example.com' },
+              { label: 'Mobile phone:' },
+              { label: 'User name:', value: 'jdoe' },
+              { label: 'Home phone:' },
+              { label: 'Work phone:' },
+            ]}
+          />
+        </Card>
       </Story>
 
       <Story

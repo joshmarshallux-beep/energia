@@ -139,6 +139,8 @@ const shared = {
     'table-header': textStyle('body', 14, 'bold', 1.2, '-0.14px'), // .table th
     caption: textStyle('body', 11, 'bold', '14px'), // .nav-link__title (mobile bottom nav)
     badge: textStyle('body', 12, 'bold', '18px'), // .icon-bell::after (notification count)
+    'detail-label': textStyle('body', 16, 'semibold', '24px'), // My Details .text-bold.label
+    'detail-value': textStyle('body', 16, 'regular', '24px'), // My Details .form-txt
   },
 
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
@@ -303,6 +305,38 @@ const shared = {
     'alert-text': global.tertiary['tertiary-1']['900'],
     'alert-title': global.primary['off-palette']['purple-alert'],
     'alert-shadow': global.alpha['black-30'],
+  },
+
+  // Folder tabs (UAT .swipe-tab on the billing dashboard)
+  tabs: {
+    'tab-surface': global.shades.white,
+    'tab-surface-inactive': global.primary['off-palette']['lilac-grey'],
+    'tab-text': global.tertiary['tertiary-1']['900'],
+    'tab-text-active': global.primary['pink-extended']['pink-800'],
+  },
+
+  // Section card (UAT .card on My Details)
+  card: {
+    'card-border': global.alpha['ink-18'],
+    'card-shadow': global.primary['off-palette']['navy-shadow'],
+    'card-header-surface': global.primary['off-palette']['blue-grey'],
+    'card-title': global.primary['pink-extended']['pink-800'],
+  },
+
+  // Label / value pairs (UAT My Details)
+  detail: {
+    'detail-label': global.secondary.orange['orange-600'],
+    'detail-value': global.primary['off-palette']['grey-dark'],
+  },
+
+  // Section menu (UAT .panel-selector on My Details)
+  sidenav: {
+    'sidenav-surface': global.shades.white,
+    'sidenav-surface-hover': global.neutral['neutral-100'],
+    'sidenav-surface-active': global.neutral['neutral-200'],
+    'sidenav-text': global.tertiary['tertiary-1']['600'],
+    'sidenav-text-active': global.primary['pink-extended']['pink-700'],
+    'sidenav-caret': global.tertiary['tertiary-1']['900'],
   },
 
   // Site-wide message bar under the header (UAT .messagingblock)

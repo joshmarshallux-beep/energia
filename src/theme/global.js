@@ -129,6 +129,8 @@ export const global = {
       'lilac-grey': '#B1ADBD',
       // lilac-light: the footer social icons (UAT footer-social images)
       'lilac-light': '#DBD5E8',
+      // navy-shadow: the UAT .card drop shadow
+      'navy-shadow': '#092340',
       'purple-muted': '#7767A5',
       'blue-grey': '#E4EBF3',
       // Text colours hard-coded in UAT CSS:
@@ -159,6 +161,8 @@ export const global = {
     'black-30': 'rgba(0, 0, 0, 0.30)',
     // UAT select2 highlighted option
     'orange-highlight': 'rgba(243, 163, 106, 0.65)',
+    // UAT .card border (Bootstrap's 17.6% ink)
+    'ink-18': 'rgba(11, 11, 11, 0.176)',
   },
 
   secondary: {
@@ -226,6 +230,7 @@ export const global = {
 
   fontWeight: {
     'fontWeight-regular': 400, // "Regular" in Figma
+    'fontWeight-semibold': 600, // "SemiBold" in Figma
     'fontWeight-bold': 700, // "Bold" in Figma
   },
 

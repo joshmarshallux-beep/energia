@@ -1,0 +1,29 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT My Details: col-md-4 grid, 15px column gap, 25px between rows */
+.root {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--components-detailList-rowGap) var(--components-detailList-columnGap);
+  margin: 0;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(var(--detail-columns, 3), minmax(0, 1fr));
+  }
+}
+
+.item {
+  min-width: 0;
+}
+
+.label {
+  @include text-style(detail-label);
+  color: var(--semantic-detail-detail-label);
+}
+
+.value {
+  @include text-style(detail-value);
+  margin: 0;
+  color: var(--semantic-detail-detail-value);
+  overflow-wrap: anywhere;
+}

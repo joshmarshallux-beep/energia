@@ -7,7 +7,9 @@ import styles from './Card.module.scss';
 /**
  * Card — a surface for grouping related content.
  *
- * @param {'elevated'|'outlined'|'filled'|'glass'|'panel'} variant
+ * @param {'elevated'|'outlined'|'filled'|'glass'|'panel'|'section'} variant
+ *        section is the My Details card: title, icon and action sit in a
+ *        blue-grey header strip, children in the body
  *        panel is the One Account login card; it sets its own padding
  * @param {'sm'|'md'|'lg'} padding
  * @param {boolean} interactive - adds hover lift, active press and focus ring;
@@ -16,6 +18,8 @@ import styles from './Card.module.scss';
  * @param {string} imageAlt  - alt text for the hero image
  * @param {string} title
  * @param {string} description
+ * @param {React.ReactNode} icon   - section only: 24px icon before the title
+ * @param {React.ReactNode} action - section only: e.g. a small Edit button
  * @param {React.ReactNode} footer
  *
  * States (interactive only): hover, active, focus-visible.
@@ -32,6 +36,8 @@ export default function Card({
   title,
   description,
   footer,
+  icon,
+  action,
   as,
   className,
   children,
@@ -42,6 +48,30 @@ export default function Card({
     preset: 'surface',
     disabled: !interactive,
   });
+
+  if (variant === 'section') {
+    const SectionTag = as ?? 'section';
+    return (
+      <SectionTag className={cx(styles.section, className)} {...props}>
+        {(title || icon || action) && (
+          <div className={styles.sectionHeader}>
+            {icon && (
+              <span className={styles.sectionIcon} aria-hidden="true">
+                {icon}
+              </span>
+            )}
+            {title && <h3 className={styles.sectionTitle}>{title}</h3>}
+            {action && <div className={styles.sectionAction}>{action}</div>}
+          </div>
+        )}
+        <div className={styles.sectionBody}>
+          {description && <p className={styles.description}>{description}</p>}
+          {children}
+        </div>
+        {footer && <div className={styles.sectionBody}>{footer}</div>}
+      </SectionTag>
+    );
+  }
 
   return (
     <Tag

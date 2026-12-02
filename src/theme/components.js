@@ -139,6 +139,24 @@ export function createComponents(semantic) {
       pillRadius: global.radii.full,
     },
 
+    // Label / value grid (UAT My Details card body)
+    detailList: {
+      columnGap: '0.9375rem', // 15px
+      rowGap: '1.5625rem', // 25px
+    },
+
+    // Section menu (UAT .panel-selectors)
+    sideNav: {
+      gap: global.spacing.sm, // 8px
+      itemHeight: '3.5rem', // 56px
+      paddingY: global.spacing.lg, // 16px
+      paddingLeft: global.spacing.xl, // 24px
+      paddingRight: global.spacing.lg, // 16px
+      radius: global.radii.sm, // 4px
+      iconSize: '1.25rem', // 20px
+      iconGap: global.spacing.sm, // 8px
+    },
+
     // One Account header (UAT .navigation-header)
     header: {
       maxWidth: '68.75rem', // 1100px
@@ -184,6 +202,14 @@ export function createComponents(semantic) {
         sm: global.spacing.lg,
         md: global.spacing.xl,
         lg: global.spacing.xxl,
+      },
+      // variant="section": the My Details card (UAT .card)
+      section: {
+        radius: '0.234375rem', // 3.75px
+        padding: '1.25rem', // 20px
+        headerGap: global.spacing.sm, // 8px
+        iconSize: global.spacing.xl, // 24px
+        shadow: `0 2px 3px ${global.primary['off-palette']['navy-shadow']}`,
       },
       // variant="panel": the One Account login card (.login-form)
       panel: {
@@ -301,6 +327,12 @@ export function createComponents(semantic) {
     },
 
     tabs: {
+      // variant="folder" (UAT .swipe-tabs)
+      folder: {
+        height: '3.4375rem', // 55px
+        maxWidth: '34.375rem', // 550px
+        radius: '0.3125rem', // 5px
+      },
       gap: global.spacing.xs,
       indicatorWidth: global.borderWidths.thick,
       tab: {

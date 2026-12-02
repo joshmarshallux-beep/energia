@@ -22,7 +22,8 @@ function getNextEnabledIndex(items, from, direction) {
  * Tabs
  *
  * @param {{id: string, label: string, content?: React.ReactNode, disabled?: boolean}[]} items
- * @param {'underline'|'pill'} variant
+ * @param {'folder'|'underline'|'pill'} variant - folder is UAT's billing
+ *        dashboard tabs (.swipe-tab): equal tabs on a white panel
  * @param {string} value        - controlled active tab id
  * @param {string} defaultValue - uncontrolled starting tab id
  *
@@ -34,7 +35,7 @@ function getNextEnabledIndex(items, from, direction) {
  */
 export default function Tabs({
   items = [],
-  variant = 'underline',
+  variant = 'folder',
   value,
   defaultValue,
   onChange,
@@ -121,7 +122,7 @@ export default function Tabs({
   };
 
   return (
-    <div className={cx(styles.root, className)}>
+    <div className={cx(styles.root, variant === 'folder' && styles.folderRoot, className)}>
       <div
         ref={listRef}
         role="tablist"
@@ -160,7 +161,7 @@ export default function Tabs({
         <div
           role="tabpanel"
           id={`${baseId}-panel-${activeItem.id}`}
-          className={styles.panel}
+          className={cx(styles.panel, variant === 'folder' && styles.folderPanel)}
           aria-labelledby={`${baseId}-tab-${activeItem.id}`}
           tabIndex={0}
         >
