@@ -105,7 +105,7 @@ const shared = {
     'heading-2': textStyle('main', 32, 'bold', 1.28), // h2
     'heading-3': textStyle('main', 26, 'bold', 1.35), // h3
     'heading-4': textStyle('main', 24, 'bold', 1.35), // h4
-    'heading-5': textStyle('main', 22, 'bold', '28px', '0px'), // .alert__title (UAT: Locator-Regular, bold); same at every size
+    'heading-5': textStyle('main', 22, 'bold', '28px', '0px'), // .alert__title (UAT: Locator-Regular, bold); 15/20 below 1025px
     'heading-6': textStyle('main', 20, 'bold', 1.38), // UAT h5
     // Body (Nunito)
     'body-large': textStyle('body', 20, 'regular', 1.36), // .text-large
@@ -421,6 +421,9 @@ export const textStyleResponsive = {
     'heading-2': { size: global.fontSize['fontSize-22'], lineHeight: 1.27 },
     'heading-3': { size: global.fontSize['fontSize-18'] },
     'heading-4': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
+    // Not on UAT (.alert__title stays 22px): stepped down so heading-5 keeps
+    // its place between heading-4 and heading-6 on smaller screens.
+    'heading-5': { size: global.fontSize['fontSize-15'], lineHeight: '20px' },
     'heading-6': { size: global.fontSize['fontSize-14'] },
     'body-paragraph': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
     'body-paragraph-bold': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
