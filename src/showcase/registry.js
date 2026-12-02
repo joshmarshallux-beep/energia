@@ -40,6 +40,12 @@ export const registry = [
     category: 'Foundations',
     summary: 'A live square of every shader built in the shader lab.',
   },
+  {
+    slug: 'icons',
+    name: 'Icons',
+    category: 'Foundations',
+    summary: 'The Energia icon set: 39 filled glyphs matching the Figma Icons page.',
+  },
 
   {
     slug: 'button',
