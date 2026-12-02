@@ -103,6 +103,25 @@ export function createComponents(semantic) {
         dotSize: '0.5rem',
         gap: '0.375rem',
       },
+      /*
+       * Label and icon colour per variant and state: the one deliberate
+       * exception to "colour comes from semantic tokens at the point of use".
+       * Code and Figma both read these, so a button's label and its icons
+       * cannot drift apart or away from each other. States not listed reuse
+       * the variant's base colour (focus and loading keep the label colour;
+       * disabled is shared across every variant).
+       */
+      foreground: {
+        primary: semantic.text['text-on-brand'],
+        secondary: semantic.text['text-on-brand'],
+        tertiary: semantic.button['button-tertiary'],
+        tertiaryHover: semantic.button['button-tertiary-hover'],
+        tertiaryPressed: semantic.button['button-tertiary-pressed'],
+        ghost: semantic.colors.text.secondary,
+        ghostHover: semantic.colors.text.primary,
+        danger: semantic.colors.feedback.danger.onSolid,
+        disabled: semantic.text['text-on-colour-disabled'],
+      },
     },
 
     card: {
