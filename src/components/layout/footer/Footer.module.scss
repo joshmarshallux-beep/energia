@@ -1,68 +1,102 @@
 @use '../../../theme/mixins' as *;
 
+/* Hidden below 992px on UAT (global.breakpoint.breakpoint-md) */
+$md-down: 991.98px;
+
 .footer {
-  width: 100%;
-  margin-top: auto;
-  border-top: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  background: var(--semantic-colors-background-subtle);
+  padding: var(--components-footer-paddingY) 0;
+  background: var(--semantic-background-background-brand);
+  color: var(--semantic-text-text-on-brand);
 }
 
-.top {
-  padding: var(--global-spacing-xxl) var(--global-spacing-xl);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--global-spacing-xxl);
-}
-
-.column {
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--global-spacing-sm);
+.hideOnMobile {
+  @media (max-width: $md-down) {
+    display: none;
   }
 }
 
-.columnTitle {
-  @include text-style(label);
-  color: var(--semantic-colors-text-primary);
-  margin-bottom: var(--global-spacing-md);
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--global-spacing-lg);
+  max-width: var(--components-footer-maxWidth);
+  margin: 0 auto;
+  padding: 0 var(--components-footer-paddingX);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; // 20px, links to rating on UAT
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--components-footer-linkGap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .link {
   @include text-style(link);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--global-spacing-xs);
-  color: var(--semantic-colors-text-secondary);
+  color: var(--semantic-text-text-on-brand);
   text-decoration: none;
-  transition: color var(--semantic-motion-fast);
+  border-radius: 2px;
 
-  @include hover-text;
+  &:hover {
+    text-decoration: underline;
+  }
 
   &:focus-visible {
-    @include focus-ring-only;
-    border-radius: var(--global-radii-sm);
+    outline: 2px solid var(--semantic-focus-focus-inverse);
+    outline-offset: 2px;
   }
 }
 
-.bottom {
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--global-spacing-sm);
+}
+
+.social {
+  display: flex;
+  gap: var(--components-footer-socialGap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 40px box, 28px glyph, as UAT's footer-social images */
+.socialLink {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--global-spacing-md);
-  padding: var(--global-spacing-lg) var(--global-spacing-xl);
-  border-top: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
+  justify-content: center;
+  width: var(--components-footer-socialSize);
+  height: var(--components-footer-socialSize);
+  border-radius: var(--global-radii-sm);
+  color: var(--semantic-icon-icon-social);
+
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  &:hover {
+    color: var(--semantic-text-text-on-brand);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-focus-focus-inverse);
+  }
 }
 
 .copyright {
-  @include text-style(body-small);
-  color: var(--semantic-colors-text-muted);
+  @include text-style(body);
   margin: 0;
+  text-align: right;
 }

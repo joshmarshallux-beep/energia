@@ -1,67 +1,77 @@
-'use client';
-
-import { HomeIcon, MenuIcon } from '@/components/icons';
-import { useState } from 'react';
+import { BellIcon, EnergiaLogo } from '@/components/icons';
 import { cx } from '@/lib/cx';
 import styles from './Header.module.scss';
 
 /**
- * Header — top-level site navigation.
+ * Header — the One Account top bar (UAT .navigation-header).
+ * Figma: ❖ Header & Footer / Header.
  *
- * @param {string} brand - site or app name
- * @param {{label: string, href: string, active?: boolean}[]} links
- * @param {React.ReactNode} actions - slot for buttons, avatar, theme toggle, etc.
+ * Desktop: logo, icon-and-label links, then notifications. Below 992px the
+ * links are hidden (TabBar takes over) and only the logo and notifications
+ * stay.
+ *
+ * @param {React.ReactNode} logo   - defaults to the colour Energia wordmark
+ * @param {string} logoHref
+ * @param {{label: React.ReactNode, href?: string, icon?: React.ReactNode,
+ *          active?: boolean, onClick?: Function, ariaLabel?: string}[]} links
+ *        A link with onClick and no href renders as a button (e.g. More).
+ *        The active link (current page) is pink and gets aria-current.
+ * @param {{count?: number, href: string, label?: string}} notifications
  */
-export default function Header({ brand = 'Project', links = [], actions, className, ...props }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export default function Header({
+  logo,
+  logoHref = '/',
+  links = [],
+  notifications,
+  className,
+  ...props
+}) {
   return (
     <header className={cx(styles.header, className)} {...props}>
-      <a className={styles.brand} href="/">
-        <span className={styles.logo} aria-hidden="true"><HomeIcon /></span>
-        {brand}
-      </a>
+      <div className={styles.container}>
+        <a className={styles.logo} href={logoHref}>
+          {logo ?? <EnergiaLogo />}
+        </a>
 
-      <nav className={styles.nav}>
-        {links.map((link) => (
-          <a
-            key={link.label}
-            className={cx(styles.link, link.active && styles.active)}
-            href={link.href}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
+        <nav className={styles.actions} aria-label="Main">
+          {links.map((link, i) => {
+            const Tag = link.href ? 'a' : 'button';
+            return (
+              <Tag
+                key={link.href ?? i}
+                className={cx(styles.link, link.active && styles.active)}
+                href={link.href}
+                type={Tag === 'button' ? 'button' : undefined}
+                onClick={link.onClick}
+                aria-current={link.active ? 'page' : undefined}
+                aria-label={link.ariaLabel}
+              >
+                {link.icon}
+                {link.label && <span className={styles.label}>{link.label}</span>}
+              </Tag>
+            );
+          })}
 
-      {actions && <div className={styles.actions}>{actions}</div>}
-
-      {links.length > 0 && (
-        <button
-          className={styles.menuButton}
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((o) => !o)}
-        >
-          <MenuIcon />
-        </button>
-      )}
-
-      {mobileOpen && (
-        <div className={styles.mobileNav}>
-          {links.map((link) => (
+          {notifications && (
             <a
-              key={link.label}
-              className={cx(styles.link, link.active && styles.active)}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
+              className={styles.notifications}
+              href={notifications.href}
+              aria-label={
+                notifications.count
+                  ? `${notifications.label ?? 'Notifications'}, ${notifications.count} unread`
+                  : notifications.label ?? 'Notifications'
+              }
             >
-              {link.label}
+              <BellIcon />
+              {notifications.count > 0 && (
+                <span className={styles.badge} aria-hidden="true">
+                  {notifications.count}
+                </span>
+              )}
             </a>
-          ))}
-        </div>
-      )}
+          )}
+        </nav>
+      </div>
     </header>
   );
 }

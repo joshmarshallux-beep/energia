@@ -138,6 +138,7 @@ const shared = {
     breadcrumb: textStyle('body', 14, 'regular', 1.4), // .breadcrumbs
     'table-header': textStyle('body', 14, 'bold', 1.2, '-0.14px'), // .table th
     caption: textStyle('body', 11, 'bold', '14px'), // .nav-link__title (mobile bottom nav)
+    badge: textStyle('body', 12, 'bold', '18px'), // .icon-bell::after (notification count)
   },
 
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
@@ -240,6 +241,18 @@ const shared = {
   },
   icon: {
     'icon-inverse': global.primary.mono.white,
+    'icon-social': global.primary['off-palette']['lilac-light'],
+  },
+
+  // Header, tab bar and More menu (UAT .navigation-header, .footer-navigation)
+  nav: {
+    'nav-surface': global.shades.white,
+    'nav-link': global.primary['purple-extended']['purple-900'],
+    'nav-link-active': global.primary['pink-extended']['pink-700'],
+    'nav-link-muted': global.tertiary['tertiary-1']['600'],
+    'nav-indicator': global.primary['purple-extended']['purple-100'],
+    'nav-action-surface': global.tertiary['tertiary-2']['100'],
+    'nav-badge': global.primary['pink-extended']['pink-700'],
   },
   focus: {
     focus: global.primary.blue['blue-03'],

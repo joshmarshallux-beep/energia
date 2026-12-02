@@ -39,6 +39,7 @@ import * as stepper from './stories/StepperStories';
 import * as switchControl from './stories/SwitchStories';
 import * as table from './stories/TableStories';
 import * as tabs from './stories/TabsStories';
+import * as tabBar from './stories/TabBarStories';
 import * as tag from './stories/TagStories';
 import * as textarea from './stories/TextareaStories';
 import * as toast from './stories/ToastStories';
@@ -108,6 +109,7 @@ const modulesBySlug = {
 
   header,
   footer,
+  'tab-bar': tabBar,
 
   link,
 };

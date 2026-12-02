@@ -1,0 +1,74 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .footer-navigation. Hidden from 992px up (global.breakpoint.breakpoint-md). */
+$md-up: 992px;
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--components-tabBar-gap);
+  height: var(--components-tabBar-height);
+  padding: 0 var(--components-tabBar-paddingX);
+  background: var(--semantic-nav-nav-surface);
+}
+
+.responsive {
+  @media (min-width: $md-up) {
+    display: none;
+  }
+}
+
+.fixed {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--global-zIndex-sticky);
+}
+
+.item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--components-tabBar-itemGap);
+  min-width: 0;
+  padding: var(--components-tabBar-itemPaddingTop) 0 var(--components-tabBar-itemPaddingBottom);
+  border: 0;
+  border-radius: var(--global-radii-sm);
+  background: none;
+  color: var(--semantic-nav-nav-link-muted);
+  text-decoration: none;
+  cursor: pointer;
+
+  &.active {
+    color: var(--semantic-nav-nav-link);
+
+    .indicator {
+      background: var(--semantic-nav-nav-indicator);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-nav-nav-link);
+    outline-offset: -2px;
+  }
+}
+
+/* Active pill around the icon: 12 / 2px padding, 40px radius */
+.indicator {
+  display: flex;
+  align-items: center;
+  padding: var(--components-tabBar-indicatorPaddingY) var(--components-tabBar-indicatorPaddingX);
+  border-radius: var(--components-tabBar-indicatorRadius);
+
+  svg {
+    width: var(--components-tabBar-iconSize);
+    height: var(--components-tabBar-iconSize);
+  }
+}
+
+.label {
+  @include text-style(caption);
+  text-align: center;
+}

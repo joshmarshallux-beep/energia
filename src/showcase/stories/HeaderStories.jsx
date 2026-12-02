@@ -1,28 +1,21 @@
 'use client';
 
 import Header from '@/components/layout/header';
-import { Button } from '@/components/ui';
-import { UserIcon } from '@/components/icons';
 import { PropsTable, Story } from '../kit';
-
-const sampleLinks = [
-  { label: 'Home', href: '/', active: true },
-  { label: 'Products', href: '/products' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+import { headerLinks } from './navItems';
 
 export const heroSurface = 'default';
 export const heroWide = true;
 
-export function Hero() {
+export const heroControls = {
+  notifications: { type: 'boolean', default: true },
+};
+
+export function Hero({ notifications }) {
   return (
     <Header
-      brand="Acme Inc"
-      links={sampleLinks}
-      actions={
-        <Button variant="ghost" size="sm" iconOnly><UserIcon /></Button>
-      }
+      links={headerLinks}
+      notifications={notifications ? { count: 5, href: '#notifications' } : undefined}
     />
   );
 }
@@ -30,23 +23,24 @@ export function Hero() {
 export default function HeaderStories() {
   return (
     <>
-      <Story title="Basic" description="Brand, links and an actions slot." padding="none">
-        <Header
-          brand="Acme Inc"
-          links={sampleLinks}
-          actions={<Button variant="ghost" size="sm" iconOnly><UserIcon /></Button>}
-        />
+      <Story
+        title="One Account"
+        description="Logo, links with the current page in pink, the Rewards lockup, More and notifications. Below 992px only the logo and notifications stay; TabBar takes the links."
+        padding="none"
+      >
+        <Header links={headerLinks} notifications={{ count: 5, href: '#notifications' }} />
       </Story>
 
-      <Story title="Minimal" description="Brand only, no links." padding="none">
-        <Header brand="Dashboard" />
+      <Story title="No unread notifications" description="The count badge only shows above zero." padding="none">
+        <Header links={headerLinks} notifications={{ count: 0, href: '#notifications' }} />
       </Story>
 
       <PropsTable
         rows={[
-          { name: 'brand', type: 'string', default: "'Project'", description: 'Site or app name.' },
-          { name: 'links', type: '{label, href, active?}[]', default: '[]', description: 'Navigation links.' },
-          { name: 'actions', type: 'ReactNode', description: 'Slot for buttons, avatar, theme toggle, etc.' },
+          { name: 'links', type: '{label, href?, icon?, active?, onClick?}[]', default: '[]', description: 'Header links. No href means a button, e.g. More.' },
+          { name: 'notifications', type: '{count?, href, label?}', description: 'Bell button with a count badge.' },
+          { name: 'logo', type: 'ReactNode', default: '<EnergiaLogo />', description: 'Replaces the Energia wordmark.' },
+          { name: 'logoHref', type: 'string', default: "'/'", description: 'Where the logo links to.' },
         ]}
       />
     </>

@@ -273,13 +273,19 @@ export const registry = [
     slug: 'header',
     name: 'Header',
     category: 'Layout',
-    summary: 'Sticky top bar with brand, navigation links and an actions slot.',
+    summary: 'One Account top bar: logo, icon links, Rewards, More and notifications.',
   },
   {
     slug: 'footer',
     name: 'Footer',
     category: 'Layout',
-    summary: 'Site-wide footer with link columns, social icons and copyright.',
+    summary: 'One Account footer: legal links, rating slot, social icons and copyright.',
+  },
+  {
+    slug: 'tab-bar',
+    name: 'TabBar',
+    category: 'Layout',
+    summary: 'Mobile bottom navigation that replaces the header links below 992px.',
   },
   {
     slug: 'link',

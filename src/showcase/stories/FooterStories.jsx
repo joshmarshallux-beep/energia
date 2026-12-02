@@ -2,72 +2,39 @@
 
 import Footer from '@/components/layout/footer';
 import { PropsTable, Story } from '../kit';
-
-const sampleColumns = [
-  {
-    title: 'Product',
-    links: [
-      { label: 'Features', href: '/features' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: 'Changelog', href: '/changelog' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About', href: '/about' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Blog', href: '/blog' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'Documentation', href: '/docs' },
-      { label: 'GitHub', href: 'https://github.com', external: true },
-      { label: 'Community', href: '/community' },
-    ],
-  },
-];
-
-const sampleSocial = [
-  { label: 'GitHub', href: 'https://github.com' },
-];
+import { footerLinks, footerSocial } from './navItems';
 
 export const heroSurface = 'default';
 export const heroWide = true;
 
+const ratingPlaceholder = (
+  <span style={{ display: 'inline-block', width: '18.75rem', height: '1.5rem', border: '1px dashed currentColor', borderRadius: 4, opacity: 0.5, fontSize: 14, paddingInline: 8 }}>
+    Trustpilot widget
+  </span>
+);
+
 export function Hero() {
-  return (
-    <Footer
-      brand="Acme Inc"
-      columns={sampleColumns}
-      social={sampleSocial}
-    />
-  );
+  return <Footer links={footerLinks} social={footerSocial} rating={ratingPlaceholder} hideOnMobile={false} />;
 }
 
 export default function FooterStories() {
   return (
     <>
-      <Story title="Full footer" description="Link columns, social icons and copyright." padding="none">
-        <Footer
-          brand="Acme Inc"
-          columns={sampleColumns}
-          social={sampleSocial}
-        />
-      </Story>
-
-      <Story title="Minimal" description="Just the bottom bar." padding="none">
-        <Footer brand="My App" />
+      <Story
+        title="One Account"
+        description="Legal links and the Trustpilot slot on the left, social icons and copyright on the right. UAT hides the footer below 992px (hideOnMobile), where TabBar takes over."
+        padding="none"
+      >
+        <Footer links={footerLinks} social={footerSocial} rating={ratingPlaceholder} hideOnMobile={false} />
       </Story>
 
       <PropsTable
         rows={[
-          { name: 'brand', type: 'string', default: "'Project'", description: 'Site or company name.' },
-          { name: 'copyright', type: 'string', description: 'Override the default copyright line.' },
-          { name: 'columns', type: '{title, links[]}[]', default: '[]', description: 'Link column groups.' },
-          { name: 'social', type: '{label, href, icon?}[]', default: '[]', description: 'Social media icons.' },
+          { name: 'links', type: '{label, href}[]', default: '[]', description: 'Legal links.' },
+          { name: 'social', type: '{label, href, icon}[]', default: '[]', description: 'Social links; label is the accessible name.' },
+          { name: 'rating', type: 'ReactNode', description: 'Slot for the Trustpilot widget.' },
+          { name: 'copyright', type: 'string', default: "'Energia Group © All rights reserved.'", description: 'Copyright line.' },
+          { name: 'hideOnMobile', type: 'boolean', default: 'true', description: 'Hide below 992px, as on UAT.' },
         ]}
       />
     </>

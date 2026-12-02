@@ -1,116 +1,138 @@
 @use '../../../theme/mixins' as *;
 
+/* One Account header. Breakpoint: UAT hidden-md-down
+   (global.breakpoint.breakpoint-md, 991.98px). */
+$md-down: 991.98px;
+
 .header {
-  position: sticky;
-  top: 0;
-  z-index: var(--global-zIndex-sticky);
-  display: flex;
-  align-items: center;
-  gap: var(--global-spacing-lg);
   width: 100%;
-  height: 3.5rem;
-  padding: 0 var(--global-spacing-xl);
-  background: var(--semantic-colors-background-canvas);
-  border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  backdrop-filter: blur(var(--global-blurs-glass));
+  background: var(--semantic-nav-nav-surface);
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--global-spacing-sm);
-  @include text-style(heading-5);
-  color: var(--semantic-colors-text-primary);
-  text-decoration: none;
-  margin-right: auto;
-
-  &:focus-visible {
-    @include focus-ring-only;
-    border-radius: var(--global-radii-sm);
-  }
-}
-
-.logo {
-  display: inline-flex;
-  color: var(--semantic-colors-accent-default);
-}
-
-.nav {
+.container {
   display: flex;
   align-items: center;
-  gap: var(--global-spacing-xs);
-
-  @media (max-width: 640px) {
-    display: none;
-  }
+  justify-content: space-between;
+  max-width: var(--components-header-maxWidth);
+  margin: 0 auto;
+  padding: var(--components-header-paddingY) var(--components-header-paddingX);
 }
 
-.link {
-  @include text-style(nav);
-  padding: var(--global-spacing-sm) var(--global-spacing-md);
-  border-radius: var(--global-radii-md);
-  color: var(--semantic-colors-text-secondary);
-  background: transparent;
-  text-decoration: none;
-  transition:
-    background var(--semantic-motion-fast),
-    color var(--semantic-motion-fast);
+/* UAT's logo image box is 192 x 78 (desktop) and 100 x 41 (mobile) */
+.logo {
+  display: flex;
+  align-items: center;
+  width: var(--components-header-logoWidth);
+  min-height: 4.875rem;
+  border-radius: var(--global-radii-sm);
 
-  &.active {
-    color: var(--semantic-colors-accent-text);
-    background: var(--semantic-colors-accent-subtle);
+  svg,
+  img {
+    display: block;
+    width: 98.5%;
+    height: auto;
   }
 
-  @include hover-surface;
-
   &:focus-visible {
-    @include focus-ring-only;
+    outline: 2px solid var(--semantic-nav-nav-link);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: $md-down) {
+    width: var(--components-header-logoWidthMobile);
+    min-height: 2.5625rem;
   }
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--global-spacing-sm);
+  gap: var(--components-header-linkGap);
 }
 
-.menuButton {
-  display: none;
+.link {
+  @include text-style(nav);
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  gap: var(--components-header-linkIconGap);
   padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: var(--global-radii-md);
-  color: var(--semantic-colors-text-secondary);
+  border: 0;
+  border-radius: var(--global-radii-sm);
+  background: none;
+  color: var(--semantic-nav-nav-link);
+  text-decoration: none;
   cursor: pointer;
-  @include hover-transition;
-  @include hover-surface;
+
+  svg {
+    width: var(--components-header-iconSize);
+    height: var(--components-header-iconSize);
+    flex-shrink: 0;
+  }
+
+  // Rewards passes its 24px icon and the lockup image as the label
+  img {
+    display: block;
+    height: 1.75rem;
+    width: auto;
+  }
+
+  &.active {
+    color: var(--semantic-nav-nav-link-active);
+  }
+
+  &:hover .label {
+    text-decoration: underline;
+  }
 
   &:focus-visible {
-    @include focus-ring-only;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 
-  @media (max-width: 640px) {
-    display: inline-flex;
+  @media (max-width: $md-down) {
+    display: none;
   }
 }
 
-.mobileNav {
-  display: none;
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--components-header-linkIconGap);
+}
 
-  @media (max-width: 640px) {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: var(--global-spacing-sm);
-    background: var(--semantic-colors-background-canvas);
-    border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-    box-shadow: var(--semantic-shadows-md);
+.notifications {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--components-header-actionSize);
+  height: var(--components-header-actionSize);
+  border-radius: 50%;
+  background: var(--semantic-nav-nav-action-surface);
+  color: var(--semantic-nav-nav-link);
+
+  svg {
+    width: var(--components-header-iconSize);
+    height: var(--components-header-iconSize);
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-nav-nav-link);
+    outline-offset: 2px;
+  }
+}
+
+/* UAT .icon-bell::after: 18px pink circle, top -6px / right -6px */
+.badge {
+  @include text-style(badge);
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: var(--components-header-badgeSize);
+  height: var(--components-header-badgeSize);
+  padding: 0 0.25rem;
+  border-radius: calc(var(--components-header-badgeSize) / 2);
+  background: var(--semantic-nav-nav-badge);
+  color: var(--semantic-text-text-on-brand);
+  text-align: center;
 }

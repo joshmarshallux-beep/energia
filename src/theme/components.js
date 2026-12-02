@@ -137,6 +137,44 @@ export function createComponents(semantic) {
       pillRadius: global.radii.full,
     },
 
+    // One Account header (UAT .navigation-header)
+    header: {
+      maxWidth: '68.75rem', // 1100px
+      paddingX: '1.25rem', // 20px
+      paddingY: '1.75rem', // 28px
+      logoWidth: '12rem', // 192px
+      logoWidthMobile: '6.25rem', // 100px
+      linkGap: global.spacing.xxl, // 32px
+      linkIconGap: global.spacing.sm, // 8px
+      iconSize: '1.75rem', // 28px
+      actionSize: '2.75rem', // 44px
+      badgeSize: '1.125rem', // 18px
+    },
+
+    // Mobile tab bar (UAT .footer-navigation)
+    tabBar: {
+      height: '5.75rem', // 92px
+      paddingX: global.spacing.sm,
+      gap: global.spacing.sm,
+      itemPaddingTop: global.spacing.lg, // 16px
+      itemPaddingBottom: '1.25rem', // 20px
+      itemGap: '0.375rem', // 6px
+      iconSize: '1.125rem', // 18px
+      indicatorPaddingX: global.spacing.md, // 12px
+      indicatorPaddingY: global.spacing.xxs, // 2px
+      indicatorRadius: '2.5rem', // 40px
+    },
+
+    // One Account footer (UAT .one-account-footer)
+    footer: {
+      maxWidth: '68.75rem', // 1100px
+      paddingX: '1.25rem', // 20px
+      paddingY: '2.5rem', // 40px
+      linkGap: global.spacing.sm, // 8px
+      socialSize: '2.5rem', // 40px
+      socialGap: '0.3125rem', // 5px
+    },
+
     card: {
       radius: global.radii.lg,
       borderWidth: global.borderWidths.thin,

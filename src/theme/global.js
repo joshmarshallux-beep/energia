@@ -127,6 +127,8 @@ export const global = {
     // blue-grey   .card .card-header (My Details card header)
     'off-palette': {
       'lilac-grey': '#B1ADBD',
+      // lilac-light: the footer social icons (UAT footer-social images)
+      'lilac-light': '#DBD5E8',
       'purple-muted': '#7767A5',
       'blue-grey': '#E4EBF3',
       // Text colours hard-coded in UAT CSS:
@@ -228,6 +230,7 @@ export const global = {
    */
   fontSize: {
     'fontSize-11': '11px',
+    'fontSize-12': '12px',
     'fontSize-14': '14px',
     'fontSize-15': '15px',
     'fontSize-16': '16px',
@@ -245,6 +248,9 @@ export const global = {
   // UAT's two type breakpoints. Headings and .paragraph step down at
   // 1024.98px; the display, block titles and body step down at 1199.98px.
   breakpoint: {
+    // md: below this UAT swaps the header links and footer for the tab bar
+    // (Bootstrap hidden-md-down)
+    'breakpoint-md': '991.98px',
     'breakpoint-lg': '1024.98px',
     'breakpoint-xl': '1199.98px',
   },
