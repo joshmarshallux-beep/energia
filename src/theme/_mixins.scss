@@ -144,8 +144,10 @@
     box-shadow: 0 0 0 var(--components-field-focus-width) var(--semantic-input-input-border-focus);
   }
 
+  // UAT error border is 2px: 1px border plus a 1px ring
   &[data-invalid='true'] {
     border-color: var(--semantic-input-input-border-error);
+    box-shadow: 0 0 0 1px var(--semantic-input-input-border-error);
 
     &:hover:not(:disabled):not([aria-disabled='true']) {
       border-color: var(--semantic-input-input-border-error);

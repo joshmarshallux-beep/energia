@@ -60,6 +60,20 @@ export default function CardStories() {
       </Story>
 
       <Story
+        title="Panel"
+        surface="brand"
+        description="UAT's sign-in card: white, 5px radius, 32px by 24px padding, 24px between groups. It sets its own padding."
+      >
+        <Grid $min="16rem">
+          <Card
+            variant="panel"
+            title="Panel"
+            description="Sits on the brand purple, as on the One Account sign-in page."
+          />
+        </Grid>
+      </Story>
+
+      <Story
         title="Glass"
         surface="glass"
         description="The frosted variant, shown over a busy backdrop — glass over a flat surface just looks like a lighter box."

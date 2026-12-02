@@ -1,7 +1,7 @@
 'use client';
 
 import { Input } from '@/components/ui';
-import { MailIcon, UserIcon } from '@/components/icons';
+import { MailIcon, MailOutlineIcon, UserIcon } from '@/components/icons';
 import { Grid, Hint, PropsTable, Story } from '../kit';
 
 export const heroControls = {
@@ -50,6 +50,21 @@ export default function InputStories() {
             SearchBar use the same <code>field-base</code> treatment.
           </span>
         </Hint>
+      </Story>
+
+      <Story
+        title="Prominent"
+        description="variant=&quot;prominent&quot; is UAT's sign-in field: 53px tall, grey border and 18px regular text. The default is UAT's account form field."
+      >
+        <Grid>
+          <Input
+            variant="prominent"
+            label="Username:"
+            placeholder="Enter your username here"
+            iconLeft={<MailOutlineIcon />}
+          />
+          <Input variant="prominent" label="Error" defaultValue="not-a-user" error="Enter your username." />
+        </Grid>
       </Story>
 
       <Story title="Sizes" description="Matches the Button and Select control scale.">

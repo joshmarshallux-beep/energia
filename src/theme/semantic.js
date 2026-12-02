@@ -122,6 +122,7 @@ const shared = {
     // Forms (Nunito)
     label: textStyle('body', 16, 'bold', 1.2), // .form__input-wrapper label
     input: textStyle('body', 15, 'bold', '22px'), // .base-form .input
+    'input-prominent': textStyle('body', 18, 'regular', '27px'), // .form__input input (sign-in)
     option: textStyle('body', 16, 'bold', 1.5), // .radio--custom label (body size, bold)
     error: textStyle('body', 14, 'bold', 1.38), // .field-validation-error
     // Navigation and controls (Nunito)
@@ -253,19 +254,26 @@ const shared = {
    * library: hover steps the border to neutral-500 and focus reuses
    * focus/focus. The library's error red is unbound #EF4444, i.e. red500.
    */
+  // Measured on UAT. The default field is the account form input
+  // (.base-form .input); `prominent` is the sign-in field (.form__input).
+  // Hover and focus are UAT's sign-in pink: the account forms' focus ring
+  // (pink-50) is too faint to see, so the sign-in one is used everywhere.
   input: {
     'input-surface': global.primary.mono.white,
     'input-surface-disabled': global.neutral['neutral-100'],
     'input-border': global.neutral['neutral-300'],
-    'input-border-hover': global.neutral['neutral-500'],
-    'input-border-focus': global.primary.blue['blue-03'],
-    'input-border-error': global.colors.red500,
-    'input-label': global.neutral['neutral-600'],
+    'input-border-prominent': global.tertiary['tertiary-1']['400'],
+    'input-border-hover': global.primary['pink-extended']['pink-700'],
+    'input-border-focus': global.primary['pink-extended']['pink-700'],
+    'input-border-error': global.primary.misc['misc-validation'],
+    'input-label': global.tertiary['tertiary-1']['900'],
     'input-text': global.neutral['neutral-800'],
-    'input-placeholder': global.neutral['neutral-400'],
+    // UAT leaves placeholders to the browser (#757575); tertiary-1 600 is the
+    // nearest palette grey.
+    'input-placeholder': global.tertiary['tertiary-1']['600'],
     'input-text-disabled': global.neutral['neutral-400'],
     'input-helper': global.neutral['neutral-500'],
-    'input-error': global.colors.red500,
+    'input-error': global.primary.misc['misc-validation'],
     'input-icon': global.neutral['neutral-600'],
   },
 };

@@ -25,6 +25,20 @@
   padding: 0 var(--components-field-sizes-lg-paddingX);
 }
 
+/* Sign-in field (UAT .form__input). Comes after the sizes so it wins. */
+.prominent {
+  @include text-style(input-prominent);
+  height: var(--components-field-prominent-height);
+  padding: 0 var(--components-field-prominent-paddingX);
+  border-color: var(--semantic-input-input-border-prominent);
+  border-radius: var(--components-field-prominent-radius);
+
+  .icon svg {
+    width: var(--components-field-prominent-iconSize);
+    height: var(--components-field-prominent-iconSize);
+  }
+}
+
 .input {
   flex: 1;
   min-width: 0;

@@ -24,9 +24,9 @@ export function createComponents(semantic) {
    * this one object, which is what keeps them pixel-identical to each other.
    */
   /**
-   * Energia field: md is the library's input (52px, 16px padding, 4px
-   * radius). sm and lg are not drawn in the library and step down and up
-   * from it. Text is the UAT `input` text style at every size.
+   * Energia field: md is UAT's account form input (48px, 16px padding, 4px
+   * radius). sm and lg step down and up from it. Text is the UAT `input`
+   * text style at every size. `prominent` is UAT's sign-in field.
    */
   const field = {
     radius: global.radii.sm,
@@ -39,7 +39,7 @@ export function createComponents(semantic) {
         iconSize: global.sizes.icon.lg,
       },
       md: {
-        height: '3.25rem', // 52px
+        height: '3rem', // 48px
         paddingX: global.spacing.lg,
         iconSize: '1.5rem', // 24px
       },
@@ -49,10 +49,17 @@ export function createComponents(semantic) {
         iconSize: '1.5rem', // 24px
       },
     },
-    // Extra ring outside the border on focus, so the edge reads as 2px
-    // without shifting layout.
+    // variant="prominent": the sign-in field (UAT .form__input), 53px
+    prominent: {
+      height: '3.3125rem', // 53px
+      paddingX: global.spacing.lg,
+      radius: '0.3125rem', // 5px
+      iconSize: '1.5rem', // 24px
+    },
+    // Ring outside the border on focus (UAT: 2px outline), drawn with
+    // box-shadow so it does not shift layout.
     focus: {
-      width: global.borderWidths.thin,
+      width: global.borderWidths.thick,
     },
     label: {
       gap: global.spacing.xs,

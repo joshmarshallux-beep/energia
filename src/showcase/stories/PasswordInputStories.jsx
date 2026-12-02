@@ -35,6 +35,7 @@ export default function PasswordInputStories() {
           <PasswordInput defaultValue="correct-horse" />
           <PasswordInput defaultValue="wrong" error="Enter your password." />
           <PasswordInput placeholder="Enter your password here" disabled />
+          <PasswordInput variant="prominent" placeholder="Enter your password here" />
         </Grid>
       </Story>
 

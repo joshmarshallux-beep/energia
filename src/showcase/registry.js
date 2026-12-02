@@ -19,7 +19,6 @@ export const categories = [
   'Navigation',
   'Overlay',
   'Layout',
-  'Patterns',
 ];
 
 export const registry = [
@@ -287,12 +286,6 @@ export const registry = [
     name: 'Link',
     category: 'Navigation',
     summary: 'Inline text link: default, subtle and inverse, from the One Account login.',
-  },
-  {
-    slug: 'login',
-    name: 'Login',
-    category: 'Patterns',
-    summary: 'The One Account sign-in page, built from library components to match UAT.',
   },
 ];
 

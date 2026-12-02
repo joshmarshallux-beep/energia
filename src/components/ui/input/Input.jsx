@@ -12,6 +12,8 @@ import styles from './Input.module.scss';
  * @param {string} helperText - hint shown under the field
  * @param {string} error      - message shown instead of helperText; turns the field red
  * @param {'sm'|'md'|'lg'} size
+ * @param {'default'|'prominent'} variant - prominent is the sign-in field
+ *        (UAT .form__input: 53px, grey border, 18px regular); it ignores size
  * @param {React.ReactNode} iconLeft
  * @param {React.ReactNode} iconRight
  * @param {React.ReactNode} labelAction - control at the end of the label row
@@ -28,6 +30,7 @@ export default function Input({
   helperText,
   error,
   size = 'md',
+  variant = 'default',
   iconLeft,
   iconRight,
   labelAction,
@@ -73,7 +76,7 @@ export default function Input({
       footer={footer}
     >
       <div
-        className={cx(styles.shell, styles[size])}
+        className={cx(styles.shell, styles[size], variant === 'prominent' && styles.prominent)}
         data-focused={focused}
         data-invalid={hasError || undefined}
         aria-disabled={disabled || undefined}

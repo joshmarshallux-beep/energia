@@ -169,6 +169,7 @@ export const global = {
     'tertiary-1': {
       50: '#EBEBEB',
       200: '#C2C2C2',
+      400: '#999999', // UAT --tertiary-tertiary-1-400, the sign-in field border
       600: '#707070',
       800: '#474747',
       900: '#333333',

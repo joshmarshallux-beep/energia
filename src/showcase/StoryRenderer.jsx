@@ -22,7 +22,6 @@ import * as header from './stories/HeaderStories';
 import * as icons from './stories/IconStories';
 import * as input from './stories/InputStories';
 import * as link from './stories/LinkStories';
-import * as login from './stories/LoginStories';
 import * as passwordInput from './stories/PasswordInputStories';
 import * as modal from './stories/ModalStories';
 import * as motion from './stories/MotionStories';
@@ -111,7 +110,6 @@ const modulesBySlug = {
   footer,
 
   link,
-  login,
 };
 
 export default function StoryRenderer({ slug, entry }) {
