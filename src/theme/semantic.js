@@ -237,15 +237,18 @@ const shared = {
     'input-surface': global.primary.mono.white,
     'input-surface-disabled': global.neutral['neutral-100'],
     'input-border': global.neutral['neutral-300'],
-    'input-border-hover': global.neutral['neutral-500'],
-    'input-border-focus': global.primary.blue['blue-03'],
-    'input-border-error': global.colors.red500,
-    'input-label': global.neutral['neutral-600'],
+    // Hover, focus, label and error follow UAT's .form__input-wrapper inputs:
+    // --eg-primary2-700 border on hover and outline on focus, #333 label, and
+    // --eg-misc-validation for errors.
+    'input-border-hover': global.primary['pink-extended']['pink-700'],
+    'input-border-focus': global.primary['pink-extended']['pink-700'],
+    'input-border-error': global.primary.misc['misc-validation'],
+    'input-label': global.tertiary['tertiary-1'][900],
     'input-text': global.neutral['neutral-800'],
     'input-placeholder': global.neutral['neutral-400'],
     'input-text-disabled': global.neutral['neutral-400'],
     'input-helper': global.neutral['neutral-500'],
-    'input-error': global.colors.red500,
+    'input-error': global.primary.misc['misc-validation'],
     'input-icon': global.neutral['neutral-600'],
   },
 };
