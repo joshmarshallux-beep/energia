@@ -8,8 +8,12 @@ import styles from './Button.module.scss';
 /**
  * Button
  *
- * @param {'primary'|'secondary'|'tertiary'|'ghost'|'danger'} variant
+ * @param {'primary'|'secondary'|'tertiary'|'ghost'|'danger'|'inverse'|'inverse-outline'} variant
+ *        inverse and inverse-outline sit on brand (purple) backgrounds
  * @param {'sm'|'md'|'lg'} size
+ * @param {'default'|'pill'} shape - pill is the fully rounded UAT .btn--rounded
+ * @param {React.ElementType} as   - render as another element, e.g. 'a' for a link
+ *                                   styled as a button
  * @param {boolean} fullWidth - stretch to the width of the container
  * @param {boolean} loading   - replaces label and icons with three dots and blocks input
  *                              (the label stays available to screen readers)
@@ -27,6 +31,8 @@ import styles from './Button.module.scss';
 export default function Button({
   variant = 'primary',
   size = 'md',
+  shape = 'default',
+  as: Tag = 'button',
   fullWidth = false,
   loading = false,
   iconOnly = false,
@@ -43,17 +49,19 @@ export default function Button({
   });
 
   return (
-    <button
+    <Tag
       ref={ref}
-      type="button"
+      type={Tag === 'button' ? 'button' : undefined}
       className={cx(
         styles.root,
         styles[variant],
         styles[size],
+        shape === 'pill' && styles.pill,
         fullWidth && styles.fullWidth,
         iconOnly && styles.iconOnly,
       )}
-      disabled={isInert}
+      disabled={Tag === 'button' ? isInert : undefined}
+      aria-disabled={Tag !== 'button' && isInert ? true : undefined}
       aria-busy={loading || undefined}
       {...handlers}
       {...props}
@@ -78,6 +86,6 @@ export default function Button({
           {iconRight}
         </span>
       )}
-    </button>
+    </Tag>
   );
 }

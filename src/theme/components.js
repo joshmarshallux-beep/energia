@@ -121,7 +121,13 @@ export function createComponents(semantic) {
         ghostHover: semantic.colors.text.primary,
         danger: semantic.colors.feedback.danger.onSolid,
         disabled: semantic.text['text-on-colour-disabled'],
+        // On brand backgrounds
+        inverse: semantic.text['text-accent-strong'],
+        inverseOutline: semantic.text['text-on-brand'],
+        inverseOutlineHover: semantic.text['text-heading'],
       },
+      // shape="pill" (UAT .btn--rounded, the Sign In / Register switch)
+      pillRadius: global.radii.full,
     },
 
     card: {
@@ -131,6 +137,12 @@ export function createComponents(semantic) {
         sm: global.spacing.lg,
         md: global.spacing.xl,
         lg: global.spacing.xxl,
+      },
+      // variant="panel": the One Account login card (.login-form)
+      panel: {
+        radius: '0.3125rem', // 5px
+        paddingX: global.spacing.xl, // 24px
+        paddingY: global.spacing.xxl, // 32px
       },
     },
 

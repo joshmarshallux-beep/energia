@@ -16,6 +16,10 @@ import styles from './Field.module.scss';
  * @param {string} error       - when present, replaces helperText and turns red
  * @param {string} htmlFor     - id of the control this label points at
  * @param {string} describedById - id given to the help text for aria-describedby
+ * @param {React.ReactNode} labelAction - control at the end of the label row,
+ *                                        e.g. PasswordInput's Show / Hide toggle
+ * @param {React.ReactNode} footer      - content under the control, e.g. a
+ *                                        "forgotten my password" Link
  */
 export default function Field({
   label,
@@ -28,6 +32,8 @@ export default function Field({
   describedById,
   as,
   className,
+  labelAction,
+  footer,
   children,
 }) {
   const hasError = Boolean(error);
@@ -36,7 +42,22 @@ export default function Field({
 
   return (
     <div className={cx(styles.root, fullWidth && styles.fullWidth, className)}>
-      {label && (
+      {label && labelAction ? (
+        <div className={styles.labelRow}>
+          <LabelTag
+            className={cx(styles.label, disabled && styles.disabled)}
+            htmlFor={htmlFor}
+          >
+            {label}
+            {required && (
+              <span data-required aria-hidden="true">
+                *
+              </span>
+            )}
+          </LabelTag>
+          {labelAction}
+        </div>
+      ) : label && (
         <LabelTag
           className={cx(styles.label, disabled && styles.disabled)}
           htmlFor={htmlFor}
@@ -61,6 +82,8 @@ export default function Field({
           {message}
         </span>
       )}
+
+      {footer && <div className={styles.footer}>{footer}</div>}
     </div>
   );
 }

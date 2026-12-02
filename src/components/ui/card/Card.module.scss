@@ -36,6 +36,17 @@
   @include glass-panel;
 }
 
+/* One Account login card (UAT .login-form): white, 5px radius, 32/24 padding,
+   24px between groups. Figma: ❖ Login / Login panel. */
+.panel {
+  background: var(--semantic-surface-surface-default);
+  border-color: transparent;
+  border-radius: var(--components-card-panel-radius);
+  padding: var(--components-card-panel-paddingY) var(--components-card-panel-paddingX);
+  gap: var(--global-spacing-xl);
+  box-shadow: none;
+}
+
 .interactive {
   cursor: pointer;
   text-align: left;

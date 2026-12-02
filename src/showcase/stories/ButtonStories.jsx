@@ -12,17 +12,19 @@ export const heroControls = {
     default: 'primary',
   },
   size: { type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
+  shape: { type: 'select', options: ['default', 'pill'], default: 'default' },
   icon: { type: 'boolean', default: false },
   loading: { type: 'boolean', default: false },
   disabled: { type: 'boolean', default: false },
 };
 
 /** The isolated instance: hover it, press it, tab to it. */
-export function Hero({ variant, size, icon, loading, disabled }) {
+export function Hero({ variant, size, shape, icon, loading, disabled }) {
   return (
     <Button
       variant={variant}
       size={size}
+      shape={shape}
       loading={loading}
       disabled={disabled}
       iconLeft={icon ? <PlusIcon /> : undefined}
@@ -42,6 +44,31 @@ export default function ButtonStories() {
           <Button variant="tertiary">Tertiary</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="danger">Danger</Button>
+        </Row>
+      </Story>
+
+      <Story
+        title="On brand"
+        description="inverse and inverse-outline sit on the Energia purple, as on the One Account login. shape=&quot;pill&quot; is the Sign In / Register switch; as=&quot;a&quot; renders a link styled as a button."
+        surface="brand"
+      >
+        <Row>
+          <Button variant="inverse" shape="pill" size="lg">
+            Sign In
+          </Button>
+          <Button variant="inverse-outline" shape="pill" size="lg">
+            Register
+          </Button>
+          <Button variant="inverse-outline" as="a" href="#">
+            Make a one-time payment
+          </Button>
+          <Button variant="inverse">Inverse</Button>
+          <Button variant="inverse" disabled>
+            Disabled
+          </Button>
+          <Button variant="inverse-outline" loading>
+            Loading
+          </Button>
         </Row>
       </Story>
 
@@ -114,9 +141,21 @@ export default function ButtonStories() {
         rows={[
           {
             name: 'variant',
-            type: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'danger'",
+            type: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'danger' | 'inverse' | 'inverse-outline'",
             default: "'primary'",
-            description: 'Visual treatment.',
+            description: 'Visual treatment. inverse and inverse-outline are for brand (purple) backgrounds.',
+          },
+          {
+            name: 'shape',
+            type: "'default' | 'pill'",
+            default: "'default'",
+            description: 'pill is fully rounded (UAT .btn--rounded).',
+          },
+          {
+            name: 'as',
+            type: 'ElementType',
+            default: "'button'",
+            description: "Render as another element, e.g. 'a' with an href.",
           },
           {
             name: 'size',

@@ -132,6 +132,8 @@ const shared = {
     'button-small': textStyle('body', 14, 'bold', '20px'), // small .btn (View)
     filter: textStyle('body', 14, 'bold', '19.2px', '-0.14px'), // .filter--primary / --white (year chips)
     link: textStyle('body', 15, 'regular', 1.27), // .hyper-link (footer links)
+    'link-strong': textStyle('body', 16, 'bold', '24px'), // .login-register-link, .login-resources-link
+    'link-strong-small': textStyle('body', 14, 'bold', '21px'), // .link--secondary.bold
     breadcrumb: textStyle('body', 14, 'regular', 1.4), // .breadcrumbs
     'table-header': textStyle('body', 14, 'bold', 1.2, '-0.14px'), // .table th
     caption: textStyle('body', 11, 'bold', '14px'), // .nav-link__title (mobile bottom nav)
@@ -152,6 +154,22 @@ const shared = {
     'button-tertiary-pressed-fill': global.primary['pink-extended']['pink-50'],
     'button-tertiary-disabled': global.neutral['neutral-100'],
     'button-disabled': global.neutral['neutral-200'],
+    // On brand (purple) backgrounds, from the One Account login.
+    // inverse = .btn--white, inverse-outline = .btn--ghost-white.
+    'button-inverse': global.shades.white,
+    'button-inverse-hover': global.neutral['neutral-200'],
+    'button-inverse-pressed': global.neutral['neutral-400'],
+    'button-inverse-outline': global.shades.white,
+    'button-inverse-outline-hover': global.shades.white,
+  },
+
+  // Text links, from the One Account login.
+  // default = .login-register-link, subtle = .link--secondary.bold,
+  // inverse = .login-resources-link (on brand backgrounds).
+  link: {
+    'link-default': global.primary['pink-extended']['pink-700'],
+    'link-subtle': global.primary.misc['misc-secondary'],
+    'link-inverse': global.shades.white,
   },
   /**
    * Radio roles, from the Energia Checkbox component set (Type=Radio). The
@@ -224,6 +242,8 @@ const shared = {
   },
   focus: {
     focus: global.primary.blue['blue-03'],
+    // Focus outline on brand backgrounds (UAT --eg-misc-white)
+    'focus-inverse': global.shades.white,
   },
 
   /**

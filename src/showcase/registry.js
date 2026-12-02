@@ -19,6 +19,7 @@ export const categories = [
   'Navigation',
   'Overlay',
   'Layout',
+  'Patterns',
 ];
 
 export const registry = [
@@ -71,6 +72,12 @@ export const registry = [
     name: 'Input',
     category: 'Forms',
     summary: 'Single-line text field with label, helper text and validation.',
+  },
+  {
+    slug: 'password-input',
+    name: 'PasswordInput',
+    category: 'Forms',
+    summary: 'Password field with a padlock icon and a Show / Hide toggle, from the One Account login.',
   },
   {
     slug: 'textarea',
@@ -274,6 +281,18 @@ export const registry = [
     name: 'Footer',
     category: 'Layout',
     summary: 'Site-wide footer with link columns, social icons and copyright.',
+  },
+  {
+    slug: 'link',
+    name: 'Link',
+    category: 'Navigation',
+    summary: 'Inline text link: default, subtle and inverse, from the One Account login.',
+  },
+  {
+    slug: 'login',
+    name: 'Login',
+    category: 'Patterns',
+    summary: 'The One Account sign-in page, built from library components to match UAT.',
   },
 ];
 

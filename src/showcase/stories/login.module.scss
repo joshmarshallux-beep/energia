@@ -1,0 +1,46 @@
+@use '../../theme/mixins' as *;
+
+/* Spacing measured on the UAT sign-in page: 48px top, 24px between blocks. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--global-spacing-xl);
+  padding: var(--global-spacing-xxxl) var(--global-spacing-lg) 8.75rem;
+  background: var(--semantic-background-background-brand);
+}
+
+.logo {
+  display: block;
+  margin-bottom: var(--global-spacing-xl);
+}
+
+.switch {
+  display: flex;
+  gap: var(--global-spacing-md);
+}
+
+.intro {
+  @include text-style(body);
+  margin: 0;
+  color: var(--semantic-text-text-on-brand);
+  text-align: center;
+}
+
+.panel {
+  width: 100%;
+  max-width: 27.5rem; // 440px
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--global-spacing-xl);
+}
+
+.note {
+  @include text-style(body);
+  margin: 0;
+  color: var(--semantic-text-text-default);
+  text-align: center;
+}

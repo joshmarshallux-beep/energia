@@ -1,0 +1,60 @@
+@use '../../../theme/mixins' as *;
+
+/* Energia text link. Figma: ◇ Link. */
+.root {
+  display: inline;
+  cursor: pointer;
+  border-radius: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration-thickness: from-font;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+  }
+}
+
+.default {
+  @include text-style(link-strong);
+  color: var(--semantic-link-link-default);
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+.subtle {
+  @include text-style(link-strong-small);
+  color: var(--semantic-link-link-subtle);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline-color: var(--semantic-button-button-primary);
+  }
+}
+
+.inverse {
+  @include text-style(link-strong);
+  color: var(--semantic-link-link-inverse);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline-color: var(--semantic-focus-focus-inverse);
+  }
+}

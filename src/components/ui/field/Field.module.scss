@@ -36,3 +36,17 @@
     color: var(--semantic-input-input-error);
   }
 }
+
+/* Label with a control at the end of the row (PasswordInput's Show / Hide) */
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--global-spacing-md);
+}
+
+/* Content under the control, e.g. a "forgotten" Link. UAT .form__input-wrapper
+   spaces it 8px from the input. */
+.footer {
+  margin-top: calc(var(--global-spacing-sm) - var(--components-field-label-gap));
+}

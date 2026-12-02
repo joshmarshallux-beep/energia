@@ -684,6 +684,39 @@ export const DynamicTariffsIcon = (props) => (
   />
 );
 
+/*
+ * Login outline icons, from the One Account UAT login (/img/mail.svg,
+ * /img/lock.svg) and its Show / Hide password toggle. Figma: icon-mail-outline,
+ * icon-lock-outline, icon-eye, icon-eye-off.
+ */
+export const MailOutlineIcon = (props) => (
+  <Icon {...props}>
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z" />
+    <path d="M22 6 12 13 2 6" />
+  </Icon>
+);
+
+export const LockOutlineIcon = (props) => (
+  <Icon {...props}>
+    <path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7Z" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </Icon>
+);
+
+export const EyeIcon = (props) => (
+  <Icon {...props}>
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+    <circle cx="12" cy="12" r="3" />
+  </Icon>
+);
+
+export const EyeOffIcon = (props) => (
+  <Icon {...props}>
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+    <path d="M1 1l22 22" />
+  </Icon>
+);
+
 /**
  * Every Energia icon keyed by its Figma component name, for galleries and for
  * looking an icon up from design data (`energiaIcons['icon-my-bills']`).
@@ -728,6 +761,10 @@ export const energiaIcons = {
   'icon-direct-debit': DirectDebitIcon,
   'icon-tick': TickIcon,
   'icon-dynamic-tariffs': DynamicTariffsIcon,
+  'icon-mail-outline': MailOutlineIcon,
+  'icon-lock-outline': LockOutlineIcon,
+  'icon-eye': EyeIcon,
+  'icon-eye-off': EyeOffIcon,
 };
 
 export default Icon;

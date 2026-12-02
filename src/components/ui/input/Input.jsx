@@ -14,6 +14,8 @@ import styles from './Input.module.scss';
  * @param {'sm'|'md'|'lg'} size
  * @param {React.ReactNode} iconLeft
  * @param {React.ReactNode} iconRight
+ * @param {React.ReactNode} labelAction - control at the end of the label row
+ * @param {React.ReactNode} footer      - content under the field, e.g. a Link
  *
  * States: hover, focus, error, disabled, read-only.
  *
@@ -28,6 +30,8 @@ export default function Input({
   size = 'md',
   iconLeft,
   iconRight,
+  labelAction,
+  footer,
   required = false,
   disabled = false,
   fullWidth = true,
@@ -65,6 +69,8 @@ export default function Input({
       htmlFor={inputId}
       describedById={describedById}
       className={className}
+      labelAction={labelAction}
+      footer={footer}
     >
       <div
         className={cx(styles.shell, styles[size])}

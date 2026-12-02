@@ -369,3 +369,9 @@
   color: var(--semantic-colors-text-muted);
   white-space: nowrap;
 }
+
+/* Story canvas on the Energia brand purple, for inverse components */
+.brand {
+  background: var(--semantic-background-background-brand);
+  border-color: transparent;
+}

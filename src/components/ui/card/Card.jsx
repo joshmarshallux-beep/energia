@@ -7,7 +7,8 @@ import styles from './Card.module.scss';
 /**
  * Card — a surface for grouping related content.
  *
- * @param {'elevated'|'outlined'|'filled'|'glass'} variant
+ * @param {'elevated'|'outlined'|'filled'|'glass'|'panel'} variant
+ *        panel is the One Account login card; it sets its own padding
  * @param {'sm'|'md'|'lg'} padding
  * @param {boolean} interactive - adds hover lift, active press and focus ring;
  *                                renders as a <button> unless `as` says otherwise

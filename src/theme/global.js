@@ -140,6 +140,9 @@ export const global = {
     // One Account --eg-misc-validation, the error text red.
     misc: {
       'misc-validation': '#BF1515',
+      // One Account --eg-misc-secondary: the login's subtle links and the
+      // password Show / Hide toggle.
+      'misc-secondary': '#B62566',
     },
   },
 
