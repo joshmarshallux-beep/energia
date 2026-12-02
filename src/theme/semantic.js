@@ -307,6 +307,33 @@ const shared = {
     'alert-shadow': global.alpha['black-30'],
   },
 
+  // Count badge (UAT .notification::after)
+  badge: {
+    'badge-surface': global.primary['pink-extended']['pink-700'],
+    'badge-text': global.shades.white,
+  },
+
+  // Filter chips (UAT .filter--primary / .filter--white)
+  filter: {
+    'filter-primary': global.primary['pink-extended']['pink-700'],
+    'filter-primary-active-text': global.shades.white,
+    'filter-inverse': global.shades.white,
+    'filter-inverse-active-text': global.primary['purple-extended']['purple-900'],
+    'filter-label': global.primary['off-palette']['black-soft'],
+  },
+
+  // Data table (UAT .table--white on My Bills, Letters, Payments)
+  table: {
+    'table-border': global.primary['off-palette']['purple-border'],
+    'table-head-surface': global.neutral['neutral-200'],
+    'table-head-text': global.neutral['neutral-600'],
+    'table-row-surface': global.shades.white,
+    'table-row-border': global.primary['purple-extended']['purple-100'],
+    'table-text': global.primary['purple-extended']['purple-900'],
+    'table-unread': global.primary['pink-extended']['pink-700'],
+    'table-toolbar-border': global.neutral['neutral-200'],
+  },
+
   // Folder tabs (UAT .swipe-tab on the billing dashboard)
   tabs: {
     'tab-surface': global.shades.white,

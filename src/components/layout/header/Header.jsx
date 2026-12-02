@@ -1,4 +1,5 @@
 import { BellIcon, EnergiaLogo } from '@/components/icons';
+import Badge from '@/components/ui/badge';
 import { cx } from '@/lib/cx';
 import styles from './Header.module.scss';
 
@@ -62,12 +63,12 @@ export default function Header({
                   : notifications.label ?? 'Notifications'
               }
             >
-              <BellIcon />
-              {notifications.count > 0 && (
-                <span className={styles.badge} aria-hidden="true">
-                  {notifications.count}
+              {/* UAT puts the count on the 44px icon box, so the badge wraps the whole button */}
+              <Badge count={notifications.count ?? 0} aria-hidden="true" className={styles.bellBadge}>
+                <span className={styles.bell}>
+                  <BellIcon />
                 </span>
-              )}
+              </Badge>
             </a>
           )}
         </nav>

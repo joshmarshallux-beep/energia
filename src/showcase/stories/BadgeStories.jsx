@@ -1,12 +1,12 @@
 'use client';
 
 import { Badge, Button, Avatar } from '@/components/ui';
-import { MailIcon } from '@/components/icons';
+import { BellIcon, LetterIcon, MailIcon, MyBillsIcon } from '@/components/icons';
 import { Grid, PropsTable, Row, Story } from '../kit';
 
 export const heroControls = {
   count: { type: 'select', options: ['0', '3', '12', '100'], default: '3' },
-  variant: { type: 'select', options: ['danger', 'accent', 'success', 'warning', 'neutral'], default: 'danger' },
+  variant: { type: 'select', options: ['primary', 'danger', 'accent', 'success', 'warning', 'neutral'], default: 'primary' },
   dot: { type: 'boolean', default: false },
 };
 
@@ -21,6 +21,14 @@ export function Hero({ count, variant, dot }) {
 export default function BadgeStories() {
   return (
     <>
+      <Story title="On icons" description="UAT's count badge on the bell, My bills and My letters icons: 18px pink, 6px over the corner.">
+        <Row style={{ gap: '2rem', color: 'var(--semantic-nav-nav-link)' }}>
+          <Badge count={5}><BellIcon width={28} height={28} /></Badge>
+          <Badge count={4}><MyBillsIcon width={24} height={24} /></Badge>
+          <Badge count={3}><LetterIcon width={24} height={24} /></Badge>
+        </Row>
+      </Story>
+
       <Story title="On buttons" description="Overlays a count badge on a control.">
         <Row style={{ gap: '2rem' }}>
           <Badge count={5}><Button variant="secondary" iconOnly><MailIcon /></Button></Badge>

@@ -131,6 +131,8 @@ export const global = {
       'lilac-light': '#DBD5E8',
       // navy-shadow: the UAT .card drop shadow
       'navy-shadow': '#092340',
+      // purple-border: the UAT .table-wrapper--white outline
+      'purple-border': '#6F58A1',
       'purple-muted': '#7767A5',
       'blue-grey': '#E4EBF3',
       // Text colours hard-coded in UAT CSS:

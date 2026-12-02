@@ -139,6 +139,31 @@ export function createComponents(semantic) {
       pillRadius: global.radii.full,
     },
 
+    // Count badge (UAT .notification::after)
+    badge: {
+      size: '1.125rem', // 18px
+      offset: '-6px', // overlaps its icon's top-right corner
+    },
+
+    // Filter chips (UAT .filter--primary)
+    filter: {
+      paddingX: global.spacing.lg, // 16px
+      paddingY: global.spacing.sm, // 8px
+      radius: '2.5rem', // 40px
+      gap: global.spacing.sm, // 8px
+    },
+
+    // Data table (UAT .table--white)
+    table: {
+      radius: '0.3125rem', // 5px
+      cellPadding: global.spacing.lg, // 16px
+      firstCellPaddingLeft: global.spacing.xxxl, // 48px
+      toolbarPaddingY: global.spacing.lg, // 16px
+      toolbarPaddingX: global.spacing.xxxl, // 48px
+      unreadSize: '0.625rem', // 10px
+      unreadLeft: '1.375rem', // 22px
+    },
+
     // Label / value grid (UAT My Details card body)
     detailList: {
       columnGap: '0.9375rem', // 15px

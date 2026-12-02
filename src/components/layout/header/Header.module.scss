@@ -122,17 +122,16 @@ $md-down: 991.98px;
   }
 }
 
-/* UAT .icon-bell::after: 18px pink circle, top -6px / right -6px */
-.badge {
-  @include text-style(badge);
+/* The bell sits in a 44px box so the shared Badge lands where UAT puts it */
+.bellBadge {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: var(--components-header-badgeSize);
-  height: var(--components-header-badgeSize);
-  padding: 0 0.25rem;
-  border-radius: calc(var(--components-header-badgeSize) / 2);
-  background: var(--semantic-nav-nav-badge);
-  color: var(--semantic-text-text-on-brand);
-  text-align: center;
+  inset: 0;
+}
+
+.bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--components-header-actionSize);
+  height: var(--components-header-actionSize);
 }

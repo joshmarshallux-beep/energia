@@ -1,35 +1,39 @@
 @use '../../../theme/mixins' as *;
 
+/* UAT .table-wrapper--white: purple outline, 5px radius */
 .wrap {
   overflow-x: auto;
-  border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  border-radius: var(--global-radii-lg);
+  border: 1px solid var(--semantic-table-table-border);
+  border-radius: var(--components-table-radius);
+  background: var(--semantic-table-table-row-surface);
+}
+
+.toolbar {
+  padding: var(--components-table-toolbarPaddingY) var(--components-table-toolbarPaddingX);
+  border-bottom: 1px solid var(--semantic-table-table-toolbar-border);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  @include text-style(body);
-}
-
-.head {
-  background: var(--semantic-colors-background-subtle);
+  @include text-style(detail-value);
 }
 
 .headerCell {
   @include text-style(table-header);
+  padding: var(--components-table-cellPadding);
+  background: var(--semantic-table-table-head-surface);
+  color: var(--semantic-table-table-head-text);
   text-align: left;
-  padding: var(--global-spacing-md) var(--global-spacing-lg);
-  color: var(--semantic-colors-text-muted);
   white-space: nowrap;
-  border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
   user-select: none;
-  cursor: default;
+
+  &:first-child {
+    padding-left: var(--components-table-firstCellPaddingLeft);
+  }
 
   &.sortable {
     cursor: pointer;
-
-    @include hover-text;
   }
 
   svg {
@@ -39,24 +43,58 @@
 }
 
 .row {
-  border-bottom: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  transition: background var(--semantic-motion-fast);
+  border-bottom: 1px solid var(--semantic-table-table-row-border);
 
   &:last-child {
     border-bottom: none;
   }
 
   &.striped:nth-child(even) {
-    background: var(--semantic-colors-background-subtle);
+    background: var(--semantic-table-table-head-surface);
   }
 
-  &.hoverable {
-    @include hover-surface;
+  &.hoverable:hover {
+    background: var(--semantic-sidenav-sidenav-surface-hover);
   }
 }
 
 .cell {
-  padding: var(--global-spacing-md) var(--global-spacing-lg);
-  color: var(--semantic-colors-text-secondary);
-  vertical-align: top;
+  position: relative;
+  padding: var(--components-table-cellPadding);
+  color: var(--semantic-table-table-text);
+  vertical-align: middle;
+
+  &:first-child {
+    padding-left: var(--components-table-firstCellPaddingLeft);
+  }
+}
+
+.emphasis {
+  font-weight: var(--global-fontWeight-fontWeight-bold);
+}
+
+.right {
+  text-align: right;
+}
+
+/* UAT's View button is inline, so it never adds height: keep rows at 57px */
+td.right {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* UAT .unread: 10px pink dot, 22px from the row's left edge */
+.unread {
+  position: absolute;
+  top: 50%;
+  left: var(--components-table-unreadLeft);
+  width: var(--components-table-unreadSize);
+  height: var(--components-table-unreadSize);
+  border-radius: 50%;
+  background: var(--semantic-table-table-unread);
+  transform: translateY(-50%);
+}
+
+.srOnly {
+  @include visually-hidden;
 }

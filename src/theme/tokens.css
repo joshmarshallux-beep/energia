@@ -16,6 +16,8 @@
   --components-alert-padding: 0.625rem;
   --components-alert-radius: 0.5rem;
   --components-alert-shadow: 0 0 12px rgba(0, 0, 0, 0.30);
+  --components-badge-offset: -6px;
+  --components-badge-size: 1.125rem;
   --components-button-borderWidth: 1px;
   --components-button-focus-offset: 0.25rem;
   --components-button-focus-radius: 0.5rem;
@@ -89,6 +91,10 @@
   --components-field-sizes-sm-height: 2.75rem;
   --components-field-sizes-sm-iconSize: 1.25rem;
   --components-field-sizes-sm-paddingX: 0.75rem;
+  --components-filter-gap: 0.5rem;
+  --components-filter-paddingX: 1rem;
+  --components-filter-paddingY: 0.5rem;
+  --components-filter-radius: 2.5rem;
   --components-footer-linkGap: 0.5rem;
   --components-footer-maxWidth: 68.75rem;
   --components-footer-paddingX: 1.25rem;
@@ -166,6 +172,13 @@
   --components-tabBar-itemPaddingBottom: 1.25rem;
   --components-tabBar-itemPaddingTop: 1rem;
   --components-tabBar-paddingX: 0.5rem;
+  --components-table-cellPadding: 1rem;
+  --components-table-firstCellPaddingLeft: 3rem;
+  --components-table-radius: 0.3125rem;
+  --components-table-toolbarPaddingX: 3rem;
+  --components-table-toolbarPaddingY: 1rem;
+  --components-table-unreadLeft: 1.375rem;
+  --components-table-unreadSize: 0.625rem;
   --components-tabs-folder-height: 3.4375rem;
   --components-tabs-folder-maxWidth: 34.375rem;
   --components-tabs-folder-radius: 0.3125rem;
@@ -303,6 +316,7 @@
   --global-primary-off-palette-lilac-light: #DBD5E8;
   --global-primary-off-palette-navy-shadow: #092340;
   --global-primary-off-palette-purple-alert: #4B2E8A;
+  --global-primary-off-palette-purple-border: #6F58A1;
   --global-primary-off-palette-purple-muted: #7767A5;
   --global-primary-pink-extended-pink-50: #F5D5E4;
   --global-primary-pink-extended-pink-500: #D95892;
@@ -382,6 +396,8 @@
   --semantic-background-background-default: #FFFFFF;
   --semantic-background-background-scrim: rgba(0, 0, 0, 0.48);
   --semantic-background-background-subtle: #F1F5F9;
+  --semantic-badge-badge-surface: #AF195F;
+  --semantic-badge-badge-text: #FFFFFF;
   --semantic-button-button-disabled: #E2E8F0;
   --semantic-button-button-inverse: #FFFFFF;
   --semantic-button-button-inverse-hover: #E2E8F0;
@@ -482,6 +498,11 @@
   --semantic-colors-text-secondary: #52525B;
   --semantic-detail-detail-label: #E2713A;
   --semantic-detail-detail-value: #434343;
+  --semantic-filter-filter-inverse: #FFFFFF;
+  --semantic-filter-filter-inverse-active-text: #3C2373;
+  --semantic-filter-filter-label: #0B0B0B;
+  --semantic-filter-filter-primary: #AF195F;
+  --semantic-filter-filter-primary-active-text: #FFFFFF;
   --semantic-focus-focus: #1A438D;
   --semantic-focus-focus-inverse: #FFFFFF;
   --semantic-icon-icon-inverse: #FFFFFF;
@@ -556,6 +577,14 @@
   --semantic-surface-surface-muted: #F2F3F3;
   --semantic-surface-surface-strong: #E2E8F0;
   --semantic-surface-surface-subtle: #F1F5F9;
+  --semantic-table-table-border: #6F58A1;
+  --semantic-table-table-head-surface: #E2E8F0;
+  --semantic-table-table-head-text: #475569;
+  --semantic-table-table-row-border: #E5DEF8;
+  --semantic-table-table-row-surface: #FFFFFF;
+  --semantic-table-table-text: #3C2373;
+  --semantic-table-table-toolbar-border: #E2E8F0;
+  --semantic-table-table-unread: #AF195F;
   --semantic-tabs-tab-surface: #FFFFFF;
   --semantic-tabs-tab-surface-inactive: #B1ADBD;
   --semantic-tabs-tab-text: #333333;

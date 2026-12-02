@@ -6,10 +6,17 @@ import { cx } from '@/lib/cx';
 import styles from './Table.module.scss';
 
 /**
- * Table
+ * Table — styled to UAT's .table--white (My Bills, Letters, Payments).
+ * Figma: ❖ Table, Filters & Badge / Table / Bills.
  *
- * @param {Array<{key, label, sortable?}>} columns
- * @param {Array<Object>} data - each row keyed by column.key
+ * @param {Array<{key, label, sortable?, emphasis?, align?, hideLabel?, render?}>} columns
+ *        emphasis: bold cell text; align: 'right' for actions;
+ *        hideLabel: keep the header for screen readers only
+ * @param {Array<Object>} data - each row keyed by column.key; `unread: true`
+ *        adds UAT's pink dot and an "Unread" note for screen readers
+ * @param {React.ReactNode} toolbar - content above the header, e.g. the
+ *        year ToggleGroup
+ * @param {string} unreadLabel - screen reader text for the unread dot
  * @param {boolean} striped
  * @param {boolean} hoverable
  */
@@ -17,7 +24,9 @@ export default function Table({
   columns = [],
   data = [],
   striped = false,
-  hoverable = true,
+  hoverable = false,
+  toolbar,
+  unreadLabel = 'Unread',
   className,
   ...props
 }) {
@@ -47,16 +56,22 @@ export default function Table({
 
   return (
     <div className={cx(styles.wrap, className)} {...props}>
+      {toolbar && <div className={styles.toolbar}>{toolbar}</div>}
       <table className={styles.table}>
         <thead className={styles.head}>
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={cx(styles.headerCell, col.sortable && styles.sortable)}
+                scope="col"
+                className={cx(
+                  styles.headerCell,
+                  col.sortable && styles.sortable,
+                  col.align === 'right' && styles.right,
+                )}
                 onClick={col.sortable ? () => handleSort(col.key) : undefined}
               >
-                {col.label}
+                {col.hideLabel ? <span className={styles.srOnly}>{col.label}</span> : col.label}
                 {col.sortable && <SortIndicator colKey={col.key} />}
               </th>
             ))}
@@ -68,8 +83,21 @@ export default function Table({
               key={row.id ?? i}
               className={cx(styles.row, striped && styles.striped, hoverable && styles.hoverable)}
             >
-              {columns.map((col) => (
-                <td key={col.key} className={styles.cell}>
+              {columns.map((col, c) => (
+                <td
+                  key={col.key}
+                  className={cx(
+                    styles.cell,
+                    col.emphasis && styles.emphasis,
+                    col.align === 'right' && styles.right,
+                  )}
+                >
+                  {c === 0 && row.unread && (
+                    <>
+                      <span className={styles.unread} aria-hidden="true" />
+                      <span className={styles.srOnly}>{unreadLabel} </span>
+                    </>
+                  )}
                   {col.render ? col.render(row[col.key], row) : row[col.key]}
                 </td>
               ))}
