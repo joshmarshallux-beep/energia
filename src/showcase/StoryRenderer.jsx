@@ -12,6 +12,7 @@ import * as button from './stories/ButtonStories';
 import * as card from './stories/CardStories';
 import * as checkbox from './stories/CheckboxStories';
 import * as commandPalette from './stories/CommandPaletteStories';
+import * as contentBlocks from './stories/ContentBlockStories';
 import * as detailList from './stories/DetailListStories';
 import * as divider from './stories/DividerStories';
 import * as drawer from './stories/DrawerStories';
@@ -117,6 +118,7 @@ const modulesBySlug = {
 
   link,
   'link-row': linkRow,
+  'content-blocks': contentBlocks,
   'side-nav': sideNav,
 };
 

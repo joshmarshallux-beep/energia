@@ -1,0 +1,66 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .faq-listing-block: white section, 650px centred column */
+.root {
+  padding: var(--components-content-sectionPaddingY) var(--components-content-paddingX);
+  background: var(--semantic-surface-surface-default);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--components-content-sectionGap);
+  max-width: var(--components-faq-maxWidth);
+  margin: 0 auto;
+}
+
+.title {
+  @include text-style(title-section);
+  margin: 0;
+  color: var(--semantic-content-section-title);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--components-faq-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--global-spacing-lg);
+  padding: var(--components-faq-paddingY) var(--components-faq-paddingX);
+  border-radius: var(--components-faq-radius);
+  background: var(--semantic-content-faq-surface);
+  text-decoration: none;
+
+  &:hover .question {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-content-faq-icon);
+    outline-offset: 2px;
+  }
+}
+
+.question {
+  @include text-style(title-card);
+  color: var(--semantic-content-faq-text);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--semantic-content-faq-icon);
+
+  svg {
+    width: var(--components-iconList-iconSize);
+    height: var(--components-iconList-iconSize);
+  }
+}

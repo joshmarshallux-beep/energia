@@ -144,6 +144,8 @@ const shared = {
     'link-accent': textStyle('body', 16, 'regular', 1.38), // .orange-link
     'link-row-title': textStyle('main', 16, 'bold', '22px'), // .my-card .header-card
     'link-row-text': textStyle('body', 15, 'light', '22.5px'), // .my-card .content-card
+    'banner-text': textStyle('body', 20, 'regular', '32px'), // .banner-block__text
+    'icon-list': textStyle('body', 16, 'semibold', '24px'), // .icon-with-text-block__text
   },
 
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
@@ -354,6 +356,22 @@ const shared = {
     'table-text': global.primary['purple-extended']['purple-900'],
     'table-unread': global.primary['pink-extended']['pink-700'],
     'table-toolbar-border': global.neutral['neutral-200'],
+  },
+
+  // Content blocks (UAT CMS blocks: banner, mini cards, FAQs, icon lists, promo)
+  content: {
+    'banner-surface': global.neutral['neutral-100'],
+    'banner-title': global.primary['purple-extended']['purple-900'],
+    'banner-text': global.neutral['neutral-600'],
+    'minicard-surface': global.primary['purple-extended']['purple-800'],
+    'minicard-text': global.shades.white,
+    'section-title': global.primary['purple-extended']['purple-900'],
+    'section-title-inverse': global.shades.white,
+    'faq-surface': global.neutral['neutral-100'],
+    'faq-text': global.neutral['neutral-600'],
+    'faq-icon': global.secondary.orange['orange-600'],
+    'iconlist-text': global.tertiary['tertiary-1']['900'],
+    'promo-surface': global.shades.white,
   },
 
   // Folder tabs (UAT .swipe-tab on the billing dashboard)

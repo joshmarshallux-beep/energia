@@ -1,0 +1,37 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .banner-block--no_image */
+.root {
+  padding: var(--components-banner-paddingTop) var(--components-content-paddingX)
+    var(--components-banner-paddingBottom);
+  background: var(--semantic-content-banner-surface);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--components-banner-gap);
+  max-width: var(--components-content-maxWidth);
+  margin: 0 auto;
+}
+
+.title {
+  @include text-style(display);
+  margin: 0;
+  color: var(--semantic-content-banner-title);
+}
+
+.text {
+  @include text-style(banner-text);
+  max-width: 57rem;
+  margin: 0;
+  color: var(--semantic-content-banner-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--components-banner-buttonGap);
+  margin-top: var(--global-spacing-sm);
+}

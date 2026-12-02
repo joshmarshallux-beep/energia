@@ -1,0 +1,33 @@
+@use '../../../theme/mixins' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--components-iconList-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--components-iconList-gap);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--semantic-nav-nav-link);
+
+  svg,
+  img {
+    width: var(--components-iconList-iconSize);
+    height: var(--components-iconList-iconSize);
+  }
+}
+
+.text {
+  @include text-style(icon-list);
+  color: var(--semantic-content-iconlist-text);
+}

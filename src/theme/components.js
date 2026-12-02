@@ -139,6 +139,42 @@ export function createComponents(semantic) {
       pillRadius: global.radii.full,
     },
 
+    // Content blocks (UAT CMS blocks)
+    content: {
+      maxWidth: '68.75rem', // 1100px
+      paddingX: '1.25rem', // 20px
+      sectionPaddingY: '5rem', // 80px
+      sectionGap: '2.5rem', // 40px
+    },
+    banner: {
+      paddingTop: '8.375rem', // 134px
+      paddingBottom: '5rem', // 80px
+      gap: global.spacing.lg, // 16px
+      buttonGap: global.spacing.md, // 12px
+    },
+    miniCard: {
+      radius: global.radii.md, // 8px
+      padding: global.spacing.xl, // 24px
+      gap: global.spacing.sm, // 8px
+      gridGap: '1.25rem', // 20px
+    },
+    faq: {
+      maxWidth: '40.625rem', // 650px
+      radius: global.radii.md, // 8px
+      paddingY: global.spacing.xl, // 24px
+      paddingX: '2.5rem', // 40px
+      gap: global.spacing.md, // 12px
+    },
+    iconList: {
+      gap: global.spacing.lg, // 16px
+      iconSize: global.spacing.xl, // 24px
+    },
+    promo: {
+      radius: global.radii.sm, // 4px
+      padding: '2.5rem', // 40px
+      gap: global.spacing.lg, // 16px
+    },
+
     // Count badge (UAT .notification::after)
     badge: {
       size: '1.125rem', // 18px

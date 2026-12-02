@@ -19,6 +19,7 @@ export const categories = [
   'Navigation',
   'Overlay',
   'Layout',
+  'Blocks',
 ];
 
 export const registry = [
@@ -310,6 +311,12 @@ export const registry = [
     name: 'Link',
     category: 'Navigation',
     summary: 'Inline text link: default, subtle and inverse, from the One Account login.',
+  },
+  {
+    slug: 'content-blocks',
+    name: 'Content blocks',
+    category: 'Blocks',
+    summary: 'Banner, mini cards, FAQs, icon lists and the promo panel, from the UAT content pages.',
   },
 ];
 

@@ -1,0 +1,73 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .mini-card-listing-block.theme--dark and .mini-card-block */
+.section {
+  padding: var(--components-content-sectionPaddingY) var(--components-content-paddingX);
+  background: var(--semantic-background-background-brand);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--components-content-sectionGap);
+  max-width: var(--components-content-maxWidth);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--global-spacing-lg);
+}
+
+.sectionTitle {
+  @include text-style(title-section);
+  margin: 0;
+  color: var(--semantic-content-section-title-inverse);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--components-miniCard-gridGap);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--components-miniCard-gap);
+  padding: var(--components-miniCard-padding);
+  border-radius: var(--components-miniCard-radius);
+  background: var(--semantic-content-minicard-surface);
+  color: var(--semantic-content-minicard-text);
+  text-decoration: none;
+}
+
+.link {
+  transition: filter var(--semantic-motion-fast);
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-focus-focus-inverse);
+    outline-offset: 2px;
+  }
+}
+
+.title {
+  @include text-style(title-card);
+  margin: 0;
+}
+
+.text {
+  @include text-style(detail-value);
+  margin: 0;
+}
