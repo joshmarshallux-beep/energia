@@ -153,7 +153,7 @@
   height: 2.5rem;
   border-radius: var(--global-radii-md);
   border: var(--global-borderWidths-thin) solid var(--semantic-colors-border-subtle);
-  @include text-style(heading-5);
+  @include text-style(heading-6);
 }
 
 .typeList {

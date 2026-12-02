@@ -84,11 +84,11 @@ It contains the Energia roles taken from UAT (`background`, `surface`, `text`, `
 
 The library's one type scale, taken from the One Account UAT site, which is the source of truth. There is no other set of type roles: every component, the page body and the showcase read these.
 
-- **Display and headings** in Locator-Bold: `display`, `heading-1` to `heading-6`.
-- **Titles**: `title-section`, `alert-title`, `title-modal`, `title-card`, `title-card-header`.
-- **Body** in Nunito: `body-large`, `body-paragraph`, `body`, `body-small`, `alert-body`.
+- **Display and headings** in Locator-Bold: `display`, `heading-1` to `heading-6`. Heading numbers run by size, so UAT `h5` is `heading-6` and alert titles are `heading-5`.
+- **Titles** have no styles of their own. Alert titles use `heading-5`, block section titles `heading-2`, modal and drawer titles `heading-4`, card titles `body-large-bold` and card headers `body-paragraph-bold`.
+- **Body** in Nunito: `body-large`, `body-paragraph`, `body`, `body-small` (also alert messages and breadcrumbs), plus bold versions `body-large-bold`, `body-paragraph-bold`, `body-bold`, `body-small-bold`.
 - **Forms**: `label`, `input`, `option`, `error`.
-- **Navigation and controls**: `nav`, `tab`, `accordion`, `button`, `button-small`, `filter`, `link`, `breadcrumb`, `table-header`, `caption`.
+- **Navigation and controls**: `nav`, `tab`, `accordion`, `button`, `button-small`, `filter`, `link`, `table-header`, `caption`.
 
 Each style's comment names the UAT rule it was copied from. Sizes that change on smaller screens are in `textStyleResponsive`, keyed by UAT's two breakpoints (1024.98px and 1199.98px), and `tokens.css` writes them into media queries. So `@include text-style(heading-1)` gives 42px on desktop and 28px below 1025px with no media query in the component.
 
