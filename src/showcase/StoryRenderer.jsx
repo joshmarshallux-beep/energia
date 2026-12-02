@@ -19,6 +19,7 @@ import * as emptyState from './stories/EmptyStateStories';
 import * as field from './stories/FieldStories';
 import * as footer from './stories/FooterStories';
 import * as header from './stories/HeaderStories';
+import * as icons from './stories/IconStories';
 import * as input from './stories/InputStories';
 import * as modal from './stories/ModalStories';
 import * as motion from './stories/MotionStories';
@@ -59,6 +60,7 @@ const modulesBySlug = {
   tokens,
   motion,
   webgl,
+  icons,
 
   button,
   spinner,
