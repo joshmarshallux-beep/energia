@@ -390,13 +390,13 @@
   --semantic-focus-focus: #1A438D;
   --semantic-icon-icon-inverse: #FFFFFF;
   --semantic-input-input-border: #CBD5E1;
-  --semantic-input-input-border-error: #EF4444;
-  --semantic-input-input-border-focus: #1A438D;
-  --semantic-input-input-border-hover: #64748B;
-  --semantic-input-input-error: #EF4444;
+  --semantic-input-input-border-error: #BF1515;
+  --semantic-input-input-border-focus: #AF195F;
+  --semantic-input-input-border-hover: #AF195F;
+  --semantic-input-input-error: #BF1515;
   --semantic-input-input-helper: #64748B;
   --semantic-input-input-icon: #475569;
-  --semantic-input-input-label: #475569;
+  --semantic-input-input-label: #333333;
   --semantic-input-input-placeholder: #94A3B8;
   --semantic-input-input-surface: #FFFFFF;
   --semantic-input-input-surface-disabled: #F1F5F9;
