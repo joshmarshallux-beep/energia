@@ -155,6 +155,7 @@ export const global = {
   // Translucent overlays measured on the One Account site.
   alpha: {
     'white-10': 'rgba(255, 255, 255, 0.10)',
+    'white-25': 'rgba(255, 255, 255, 0.25)', // UAT .my-card outline
     'white-40': 'rgba(255, 255, 255, 0.40)',
     'black-48': 'rgba(0, 0, 0, 0.48)',
     // UAT .alert tints (the variant colour at 10%) and shadow
@@ -231,6 +232,7 @@ export const global = {
   },
 
   fontWeight: {
+    'fontWeight-light': 300, // "Light" in Figma
     'fontWeight-regular': 400, // "Regular" in Figma
     'fontWeight-semibold': 600, // "SemiBold" in Figma
     'fontWeight-bold': 700, // "Bold" in Figma

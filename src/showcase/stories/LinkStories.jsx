@@ -32,6 +32,12 @@ export default function LinkStories() {
         </Stack>
       </Story>
 
+      <Story title="Accent" description="Orange with a dotted underline, for prompts inside a panel (UAT .orange-link).">
+        <Link variant="accent" href="#">
+          Missed a payment? Pay now
+        </Link>
+      </Story>
+
       <Story title="Inverse" description="White with a dotted underline, for brand backgrounds." surface="brand">
         <Link variant="inverse" href="#">
           Energia business customer? Login here
@@ -42,7 +48,7 @@ export default function LinkStories() {
         rows={[
           {
             name: 'variant',
-            type: "'default' | 'subtle' | 'inverse'",
+            type: "'default' | 'subtle' | 'inverse' | 'accent'",
             default: "'default'",
             description:
               'default: 16px bold, underlined until hover. subtle: 14px bold, underlined on hover. inverse: white, dotted underline.',

@@ -58,3 +58,19 @@
     outline-color: var(--semantic-focus-focus-inverse);
   }
 }
+
+.accent {
+  @include text-style(link-accent);
+  color: var(--semantic-link-link-accent);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-style: solid;
+  }
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}

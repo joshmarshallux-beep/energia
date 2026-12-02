@@ -1,5 +1,9 @@
 @use '../../../theme/mixins' as *;
 
+/* UAT .modal: 24px clear of the viewport over the 48% scrim; below 1025px
+   (global.breakpoint.breakpoint-lg) the dialog is a bottom sheet. */
+$sheet: 1024.98px;
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -7,94 +11,126 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--global-spacing-xl);
-  background: var(--semantic-colors-background-scrim);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  padding: var(--components-modal-dialogPadding);
+  background: var(--semantic-background-background-scrim);
   /* GSAP fades this in. */
   opacity: 0;
+
+  @media (max-width: $sheet) {
+    align-items: flex-end;
+    padding: var(--components-modal-sheet-topGap) 0 0;
+  }
 }
 
 .dialog {
-  @include glass-panel-strong;
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-height: calc(100vh - var(--global-spacing-xxxl));
+  max-height: calc(100dvh - 2 * var(--components-modal-dialogPadding));
+  overflow-y: auto;
   border-radius: var(--components-modal-radius);
+  background: var(--semantic-modal-modal-surface);
+  color: var(--semantic-modal-modal-text);
   outline: none;
   /* GSAP reveals this — no transform on a transition. */
   opacity: 0;
 
-  &.sm { max-width: var(--components-modal-widths-sm); }
-  &.md { max-width: var(--components-modal-widths-md); }
-  &.lg { max-width: var(--components-modal-widths-lg); }
+  &.sm {
+    max-width: var(--components-modal-widths-sm);
+    padding: var(--components-modal-paddings-sm);
+  }
+
+  &.md {
+    max-width: var(--components-modal-widths-md);
+    padding: var(--components-modal-paddings-mdY) var(--components-modal-paddings-mdX);
+  }
+
+  &.lg {
+    max-width: var(--components-modal-widths-lg);
+    padding: var(--components-modal-paddings-lg);
+  }
+
+  @media (max-width: $sheet) {
+    &.sm,
+    &.md,
+    &.lg {
+      max-width: none;
+      max-height: calc(100dvh - var(--components-modal-sheet-topGap));
+      padding: var(--components-modal-sheet-paddingTop) var(--components-modal-sheet-paddingX)
+        var(--components-modal-sheet-paddingBottom);
+      border-radius: var(--components-modal-radius) var(--components-modal-radius) 0 0;
+    }
+  }
+}
+
+/* 48px close, 8px from the top right; pink ring on hover and focus */
+.close {
+  position: absolute;
+  top: var(--components-modal-closeOffset);
+  right: var(--components-modal-closeOffset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--components-modal-closeSize);
+  height: var(--components-modal-closeSize);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--components-modal-radius);
+  background: transparent;
+  color: var(--semantic-modal-modal-close);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--semantic-modal-modal-close-hover);
+    outline: none;
+  }
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }
 
 .header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--global-spacing-lg);
-  padding: var(--components-modal-padding);
-  padding-bottom: var(--global-spacing-md);
-}
-
-.titleGroup {
-  display: flex;
   flex-direction: column;
-  gap: var(--global-spacing-xs);
+  gap: var(--global-spacing-sm);
+  padding: 0 var(--global-spacing-xl);
+  text-align: center;
 }
 
 .title {
   @include text-style(title-modal);
-  color: var(--semantic-colors-text-primary);
+  margin: 0;
+  color: var(--semantic-modal-modal-title);
 }
 
 .subtitle {
-  @include text-style(body-small);
-  color: var(--semantic-colors-text-muted);
+  @include text-style(detail-value);
+  margin: 0;
 }
 
 .body {
-  padding: 0 var(--components-modal-padding);
-  overflow-y: auto;
-  color: var(--semantic-colors-text-secondary);
-  @include text-style(body);
+  @include text-style(detail-value);
+  margin-top: var(--global-spacing-sm);
+}
+
+.centered {
+  text-align: center;
 }
 
 .footer {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--global-spacing-sm);
-  padding: var(--components-modal-padding);
-  padding-top: var(--global-spacing-lg);
-}
-
-.close {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  padding: var(--global-spacing-xs);
-  border: none;
-  border-radius: var(--global-radii-sm);
-  background: transparent;
-  color: var(--semantic-colors-text-muted);
-  cursor: pointer;
-  transition:
-    background var(--semantic-motion-fast),
-    color var(--semantic-motion-fast);
+  gap: var(--components-modal-footerGap);
+  padding-top: var(--components-modal-footerPaddingTop);
 
-  @include hover-surface;
-
-  &:focus-visible {
-    @include focus-ring-only;
-  }
-
-  svg {
-    width: var(--global-sizes-icon-lg);
-    height: var(--global-sizes-icon-lg);
+  @media (max-width: $sheet) {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

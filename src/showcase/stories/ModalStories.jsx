@@ -24,6 +24,7 @@ export function Hero({ size, subtitle, closeButton }) {
       <Button onClick={() => setOpen(true)}>Open the dialog</Button>
 
       <Modal
+        centered={false}
         isOpen={open}
         onClose={() => setOpen(false)}
         size={size}
@@ -49,9 +50,35 @@ export default function ModalStories() {
   const [invite, setInvite] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [plain, setPlain] = useState(false);
+  const [insights, setInsights] = useState(false);
 
   return (
     <>
+      <Story
+        title="Energy Insights"
+        description="UAT's small dialog (446px, 64px padding): centred title and text, the actions 32px below. Below 1025px it slides up as a bottom sheet with full-width buttons."
+      >
+        <Button onClick={() => setInsights(true)}>Open Energy Insights</Button>
+        <Modal
+          isOpen={insights}
+          onClose={() => setInsights(false)}
+          size="sm"
+          title="Enable Energy Insights?"
+          footer={
+            <>
+              <Button size="lg" onClick={() => setInsights(false)}>
+                Yes, enable
+              </Button>
+              <Button size="lg" variant="tertiary" onClick={() => setInsights(false)}>
+                No thanks
+              </Button>
+            </>
+          }
+        >
+          See how much electricity you use each half hour, with tips to bring your bills down.
+        </Modal>
+      </Story>
+
       <Story
         title="Dialog"
         description="Rendered in a portal on document.body, so it is never clipped by a parent's overflow or stacking context."
@@ -74,6 +101,7 @@ export default function ModalStories() {
       </Story>
 
       <Modal
+        centered={false}
         isOpen={invite}
         onClose={() => setInvite(false)}
         title="Invite your team"
@@ -107,6 +135,7 @@ export default function ModalStories() {
       </Modal>
 
       <Modal
+        centered={false}
         isOpen={confirm}
         onClose={() => setConfirm(false)}
         title="Delete this project?"

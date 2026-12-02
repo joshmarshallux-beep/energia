@@ -281,15 +281,41 @@ export function createComponents(semantic) {
       closeShadow: '1px 1px 4px rgba(0, 0, 0, 0.25)',
     },
 
+    // UAT .modal-content. Below 1025px the dialog becomes a bottom sheet.
     modal: {
-      radius: global.radii.xl,
-      padding: global.spacing.xl,
-      gap: global.spacing.lg,
+      radius: global.radii.md, // 8px
+      dialogPadding: global.spacing.xl, // 24px clear of the viewport
       widths: {
-        sm: '22rem',
-        md: '32rem',
-        lg: '44rem',
+        sm: '27.875rem', // 446px (.modal--insights)
+        md: '35rem', // 560px
+        lg: '47.5rem', // 760px
       },
+      paddings: {
+        sm: '4rem', // 64px
+        mdY: global.spacing.xxxl, // 48px
+        mdX: '2.5rem', // 40px
+        lg: '4rem', // 64px
+      },
+      closeSize: global.spacing.xxxl, // 48px
+      closeOffset: global.spacing.sm, // 8px
+      footerGap: global.spacing.sm, // 8px
+      footerPaddingTop: global.spacing.xxl, // 32px
+      sheet: {
+        topGap: '5.875rem', // 94px
+        paddingTop: '2.5rem', // 40px
+        paddingX: '1.25rem', // 20px
+        paddingBottom: '1.875rem', // 30px
+      },
+    },
+
+    // UAT .my-card summary link
+    linkRow: {
+      radius: global.radii.sm, // 4px
+      borderWidth: global.borderWidths.thick, // 2px
+      paddingY: '0.9375rem', // 15px
+      paddingX: global.spacing.xl, // 24px (UAT reserves 60px each side for its icon font)
+      countSize: '1.3125rem', // 21px
+      caretSize: '0.75rem', // 12px
     },
 
     menu: {

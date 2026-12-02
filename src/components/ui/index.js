@@ -20,6 +20,7 @@ export { default as EmptyState } from './empty-state';
 export { default as Field } from './field';
 export { default as Input } from './input';
 export { default as Link } from './link';
+export { default as LinkRow } from './link-row';
 export { default as MessageBar } from './message-bar';
 export { default as Modal } from './modal';
 export { default as Pagination } from './pagination';

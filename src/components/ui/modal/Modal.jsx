@@ -29,7 +29,9 @@ const useIsClient = () =>
  *
  * @param {boolean} isOpen
  * @param {() => void} onClose
- * @param {'sm'|'md'|'lg'} size
+ * @param {'sm'|'md'|'lg'} size - UAT widths: sm 446px (64px padding), md 560px
+ *        (48 / 40px), lg 760px (64px). Below 1025px every size is a bottom sheet.
+ * @param {boolean} centered - centre the body text, as UAT's dialogs do
  * @param {React.ReactNode} footer - usually the action buttons
  *
  * Behaviour: Escape closes, clicking the overlay closes, background scroll is
@@ -46,6 +48,7 @@ export default function Modal({
   closeOnOverlayClick = true,
   closeOnEscape = true,
   showCloseButton = true,
+  centered = true,
   className,
   children,
   ...props
@@ -140,22 +143,22 @@ export default function Modal({
         className={cx(styles.dialog, styles[size] || styles.md, className)}
         {...props}
       >
-        {(title || showCloseButton) && (
-          <header className={styles.header}>
-            <div className={styles.titleGroup}>
-              {title && <h2 className={styles.title} id={titleId}>{title}</h2>}
-              {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-            </div>
+        {showCloseButton && (
+          <button type="button" className={styles.close} onClick={onClose} aria-label="Close dialog">
+            <CloseIcon />
+          </button>
+        )}
 
-            {showCloseButton && (
-              <button type="button" className={styles.close} onClick={onClose} aria-label="Close dialog">
-                <CloseIcon />
-              </button>
-            )}
+        {title && (
+          <header className={styles.header}>
+            <h2 className={styles.title} id={titleId}>
+              {title}
+            </h2>
+            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </header>
         )}
 
-        {children && <div className={styles.body}>{children}</div>}
+        {children && <div className={cx(styles.body, centered && styles.centered)}>{children}</div>}
         {footer && <footer className={styles.footer}>{footer}</footer>}
       </div>
     </div>,

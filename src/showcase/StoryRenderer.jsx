@@ -23,6 +23,7 @@ import * as header from './stories/HeaderStories';
 import * as icons from './stories/IconStories';
 import * as input from './stories/InputStories';
 import * as link from './stories/LinkStories';
+import * as linkRow from './stories/LinkRowStories';
 import * as passwordInput from './stories/PasswordInputStories';
 import * as modal from './stories/ModalStories';
 import * as motion from './stories/MotionStories';
@@ -115,6 +116,7 @@ const modulesBySlug = {
   'tab-bar': tabBar,
 
   link,
+  'link-row': linkRow,
   'side-nav': sideNav,
 };
 

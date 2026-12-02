@@ -1,0 +1,68 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .my-card: white-25% outline on brand purple, white text, pink count,
+   orange caret */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--global-spacing-md);
+  padding: var(--components-linkRow-paddingY) var(--components-linkRow-paddingX);
+  border: var(--components-linkRow-borderWidth) solid var(--semantic-linkrow-linkrow-border);
+  border-radius: var(--components-linkRow-radius);
+  color: var(--semantic-linkrow-linkrow-text);
+  text-decoration: none;
+  transition: border-color var(--semantic-motion-fast);
+
+  &:hover {
+    border-color: var(--semantic-linkrow-linkrow-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-focus-focus-inverse);
+    outline-offset: 2px;
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  @include text-style(link-row-title);
+}
+
+.detail {
+  @include text-style(link-row-text);
+}
+
+.count {
+  @include text-style(badge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: var(--components-linkRow-countSize);
+  height: var(--components-linkRow-countSize);
+  padding: 0 0.25rem;
+  border-radius: calc(var(--components-linkRow-countSize) / 2);
+  background: var(--semantic-linkrow-linkrow-count);
+  color: var(--semantic-badge-badge-text);
+}
+
+.caret {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--semantic-linkrow-linkrow-caret);
+
+  svg {
+    width: var(--components-linkRow-caretSize);
+    height: var(--components-linkRow-caretSize);
+  }
+}
+
+.srOnly {
+  @include visually-hidden;
+}

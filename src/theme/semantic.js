@@ -141,6 +141,9 @@ const shared = {
     badge: textStyle('body', 12, 'bold', '18px'), // .icon-bell::after (notification count)
     'detail-label': textStyle('body', 16, 'semibold', '24px'), // My Details .text-bold.label
     'detail-value': textStyle('body', 16, 'regular', '24px'), // My Details .form-txt
+    'link-accent': textStyle('body', 16, 'regular', 1.38), // .orange-link
+    'link-row-title': textStyle('main', 16, 'bold', '22px'), // .my-card .header-card
+    'link-row-text': textStyle('body', 15, 'light', '22.5px'), // .my-card .content-card
   },
 
   // Tertiary is the library's outline "Ghost CTA": the tertiary roles colour
@@ -174,6 +177,25 @@ const shared = {
     'link-default': global.primary['pink-extended']['pink-700'],
     'link-subtle': global.primary.misc['misc-secondary'],
     'link-inverse': global.shades.white,
+    // accent = .orange-link ("Missed a payment? Pay now")
+    'link-accent': global.secondary.orange['orange-600'],
+  },
+
+  // Dialog (UAT .modal-content)
+  modal: {
+    'modal-surface': global.shades.white,
+    'modal-title': global.primary['purple-extended']['purple-900'],
+    'modal-text': global.tertiary['tertiary-1']['900'],
+    'modal-close': global.tertiary['tertiary-1']['900'],
+    'modal-close-hover': global.primary['pink-extended']['pink-700'],
+  },
+
+  // Summary link on brand backgrounds (UAT .my-card)
+  linkrow: {
+    'linkrow-border': global.alpha['white-25'],
+    'linkrow-text': global.shades.white,
+    'linkrow-count': global.primary['pink-extended']['pink-800'],
+    'linkrow-caret': global.secondary.orange['orange-600'],
   },
   /**
    * Radio roles, from the Energia Checkbox component set (Type=Radio). The

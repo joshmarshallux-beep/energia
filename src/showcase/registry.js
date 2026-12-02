@@ -294,6 +294,12 @@ export const registry = [
     summary: 'Mobile bottom navigation that replaces the header links below 992px.',
   },
   {
+    slug: 'link-row',
+    name: 'LinkRow',
+    category: 'Navigation',
+    summary: 'Summary link on brand backgrounds, from the mobile billing dashboard.',
+  },
+  {
     slug: 'side-nav',
     name: 'SideNav',
     category: 'Navigation',
