@@ -1,0 +1,47 @@
+@use '../../../theme/mixins' as *;
+
+/* UAT .messagingblock: pink-800, 16px bold white text centred, round close */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--components-message-gap);
+  width: 100%;
+  padding: var(--components-message-paddingY) var(--components-message-paddingX);
+  background: var(--semantic-message-message-surface);
+  color: var(--semantic-message-message-text);
+}
+
+.message {
+  @include text-style(option);
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+
+  a {
+    color: inherit;
+  }
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  height: 2.3125rem; // 37px: UAT's button box, which sets the bar at 69px
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--semantic-message-message-text);
+  box-shadow: var(--components-message-closeShadow);
+  cursor: pointer;
+
+  svg {
+    width: var(--components-message-closeSize);
+    height: var(--components-message-closeSize);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--semantic-message-message-text);
+    outline-offset: 2px;
+  }
+}

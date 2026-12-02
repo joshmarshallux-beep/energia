@@ -153,6 +153,12 @@ export const global = {
     'white-10': 'rgba(255, 255, 255, 0.10)',
     'white-40': 'rgba(255, 255, 255, 0.40)',
     'black-48': 'rgba(0, 0, 0, 0.48)',
+    // UAT .alert tints (the variant colour at 10%) and shadow
+    'pink-700-10': 'rgba(175, 25, 95, 0.10)',
+    'orange-600-10': 'rgba(226, 113, 58, 0.10)',
+    'black-30': 'rgba(0, 0, 0, 0.30)',
+    // UAT select2 highlighted option
+    'orange-highlight': 'rgba(243, 163, 106, 0.65)',
   },
 
   secondary: {

@@ -757,6 +757,29 @@ export const YouTubeIcon = (props) => (
   </Icon>
 );
 
+/* Fuel icons for the account switcher (UAT .custom-dropdown.electricity/.gas). */
+export const ElectricityIcon = (props) => (
+  <Icon {...props}>
+    <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+  </Icon>
+);
+
+export const GasIcon = (props) => (
+  <Icon {...props}>
+    <path d="M12 22c-4 0-7-2.7-7-6.5 0-3 1.7-5.2 3.5-7.3C10.3 6.2 11.5 4.2 11.5 2c2.6 2.2 4.4 4.7 4.9 7.2.5-.8.9-1.7 1-2.7 1.7 2 2.6 4.4 2.6 6.9 0 5.1-3.6 8.6-8 8.6z" />
+  </Icon>
+);
+
+/** Filled circle with a cut-out cross, for MessageBar (UAT .icon-banner-close). */
+export const BannerCloseIcon = (props) => (
+  <Icon {...props} fill="currentColor" stroke="none">
+    <path
+      fillRule="evenodd"
+      d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0zm4.2 6.4 1.4 1.4-4.2 4.2 4.2 4.2-1.4 1.4-4.2-4.2-4.2 4.2-1.4-1.4 4.2-4.2-4.2-4.2 1.4-1.4 4.2 4.2z"
+    />
+  </Icon>
+);
+
 /**
  * The Energia wordmark. `colour` (purple with the pink e, sampled from the
  * One Account header logo) for light backgrounds, `white` for brand ones.
@@ -836,6 +859,9 @@ export const energiaIcons = {
   'icon-instagram': InstagramIcon,
   'icon-linkedin': LinkedInIcon,
   'icon-youtube': YouTubeIcon,
+  'icon-electricity': ElectricityIcon,
+  'icon-gas': GasIcon,
+  'icon-banner-close': BannerCloseIcon,
 };
 
 export default Icon;

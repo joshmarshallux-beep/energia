@@ -288,6 +288,27 @@ const shared = {
     'input-helper': global.neutral['neutral-500'],
     'input-error': global.primary.misc['misc-validation'],
     'input-icon': global.neutral['neutral-600'],
+    // Account switcher value, icon and chevron (UAT .custom-dropdown)
+    'input-value-accent': global.primary['pink-extended']['pink-800'],
+    'input-option-highlight': global.alpha['orange-highlight'],
+    'input-label-inverse': global.shades.white,
+  },
+
+  // Inline notice (UAT .alert): border in the variant colour over a 10% tint
+  alert: {
+    'alert-primary-border': global.primary['pink-extended']['pink-700'],
+    'alert-primary-surface': global.alpha['pink-700-10'],
+    'alert-secondary-border': global.secondary.orange['orange-600'],
+    'alert-secondary-surface': global.alpha['orange-600-10'],
+    'alert-text': global.tertiary['tertiary-1']['900'],
+    'alert-title': global.primary['off-palette']['purple-alert'],
+    'alert-shadow': global.alpha['black-30'],
+  },
+
+  // Site-wide message bar under the header (UAT .messagingblock)
+  message: {
+    'message-surface': global.primary['pink-extended']['pink-800'],
+    'message-text': global.shades.white,
   },
 };
 

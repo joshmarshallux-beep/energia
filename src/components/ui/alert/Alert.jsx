@@ -1,55 +1,38 @@
 'use client';
 
-import {
-  CloseIcon,
-  DangerIcon,
-  InfoIcon,
-  SuccessIcon,
-  WarningIcon,
-} from '@/components/icons';
+import { CloseIcon } from '@/components/icons';
 import { cx } from '@/lib/cx';
 import styles from './Alert.module.scss';
 
-/** Default icon per variant — override with the `icon` prop. */
-const icons = {
-  info: InfoIcon,
-  success: SuccessIcon,
-  warning: WarningIcon,
-  danger: DangerIcon,
-};
-
 /**
- * Alert — an inline message banner.
+ * Alert — an inline notice (UAT .alert). Figma: ❖ Alert & Message / Alert.
  *
- * @param {'info'|'success'|'warning'|'danger'} variant
- * @param {string} title
+ * @param {'primary'|'secondary'} variant - primary is pink, secondary orange
+ * @param {string} title       - optional heading (alert-title text style)
+ * @param {React.ReactNode} icon - optional leading icon; UAT alerts have none
  * @param {() => void} onDismiss - renders a close button when provided
- * @param {React.ReactNode} icon - replaces the default variant icon
+ * @param {'status'|'alert'} role - use 'alert' only for urgent messages
  */
 export default function Alert({
-  variant = 'info',
+  variant = 'primary',
   title,
   icon,
   onDismiss,
+  role = 'status',
   className,
   children,
   ...props
 }) {
-  const DefaultIcon = icons[variant] ?? InfoIcon;
-  const tone = styles[variant] || styles.info;
-
   return (
-    <div
-      role={variant === 'danger' ? 'alert' : 'status'}
-      className={cx(styles.root, tone, className)}
-      {...props}
-    >
-      <span className={cx(styles.icon, tone)} aria-hidden="true">
-        {icon ?? <DefaultIcon />}
-      </span>
+    <div role={role} className={cx(styles.root, styles[variant] || styles.primary, className)} {...props}>
+      {icon && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
 
       <div className={styles.body}>
-        {title && <strong className={cx(styles.title, tone)}>{title}</strong>}
+        {title && <strong className={styles.title}>{title}</strong>}
         {children && <div className={styles.message}>{children}</div>}
       </div>
 

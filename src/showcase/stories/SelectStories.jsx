@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Select } from '@/components/ui';
+import { ElectricityIcon, GasIcon } from '@/components/icons';
 import { Grid, Hint, PropsTable, Story } from '../kit';
 
 const countryOptions = [
@@ -12,6 +13,27 @@ const countryOptions = [
   { value: 'jp', label: 'Japan' },
   { value: 'au', label: 'Australia', disabled: true },
 ];
+
+const accountOptions = [
+  { value: 'elec', label: 'Electricity, 1234567890', icon: <ElectricityIcon /> },
+  { value: 'gas', label: 'Gas, 0987654321', icon: <GasIcon /> },
+];
+
+function AccountSwitcher() {
+  const [account, setAccount] = useState('elec');
+  return (
+    <div style={{ maxWidth: '18rem' }}>
+      <Select
+        label="Choose different account:"
+        inverse
+        tone="accent"
+        options={accountOptions}
+        value={account}
+        onChange={setAccount}
+      />
+    </div>
+  );
+}
 
 export const heroControls = {
   size: { type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
@@ -41,6 +63,14 @@ export default function SelectStories() {
 
   return (
     <>
+      <Story
+        title="Account switcher"
+        description="UAT's 'Choose different account' on the brand header: tone=&quot;accent&quot; (pink value, icon and chevron), inverse label, and the selected option's fuel icon at the left."
+        surface="brand"
+      >
+        <AccountSwitcher />
+      </Story>
+
       <Story
         title="Default"
         description="A custom listbox, not the native select, so its menu and option states can be themed."

@@ -20,6 +20,7 @@ import styles from './Field.module.scss';
  *                                        e.g. PasswordInput's Show / Hide toggle
  * @param {React.ReactNode} footer      - content under the control, e.g. a
  *                                        "forgotten my password" Link
+ * @param {boolean} inverse - white label, for brand (purple) backgrounds
  */
 export default function Field({
   label,
@@ -34,6 +35,7 @@ export default function Field({
   className,
   labelAction,
   footer,
+  inverse = false,
   children,
 }) {
   const hasError = Boolean(error);
@@ -45,7 +47,7 @@ export default function Field({
       {label && labelAction ? (
         <div className={styles.labelRow}>
           <LabelTag
-            className={cx(styles.label, disabled && styles.disabled)}
+            className={cx(styles.label, disabled && styles.disabled, inverse && styles.inverse)}
             htmlFor={htmlFor}
           >
             {label}
@@ -59,7 +61,7 @@ export default function Field({
         </div>
       ) : label && (
         <LabelTag
-          className={cx(styles.label, disabled && styles.disabled)}
+          className={cx(styles.label, disabled && styles.disabled, inverse && styles.inverse)}
           htmlFor={htmlFor}
         >
           {label}

@@ -21,6 +21,10 @@
     cursor: not-allowed;
   }
 
+  &.inverse {
+    color: var(--semantic-input-input-label-inverse);
+  }
+
   span[data-required] {
     color: var(--semantic-input-input-error);
     margin-left: var(--global-spacing-xxs);

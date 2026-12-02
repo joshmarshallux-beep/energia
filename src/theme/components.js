@@ -49,6 +49,8 @@ export function createComponents(semantic) {
         iconSize: '1.5rem', // 24px
       },
     },
+    // UAT custom-dropdown chevron
+    chevronSize: '1.25rem', // 20px
     // variant="prominent": the sign-in field (UAT .form__input), 53px
     prominent: {
       height: '3.3125rem', // 53px
@@ -208,12 +210,24 @@ export function createComponents(semantic) {
       },
     },
 
+    // UAT .alert: 8px radius, 10px padding, 0 0 12px shadow
     alert: {
       radius: global.radii.md,
       borderWidth: global.borderWidths.thin,
-      padding: global.spacing.lg,
-      gap: global.spacing.md,
+      padding: '0.625rem', // 10px
+      gap: '0.625rem',
       iconSize: global.sizes.icon.lg,
+      closeSize: global.sizes.icon.md,
+      shadow: `0 0 12px ${global.alpha['black-30']}`,
+    },
+
+    // UAT .messagingblock
+    message: {
+      paddingY: global.spacing.lg, // 16px
+      paddingX: '0.625rem', // 10px
+      gap: global.spacing.lg, // 16px
+      closeSize: global.spacing.xxl, // 32px
+      closeShadow: '1px 1px 4px rgba(0, 0, 0, 0.25)',
     },
 
     modal: {
@@ -232,6 +246,9 @@ export function createComponents(semantic) {
       borderWidth: global.borderWidths.thin,
       padding: global.spacing.xs,
       maxHeight: '15rem',
+      // Select's menu attaches under the field, as UAT's select2 dropdown
+      attachedRadius: global.radii.sm,
+      optionPadding: '0.375rem', // 6px
       option: {
         radius: global.radii.sm,
         paddingX: global.spacing.md,

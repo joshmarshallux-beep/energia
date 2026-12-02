@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Field from '@/components/ui/field';
 import { useRevealMotion } from '@/hooks/useRevealMotion';
-import { CheckIcon, ChevronDownIcon } from '@/components/icons';
+import { ChevronDownIcon } from '@/components/icons';
 import { cx } from '@/lib/cx';
 import styles from './Select.module.scss';
 
@@ -24,9 +24,19 @@ function getNextEnabledIndex(options, from, direction) {
  * Select — a custom dropdown (not the native `<select>`), so its menu, hover
  * and selected states can be themed with the same tokens as everything else.
  *
- * @param {{value: string, label: string, disabled?: boolean}[]} options
+ * Styled to UAT's .base-form .custom-dropdown: the account form field with
+ * a 20px chevron, and a menu that attaches under the field.
+ * Figma: ◇ Select / Select.
+ *
+ * @param {{value: string, label: string, icon?: React.ReactNode, disabled?: boolean}[]} options
+ *        An option's icon shows at the left of the field when it is selected.
  * @param {string} value
  * @param {(value: string) => void} onChange
+ * @param {'default'|'accent'} tone - accent is UAT's account switcher: value,
+ *        icon and chevron in pink
+ * @param {React.ReactNode} iconLeft - icon at the left of the field; falls
+ *        back to the selected option's icon
+ * @param {boolean} inverse - white label, for brand (purple) backgrounds
  *
  * States: hover, focus, open, option-hover, option-selected, disabled, error.
  *
@@ -43,6 +53,9 @@ export default function Select({
   helperText,
   error,
   size = 'md',
+  tone = 'default',
+  iconLeft,
+  inverse = false,
   disabled = false,
   required = false,
   fullWidth = true,
@@ -170,13 +183,14 @@ export default function Select({
       as="span"
       describedById={describedById}
       className={className}
+      inverse={inverse}
     >
       <div className={styles.wrapper} ref={wrapperRef}>
         <button
           type="button"
           ref={triggerRef}
           id={selectId}
-          className={cx(styles.trigger, styles[size])}
+          className={cx(styles.trigger, styles[size], tone === 'accent' && styles.accent, open && styles.isOpen)}
           role="combobox"
           aria-haspopup="listbox"
           aria-expanded={open}
@@ -193,6 +207,11 @@ export default function Select({
           onKeyDown={handleKeyDown}
           {...props}
         >
+          {(iconLeft ?? selectedOption?.icon) && (
+            <span className={styles.icon} aria-hidden="true">
+              {iconLeft ?? selectedOption.icon}
+            </span>
+          )}
           <span className={cx(styles.value, !selectedOption && styles.placeholder)}>
             {selectedOption ? selectedOption.label : placeholder}
           </span>
@@ -223,8 +242,12 @@ export default function Select({
                 onMouseEnter={() => !option.disabled && setActiveIndex(index)}
                 onClick={() => selectIndex(index)}
               >
+                {option.icon && (
+                  <span className={styles.icon} aria-hidden="true">
+                    {option.icon}
+                  </span>
+                )}
                 {option.label}
-                {option.value === value && <CheckIcon />}
               </li>
             ))}
           </ul>

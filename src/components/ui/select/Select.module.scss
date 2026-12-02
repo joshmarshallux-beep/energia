@@ -32,8 +32,20 @@
   padding: 0 var(--components-field-sizes-lg-paddingX);
 }
 
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--semantic-input-input-icon);
+
+  svg {
+    width: var(--global-sizes-icon-md);
+    height: var(--global-sizes-icon-md);
+  }
+}
+
 .value {
   @include truncate;
+  flex: 1;
   color: var(--semantic-input-input-text);
 
   &.placeholder {
@@ -53,78 +65,81 @@
   }
 }
 
-.sm .chevron svg {
-  width: var(--components-field-sizes-sm-iconSize);
-  height: var(--components-field-sizes-sm-iconSize);
+.chevron svg {
+  width: var(--components-field-chevronSize);
+  height: var(--components-field-chevronSize);
 }
 
-.md .chevron svg {
-  width: var(--components-field-sizes-md-iconSize);
-  height: var(--components-field-sizes-md-iconSize);
+/* Account switcher (UAT .custom-dropdown on the brand header) */
+.accent {
+  .value,
+  .icon,
+  .chevron {
+    color: var(--semantic-input-input-value-accent);
+  }
 }
 
-.lg .chevron svg {
-  width: var(--components-field-sizes-lg-iconSize);
-  height: var(--components-field-sizes-lg-iconSize);
+.trigger:disabled {
+  .value,
+  .icon,
+  .chevron {
+    color: var(--semantic-input-input-text-disabled);
+  }
 }
 
-/* Opacity starts at 0 so the GSAP reveal does not flash the first frame. */
+/* The open field squares its bottom corners onto the menu */
+.isOpen {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* UAT select2 dropdown: attached under the field, white, square top
+   corners. Opacity starts at 0 so the GSAP reveal does not flash. */
 .menu {
-  @include glass-panel;
   position: absolute;
-  top: calc(100% + var(--global-spacing-xs));
+  top: 100%;
   left: 0;
   right: 0;
   z-index: var(--global-zIndex-dropdown);
   max-height: var(--components-menu-maxHeight);
   overflow-y: auto;
-  padding: var(--components-menu-padding);
   margin: 0;
+  padding: 0;
   list-style: none;
-  border-radius: var(--components-menu-radius);
+  background: var(--semantic-surface-surface-default);
+  border: var(--components-field-borderWidth) solid var(--semantic-input-input-border);
+  border-top: 0;
+  border-radius: 0 0 var(--components-menu-attachedRadius) var(--components-menu-attachedRadius);
   opacity: 0;
 }
 
+/* UAT highlights the active option in orange at 65% with white text; the text
+   stays dark here so it can be read (white on that orange is about 1.8:1). */
 .option {
+  @include text-style(body);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--global-spacing-sm);
-  padding: var(--components-menu-option-paddingY) var(--components-menu-option-paddingX);
-  @include text-style(body);
-  color: var(--semantic-colors-text-primary);
-  border-radius: var(--components-menu-option-radius);
+  padding: var(--components-menu-optionPadding);
+  color: var(--semantic-text-text-default);
   cursor: pointer;
-  transition:
-    background var(--semantic-motion-fast),
-    color var(--semantic-motion-fast);
 
   &[data-active='true'] {
-    background: var(--semantic-colors-state-hoverSurface);
+    background: var(--semantic-input-input-option-highlight);
   }
 
-  @include hover-surface;
-
   &[aria-selected='true'] {
-    background: var(--semantic-colors-state-selectedSurface);
-    color: var(--semantic-colors-state-selectedText);
     font-weight: var(--global-fontWeight-fontWeight-bold);
   }
 
   &[aria-disabled='true'] {
-    color: var(--semantic-colors-text-disabled);
+    color: var(--semantic-text-text-disabled);
     cursor: not-allowed;
-  }
-
-  svg {
-    width: var(--global-sizes-icon-md);
-    height: var(--global-sizes-icon-md);
-    flex-shrink: 0;
   }
 }
 
 .empty {
-  padding: var(--components-menu-option-paddingY) var(--components-menu-option-paddingX);
   @include text-style(body);
-  color: var(--semantic-colors-text-muted);
+  padding: var(--components-menu-optionPadding);
+  color: var(--semantic-text-text-disabled);
 }
