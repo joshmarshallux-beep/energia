@@ -18,6 +18,15 @@
   --components-button-focus-offset: 0.25rem;
   --components-button-focus-radius: 0.5rem;
   --components-button-focus-width: 2px;
+  --components-button-foreground-danger: #FFFFFF;
+  --components-button-foreground-disabled: #94A3B8;
+  --components-button-foreground-ghost: #52525B;
+  --components-button-foreground-ghostHover: #18181B;
+  --components-button-foreground-primary: #FFFFFF;
+  --components-button-foreground-secondary: #FFFFFF;
+  --components-button-foreground-tertiary: #AF195F;
+  --components-button-foreground-tertiaryHover: #D95892;
+  --components-button-foreground-tertiaryPressed: #D95892;
   --components-button-gap: 0.375rem;
   --components-button-loading-dotSize: 0.5rem;
   --components-button-loading-gap: 0.375rem;

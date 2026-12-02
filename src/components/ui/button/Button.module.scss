@@ -33,7 +33,7 @@
   &:disabled:not([aria-busy='true']) {
     background: var(--semantic-button-button-disabled);
     border-color: var(--semantic-button-button-disabled);
-    color: var(--semantic-text-text-on-colour-disabled);
+    color: var(--components-button-foreground-disabled);
   }
 
   &[aria-busy='true'] {
@@ -80,9 +80,8 @@
 @mixin solid($role) {
   background: var(--semantic-button-button-#{$role});
   border-color: var(--semantic-button-button-#{$role});
-  // UAT draws filled button labels in pure white, so this reads
-  // text-on-brand rather than the Figma text-on-colour (neutral-50).
-  color: var(--semantic-text-text-on-brand);
+  // Pure white, as UAT draws filled labels (button/foreground/<role>)
+  color: var(--components-button-foreground-#{$role});
 
   &:hover:not(:disabled),
   &[aria-busy='true'] {
@@ -102,34 +101,37 @@
 // Energia "Ghost CTA": pink outline, lighter on hover, pale fill when pressed
 .tertiary {
   background: transparent;
-  color: var(--semantic-button-button-tertiary);
+  color: var(--components-button-foreground-tertiary);
   border-color: var(--semantic-button-button-tertiary);
 
   &:hover:not(:disabled) {
-    color: var(--semantic-button-button-tertiary-hover);
+    color: var(--components-button-foreground-tertiaryHover);
     border-color: var(--semantic-button-button-tertiary-hover);
   }
 
   &:active:not(:disabled) {
     background: var(--semantic-button-button-tertiary-pressed-fill);
     border-color: var(--semantic-button-button-tertiary-pressed);
-    color: var(--semantic-button-button-tertiary-pressed);
+    color: var(--components-button-foreground-tertiaryPressed);
   }
 
   // Disabled keeps the outline, in grey
   &:disabled:not([aria-busy='true']) {
     background: var(--semantic-button-button-tertiary-disabled);
     border-color: var(--semantic-text-text-on-colour-disabled);
-    color: var(--semantic-text-text-on-colour-disabled);
+    color: var(--components-button-foreground-disabled);
   }
 }
 
 .ghost {
   background: transparent;
-  color: var(--semantic-colors-text-secondary);
+  color: var(--components-button-foreground-ghost);
   border-color: transparent;
 
-  @include hover-surface;
+  @include hover {
+    background: var(--semantic-colors-state-hoverSurface);
+    color: var(--components-button-foreground-ghostHover);
+  }
 
   &:active:not(:disabled) {
     background: var(--semantic-colors-state-activeSurface);
@@ -138,7 +140,7 @@
 
 .danger {
   background: var(--semantic-colors-feedback-danger-solid);
-  color: var(--semantic-colors-feedback-danger-onSolid);
+  color: var(--components-button-foreground-danger);
   border-color: var(--semantic-colors-feedback-danger-solid);
 
   &:hover:not(:disabled),
