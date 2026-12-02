@@ -8,6 +8,23 @@
  * change the `brand` colour ramp below. Everything else derives from it
  * through semantic.js.
  */
+
+const GRID_GUTTER = 15;
+const GRID_MARGIN = 20;
+
+/** One fixed-container grid tier: the column width is derived, not typed in. */
+function gridTier(minWidth, columns, container) {
+  const columnWidth = (container - 2 * GRID_MARGIN - (columns - 1) * GRID_GUTTER) / columns;
+  return {
+    minWidth: `${minWidth}px`,
+    columns,
+    gutter: `${GRID_GUTTER}px`,
+    margin: `${GRID_MARGIN}px`,
+    container: `${container}px`,
+    columnWidth: `${Math.round(columnWidth * 100) / 100}px`,
+  };
+}
+
 export const global = {
   colors: {
     // Absolute
@@ -243,6 +260,25 @@ export const global = {
   breakpoint: {
     'breakpoint-lg': '1024.98px',
     'breakpoint-xl': '1199.98px',
+  },
+
+  /*
+   * Layout grid, from UAT's Bootstrap 5 grid. UAT's root font size is 10px,
+   * so Bootstrap's 1.5rem gutter renders as 15px; UAT also overrides the
+   * container padding to 20px. Columns are this library's choice (4 on
+   * mobile, 6 on tablet, 12 above), not Bootstrap's 12 everywhere.
+   *
+   * Mobile is fluid on the site (0–767px, 20px margins). Its `container` is
+   * the 375px design width instead, so Figma can draw every breakpoint as one
+   * centred grid whose values switch by variable mode (Figma Grid collection,
+   * ✦ Grids page). Primitives mirror these as `grid/<bp>/<prop>`.
+   */
+  grid: {
+    xs: gridTier(0, 4, 375),
+    md: gridTier(768, 6, 720),
+    lg: gridTier(992, 12, 960),
+    xl: gridTier(1200, 12, 1140),
+    xxl: gridTier(1400, 12, 1320),
   },
 
   // Alpha values used for overlays and translucent states
