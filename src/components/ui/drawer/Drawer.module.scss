@@ -44,7 +44,7 @@
 }
 
 .title {
-  @include text-style(title-modal);
+  @include text-style(heading-4);
   color: var(--semantic-colors-text-primary);
   margin: 0;
 }
