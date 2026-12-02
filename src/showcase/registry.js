@@ -30,6 +30,12 @@ export const registry = [
     summary: 'The three-layer token system: colour, type, spacing and radii.',
   },
   {
+    slug: 'icons',
+    name: 'Icons',
+    category: 'Foundations',
+    summary: 'The Energia icon set, plus the login, social and fuel icons, matching the Figma Icons page.',
+  },
+  {
     slug: 'motion',
     name: 'Motion & materials',
     category: 'Foundations',
@@ -42,17 +48,16 @@ export const registry = [
     summary: 'A live square of every shader built in the shader lab.',
   },
   {
-    slug: 'icons',
-    name: 'Icons',
-    category: 'Foundations',
-    summary: 'The Energia icon set: 39 filled glyphs matching the Figma Icons page.',
-  },
-
-  {
     slug: 'button',
     name: 'Button',
     category: 'Actions',
-    summary: 'Five variants across three sizes, with loading and icon layouts.',
+    summary: 'UAT buttons: primary, secondary, tertiary and the inverse pair for brand backgrounds, in three sizes and a pill shape.',
+  },
+  {
+    slug: 'link',
+    name: 'Link',
+    category: 'Actions',
+    summary: 'Inline text links: default, subtle, inverse and the orange accent.',
   },
   {
     slug: 'spinner',
@@ -60,7 +65,6 @@ export const registry = [
     category: 'Actions',
     summary: 'Indeterminate loading indicator that inherits currentColor.',
   },
-
   {
     slug: 'field',
     name: 'Field',
@@ -71,13 +75,13 @@ export const registry = [
     slug: 'input',
     name: 'Input',
     category: 'Forms',
-    summary: 'Single-line text field with label, helper text and validation.',
+    summary: 'UAT text field: the account form style and the prominent sign-in style.',
   },
   {
     slug: 'password-input',
     name: 'PasswordInput',
     category: 'Forms',
-    summary: 'Password field with a padlock icon and a Show / Hide toggle, from the One Account login.',
+    summary: 'Password field with a padlock icon and a Show / Hide toggle.',
   },
   {
     slug: 'textarea',
@@ -86,16 +90,16 @@ export const registry = [
     summary: 'Multi-line text field sharing the Input surface exactly.',
   },
   {
+    slug: 'select',
+    name: 'Select',
+    category: 'Forms',
+    summary: 'UAT dropdown with an attached menu; the accent tone is the account switcher.',
+  },
+  {
     slug: 'searchbar',
     name: 'SearchBar',
     category: 'Forms',
     summary: 'A search-shaped Input with clear button and Enter to search.',
-  },
-  {
-    slug: 'select',
-    name: 'Select',
-    category: 'Forms',
-    summary: 'Custom dropdown listbox with full keyboard support.',
   },
   {
     slug: 'checkbox',
@@ -123,34 +127,15 @@ export const registry = [
   },
   {
     slug: 'toggle-group',
-    name: 'Toggle Group',
+    name: 'ToggleGroup',
     category: 'Forms',
-    summary: 'Segmented mutually exclusive buttons.',
-  },
-
-  {
-    slug: 'avatar',
-    name: 'Avatar',
-    category: 'Data display',
-    summary: 'User or entity image with an initials fallback and status dot.',
-  },
-  {
-    slug: 'avatar-group',
-    name: 'Avatar Group',
-    category: 'Data display',
-    summary: 'Stacked avatars with an overflow +N indicator.',
-  },
-  {
-    slug: 'badge',
-    name: 'Badge',
-    category: 'Data display',
-    summary: 'Small count or status indicator overlaid on another element.',
+    summary: 'UAT filter chips, e.g. the year filter, for light and brand backgrounds.',
   },
   {
     slug: 'card',
     name: 'Card',
     category: 'Data display',
-    summary: 'Surfaces for grouping content, with image, glass and interactive variants.',
+    summary: 'Surfaces for grouping content, including the My Details section card and the login panel.',
   },
   {
     slug: 'detail-list',
@@ -159,16 +144,40 @@ export const registry = [
     summary: 'Label and value pairs in a grid, from My Details.',
   },
   {
-    slug: 'tag',
-    name: 'Tag',
+    slug: 'table',
+    name: 'Table',
     category: 'Data display',
-    summary: 'Compact status and category labels in six variants.',
+    summary: 'UAT bills table with a filter toolbar and unread rows.',
+  },
+  {
+    slug: 'badge',
+    name: 'Badge',
+    category: 'Data display',
+    summary: 'UAT count badge that sits on the corner of an icon.',
   },
   {
     slug: 'accordion',
     name: 'Accordion',
     category: 'Data display',
     summary: 'Collapsible sections that expand to their content height.',
+  },
+  {
+    slug: 'avatar',
+    name: 'Avatar',
+    category: 'Data display',
+    summary: 'User or entity image with an initials fallback and status dot.',
+  },
+  {
+    slug: 'avatar-group',
+    name: 'AvatarGroup',
+    category: 'Data display',
+    summary: 'Stacked avatars with an overflow +N indicator.',
+  },
+  {
+    slug: 'tag',
+    name: 'Tag',
+    category: 'Data display',
+    summary: 'Compact status and category labels in six variants.',
   },
   {
     slug: 'divider',
@@ -183,14 +192,8 @@ export const registry = [
     summary: 'Pulsing placeholder shapes for content that is still loading.',
   },
   {
-    slug: 'table',
-    name: 'Table',
-    category: 'Data display',
-    summary: 'Data table with sortable column headers and striped rows.',
-  },
-  {
     slug: 'empty-state',
-    name: 'Empty State',
+    name: 'EmptyState',
     category: 'Data display',
     summary: 'Placeholder with icon, message and CTA for empty lists.',
   },
@@ -206,18 +209,23 @@ export const registry = [
     category: 'Data display',
     summary: 'Multi-step wizard indicator showing progress through a sequence.',
   },
-
   {
     slug: 'alert',
     name: 'Alert',
     category: 'Feedback',
-    summary: 'Inline messages in the four feedback families.',
+    summary: 'UAT inline notices in pink and orange, with an optional title and close.',
   },
   {
-    slug: 'modal',
-    name: 'Modal',
+    slug: 'message-bar',
+    name: 'MessageBar',
     category: 'Feedback',
-    summary: 'Portalled dialog with focus trap, scroll lock and Escape.',
+    summary: 'UAT site-wide pink message under the header.',
+  },
+  {
+    slug: 'toast',
+    name: 'Toast',
+    category: 'Feedback',
+    summary: 'Transient auto-dismissing notification messages.',
   },
   {
     slug: 'tooltip',
@@ -226,12 +234,23 @@ export const registry = [
     summary: 'Short label on hover and keyboard focus, in four placements.',
   },
   {
-    slug: 'toast',
-    name: 'Toast',
-    category: 'Feedback',
-    summary: 'Transient auto-dismissing notification messages.',
+    slug: 'tabs',
+    name: 'Tabs',
+    category: 'Navigation',
+    summary: 'UAT folder tabs, plus the underline and pill styles.',
   },
-
+  {
+    slug: 'side-nav',
+    name: 'SideNav',
+    category: 'Navigation',
+    summary: 'Section menu beside page content, from My Details.',
+  },
+  {
+    slug: 'link-row',
+    name: 'LinkRow',
+    category: 'Navigation',
+    summary: 'Summary link on brand backgrounds, from the mobile billing dashboard.',
+  },
   {
     slug: 'breadcrumb',
     name: 'Breadcrumb',
@@ -245,15 +264,14 @@ export const registry = [
     summary: 'Page navigation with ellipsis for long lists.',
   },
   {
-    slug: 'tabs',
-    name: 'Tabs',
-    category: 'Navigation',
-    summary: 'Two variants with a single indicator that travels between tabs.',
+    slug: 'modal',
+    name: 'Modal',
+    category: 'Overlay',
+    summary: 'UAT dialog in three widths; a bottom sheet below 1025px.',
   },
-
   {
     slug: 'dropdown-menu',
-    name: 'Dropdown Menu',
+    name: 'DropdownMenu',
     category: 'Overlay',
     summary: 'Contextual action list triggered by a button.',
   },
@@ -271,22 +289,15 @@ export const registry = [
   },
   {
     slug: 'command-palette',
-    name: 'Command Palette',
+    name: 'CommandPalette',
     category: 'Overlay',
     summary: '⌘K search and action bar with keyboard navigation.',
   },
-
   {
     slug: 'header',
     name: 'Header',
     category: 'Layout',
     summary: 'One Account top bar: logo, icon links, Rewards, More and notifications.',
-  },
-  {
-    slug: 'footer',
-    name: 'Footer',
-    category: 'Layout',
-    summary: 'One Account footer: legal links, rating slot, social icons and copyright.',
   },
   {
     slug: 'tab-bar',
@@ -295,22 +306,10 @@ export const registry = [
     summary: 'Mobile bottom navigation that replaces the header links below 992px.',
   },
   {
-    slug: 'link-row',
-    name: 'LinkRow',
-    category: 'Navigation',
-    summary: 'Summary link on brand backgrounds, from the mobile billing dashboard.',
-  },
-  {
-    slug: 'side-nav',
-    name: 'SideNav',
-    category: 'Navigation',
-    summary: 'Section menu beside page content, from My Details.',
-  },
-  {
-    slug: 'link',
-    name: 'Link',
-    category: 'Navigation',
-    summary: 'Inline text link: default, subtle and inverse, from the One Account login.',
+    slug: 'footer',
+    name: 'Footer',
+    category: 'Layout',
+    summary: 'One Account footer: legal links, rating slot, social icons and copyright.',
   },
   {
     slug: 'content-blocks',

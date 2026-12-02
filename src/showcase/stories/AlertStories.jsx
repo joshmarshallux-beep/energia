@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Alert, Button, MessageBar } from '@/components/ui';
+import { Alert, Button } from '@/components/ui';
 import { PropsTable, Stack, Story } from '../kit';
 
 export const heroControls = {
@@ -23,7 +23,6 @@ export function Hero({ variant, title, dismissible }) {
 
 export default function AlertStories() {
   const [visible, setVisible] = useState(true);
-  const [barVisible, setBarVisible] = useState(true);
 
   return (
     <>
@@ -49,23 +48,6 @@ export default function AlertStories() {
         )}
       </Story>
 
-      <Story
-        title="MessageBar"
-        description="The site-wide message under the header (UAT .messagingblock). Separate component: MessageBar."
-        padding="none"
-      >
-        {barVisible ? (
-          <MessageBar onDismiss={() => setBarVisible(false)}>
-            Planned maintenance on Sunday from 2am to 6am. Some services may be unavailable.
-          </MessageBar>
-        ) : (
-          <div style={{ padding: '1rem' }}>
-            <Button variant="tertiary" size="sm" onClick={() => setBarVisible(true)}>
-              Show message again
-            </Button>
-          </div>
-        )}
-      </Story>
 
       <PropsTable
         rows={[

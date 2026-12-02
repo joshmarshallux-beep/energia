@@ -26,6 +26,7 @@ import * as input from './stories/InputStories';
 import * as link from './stories/LinkStories';
 import * as linkRow from './stories/LinkRowStories';
 import * as passwordInput from './stories/PasswordInputStories';
+import * as messageBar from './stories/MessageBarStories';
 import * as modal from './stories/ModalStories';
 import * as motion from './stories/MotionStories';
 import * as webgl from './stories/WebGLStories';
@@ -99,6 +100,7 @@ const modulesBySlug = {
   stepper,
 
   alert,
+  'message-bar': messageBar,
   modal,
   tooltip,
   toast,
