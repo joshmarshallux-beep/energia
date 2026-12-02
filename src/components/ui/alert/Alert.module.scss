@@ -41,12 +41,12 @@
 }
 
 .title {
-  @include text-style(alert-title);
+  @include text-style(heading-5);
   color: var(--semantic-alert-alert-title);
 }
 
 .message {
-  @include text-style(alert-body);
+  @include text-style(body-small);
 }
 
 .dismiss {

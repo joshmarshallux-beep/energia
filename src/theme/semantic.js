@@ -105,20 +105,19 @@ const shared = {
     'heading-2': textStyle('main', 32, 'bold', 1.28), // h2
     'heading-3': textStyle('main', 26, 'bold', 1.35), // h3
     'heading-4': textStyle('main', 24, 'bold', 1.35), // h4
-    'heading-5': textStyle('main', 20, 'bold', 1.38), // h5
-    'heading-6': textStyle('main', 11, 'bold', 1.36), // h6
-    // Titles
-    'title-section': textStyle('main', 32, 'regular', '40px', '-0.96px'), // .mini-card-listing-block__title
-    'alert-title': textStyle('main', 22, 'bold', '28px', '0px'), // .alert__title (UAT: Locator-Regular, bold)
-    'title-modal': textStyle('body', 24, 'bold', '36px'), // .modal-title
-    'title-card': textStyle('body', 20, 'bold', '32px', '-0.2px'), // .mini-card-block__title
-    'title-card-header': textStyle('body', 18, 'bold', 1.29), // .card .card-header .card-title
+    'heading-5': textStyle('main', 22, 'bold', '28px', '0px'), // .alert__title (UAT: Locator-Regular, bold); 15/20 below 1025px
+    'heading-6': textStyle('main', 20, 'bold', 1.38), // UAT h5
     // Body (Nunito)
     'body-large': textStyle('body', 20, 'regular', 1.36), // .text-large
     'body-paragraph': textStyle('body', 18, 'regular', 1.33), // .paragraph
     body: textStyle('body', 16, 'regular', 1.5), // body
     'body-small': textStyle('body', 14, 'regular', 1.5), // .text-small
-    'alert-body': textStyle('body', 14, 'regular', '20px', '0px'), // .alert__description
+    // Bold body: the same sizes and line heights as the four styles above,
+    // in Nunito Bold, for emphasis inside body copy. Not separate UAT styles.
+    'body-large-bold': textStyle('body', 20, 'bold', 1.36),
+    'body-paragraph-bold': textStyle('body', 18, 'bold', 1.33),
+    'body-bold': textStyle('body', 16, 'bold', 1.5),
+    'body-small-bold': textStyle('body', 14, 'bold', 1.5),
     // Forms (Nunito)
     label: textStyle('body', 16, 'bold', 1.2), // .form__input-wrapper label
     input: textStyle('body', 15, 'bold', '22px'), // .base-form .input
@@ -133,9 +132,8 @@ const shared = {
     'button-small': textStyle('body', 14, 'bold', '20px'), // small .btn (View)
     filter: textStyle('body', 14, 'bold', '19.2px', '-0.14px'), // .filter--primary / --white (year chips)
     link: textStyle('body', 15, 'regular', 1.27), // .hyper-link (footer links)
-    'link-strong': textStyle('body', 16, 'bold', '24px'), // .login-register-link, .login-resources-link
+    // link-strong (16 bold) is body-bold; this is the 14px login link
     'link-strong-small': textStyle('body', 14, 'bold', '21px'), // .link--secondary.bold
-    breadcrumb: textStyle('body', 14, 'regular', 1.4), // .breadcrumbs
     'table-header': textStyle('body', 14, 'bold', 1.2, '-0.14px'), // .table th
     caption: textStyle('body', 11, 'bold', '14px'), // .nav-link__title (mobile bottom nav)
     badge: textStyle('body', 12, 'bold', '18px'), // .icon-bell::after (notification count)
@@ -302,10 +300,13 @@ const shared = {
     'input-surface-disabled': global.neutral['neutral-100'],
     'input-border': global.neutral['neutral-300'],
     'input-border-prominent': global.tertiary['tertiary-1']['400'],
+    // Hover, focus, label and error follow UAT's .form__input-wrapper inputs:
+    // --eg-primary2-700 border on hover and outline on focus, #333 label, and
+    // --eg-misc-validation for errors.
     'input-border-hover': global.primary['pink-extended']['pink-700'],
     'input-border-focus': global.primary['pink-extended']['pink-700'],
     'input-border-error': global.primary.misc['misc-validation'],
-    'input-label': global.tertiary['tertiary-1']['900'],
+    'input-label': global.tertiary['tertiary-1'][900],
     'input-text': global.neutral['neutral-800'],
     // UAT leaves placeholders to the browser (#757575); tertiary-1 600 is the
     // nearest palette grey.
@@ -571,10 +572,10 @@ export const semantic = light;
 export const textStyleResponsive = {
   [global.breakpoint['breakpoint-xl']]: {
     display: { size: global.fontSize['fontSize-42'], lineHeight: '50px', letterSpacing: '-1.26px' },
-    'title-section': { size: global.fontSize['fontSize-24'], lineHeight: '30px', letterSpacing: '-0.72px' },
-    'title-card': { size: global.fontSize['fontSize-16'], lineHeight: '24px', letterSpacing: '-0.16px' },
     'body-large': { size: global.fontSize['fontSize-16'] },
+    'body-large-bold': { size: global.fontSize['fontSize-16'] },
     body: { size: global.fontSize['fontSize-18'] },
+    'body-bold': { size: global.fontSize['fontSize-18'] },
     // .radio--custom label inherits the body size.
     option: { size: global.fontSize['fontSize-18'] },
   },
@@ -583,8 +584,12 @@ export const textStyleResponsive = {
     'heading-2': { size: global.fontSize['fontSize-22'], lineHeight: 1.27 },
     'heading-3': { size: global.fontSize['fontSize-18'] },
     'heading-4': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
-    'heading-5': { size: global.fontSize['fontSize-14'] },
+    // Not on UAT (.alert__title stays 22px): stepped down so heading-5 keeps
+    // its place between heading-4 and heading-6 on smaller screens.
+    'heading-5': { size: global.fontSize['fontSize-15'], lineHeight: '20px' },
+    'heading-6': { size: global.fontSize['fontSize-14'] },
     'body-paragraph': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
+    'body-paragraph-bold': { size: global.fontSize['fontSize-16'], lineHeight: 1.38 },
     accordion: { size: global.fontSize['fontSize-16'] },
   },
 };

@@ -69,7 +69,7 @@
 }
 
 .title {
-  @include text-style(title-card-header);
+  @include text-style(body-paragraph-bold);
   color: var(--semantic-colors-text-primary);
 }
 
@@ -117,7 +117,7 @@
 }
 
 .sectionTitle {
-  @include text-style(title-card-header);
+  @include text-style(body-paragraph-bold);
   flex: 1;
   min-width: 0;
   margin: 0;

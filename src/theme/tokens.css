@@ -674,16 +674,6 @@
   --semantic-textStyle-accordion-lineHeight: 1.5;
   --semantic-textStyle-accordion-size: 18px;
   --semantic-textStyle-accordion-weight: 700;
-  --semantic-textStyle-alert-body-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-alert-body-letterSpacing: 0px;
-  --semantic-textStyle-alert-body-lineHeight: 20px;
-  --semantic-textStyle-alert-body-size: 14px;
-  --semantic-textStyle-alert-body-weight: 400;
-  --semantic-textStyle-alert-title-family: Locator-Bold, Locator, var(--font-roboto), Roboto, system-ui, sans-serif;
-  --semantic-textStyle-alert-title-letterSpacing: 0px;
-  --semantic-textStyle-alert-title-lineHeight: 28px;
-  --semantic-textStyle-alert-title-size: 22px;
-  --semantic-textStyle-alert-title-weight: 700;
   --semantic-textStyle-badge-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-badge-letterSpacing: normal;
   --semantic-textStyle-badge-lineHeight: 18px;
@@ -694,7 +684,17 @@
   --semantic-textStyle-banner-text-lineHeight: 32px;
   --semantic-textStyle-banner-text-size: 20px;
   --semantic-textStyle-banner-text-weight: 400;
+  --semantic-textStyle-body-bold-family: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --semantic-textStyle-body-bold-letterSpacing: normal;
+  --semantic-textStyle-body-bold-lineHeight: 1.5;
+  --semantic-textStyle-body-bold-size: 16px;
+  --semantic-textStyle-body-bold-weight: 700;
   --semantic-textStyle-body-family: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --semantic-textStyle-body-large-bold-family: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --semantic-textStyle-body-large-bold-letterSpacing: normal;
+  --semantic-textStyle-body-large-bold-lineHeight: 1.36;
+  --semantic-textStyle-body-large-bold-size: 20px;
+  --semantic-textStyle-body-large-bold-weight: 700;
   --semantic-textStyle-body-large-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-body-large-letterSpacing: normal;
   --semantic-textStyle-body-large-lineHeight: 1.36;
@@ -702,23 +702,28 @@
   --semantic-textStyle-body-large-weight: 400;
   --semantic-textStyle-body-letterSpacing: normal;
   --semantic-textStyle-body-lineHeight: 1.5;
+  --semantic-textStyle-body-paragraph-bold-family: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --semantic-textStyle-body-paragraph-bold-letterSpacing: normal;
+  --semantic-textStyle-body-paragraph-bold-lineHeight: 1.33;
+  --semantic-textStyle-body-paragraph-bold-size: 18px;
+  --semantic-textStyle-body-paragraph-bold-weight: 700;
   --semantic-textStyle-body-paragraph-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-body-paragraph-letterSpacing: normal;
   --semantic-textStyle-body-paragraph-lineHeight: 1.33;
   --semantic-textStyle-body-paragraph-size: 18px;
   --semantic-textStyle-body-paragraph-weight: 400;
   --semantic-textStyle-body-size: 16px;
+  --semantic-textStyle-body-small-bold-family: var(--font-nunito), Nunito, system-ui, sans-serif;
+  --semantic-textStyle-body-small-bold-letterSpacing: normal;
+  --semantic-textStyle-body-small-bold-lineHeight: 1.5;
+  --semantic-textStyle-body-small-bold-size: 14px;
+  --semantic-textStyle-body-small-bold-weight: 700;
   --semantic-textStyle-body-small-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-body-small-letterSpacing: normal;
   --semantic-textStyle-body-small-lineHeight: 1.5;
   --semantic-textStyle-body-small-size: 14px;
   --semantic-textStyle-body-small-weight: 400;
   --semantic-textStyle-body-weight: 400;
-  --semantic-textStyle-breadcrumb-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-breadcrumb-letterSpacing: normal;
-  --semantic-textStyle-breadcrumb-lineHeight: 1.4;
-  --semantic-textStyle-breadcrumb-size: 14px;
-  --semantic-textStyle-breadcrumb-weight: 400;
   --semantic-textStyle-button-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-button-letterSpacing: normal;
   --semantic-textStyle-button-lineHeight: 20px;
@@ -780,14 +785,14 @@
   --semantic-textStyle-heading-4-size: 24px;
   --semantic-textStyle-heading-4-weight: 700;
   --semantic-textStyle-heading-5-family: Locator-Bold, Locator, var(--font-roboto), Roboto, system-ui, sans-serif;
-  --semantic-textStyle-heading-5-letterSpacing: normal;
-  --semantic-textStyle-heading-5-lineHeight: 1.38;
-  --semantic-textStyle-heading-5-size: 20px;
+  --semantic-textStyle-heading-5-letterSpacing: 0px;
+  --semantic-textStyle-heading-5-lineHeight: 28px;
+  --semantic-textStyle-heading-5-size: 22px;
   --semantic-textStyle-heading-5-weight: 700;
   --semantic-textStyle-heading-6-family: Locator-Bold, Locator, var(--font-roboto), Roboto, system-ui, sans-serif;
   --semantic-textStyle-heading-6-letterSpacing: normal;
-  --semantic-textStyle-heading-6-lineHeight: 1.36;
-  --semantic-textStyle-heading-6-size: 11px;
+  --semantic-textStyle-heading-6-lineHeight: 1.38;
+  --semantic-textStyle-heading-6-size: 20px;
   --semantic-textStyle-heading-6-weight: 700;
   --semantic-textStyle-icon-list-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-icon-list-letterSpacing: normal;
@@ -828,16 +833,11 @@
   --semantic-textStyle-link-row-title-size: 16px;
   --semantic-textStyle-link-row-title-weight: 700;
   --semantic-textStyle-link-size: 15px;
-  --semantic-textStyle-link-strong-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-link-strong-letterSpacing: normal;
-  --semantic-textStyle-link-strong-lineHeight: 24px;
-  --semantic-textStyle-link-strong-size: 16px;
   --semantic-textStyle-link-strong-small-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-link-strong-small-letterSpacing: normal;
   --semantic-textStyle-link-strong-small-lineHeight: 21px;
   --semantic-textStyle-link-strong-small-size: 14px;
   --semantic-textStyle-link-strong-small-weight: 700;
-  --semantic-textStyle-link-strong-weight: 700;
   --semantic-textStyle-link-weight: 400;
   --semantic-textStyle-nav-family: var(--font-nunito), Nunito, system-ui, sans-serif;
   --semantic-textStyle-nav-letterSpacing: normal;
@@ -859,48 +859,26 @@
   --semantic-textStyle-table-header-lineHeight: 1.2;
   --semantic-textStyle-table-header-size: 14px;
   --semantic-textStyle-table-header-weight: 700;
-  --semantic-textStyle-title-card-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-title-card-header-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-title-card-header-letterSpacing: normal;
-  --semantic-textStyle-title-card-header-lineHeight: 1.29;
-  --semantic-textStyle-title-card-header-size: 18px;
-  --semantic-textStyle-title-card-header-weight: 700;
-  --semantic-textStyle-title-card-letterSpacing: -0.2px;
-  --semantic-textStyle-title-card-lineHeight: 32px;
-  --semantic-textStyle-title-card-size: 20px;
-  --semantic-textStyle-title-card-weight: 700;
-  --semantic-textStyle-title-modal-family: var(--font-nunito), Nunito, system-ui, sans-serif;
-  --semantic-textStyle-title-modal-letterSpacing: normal;
-  --semantic-textStyle-title-modal-lineHeight: 36px;
-  --semantic-textStyle-title-modal-size: 24px;
-  --semantic-textStyle-title-modal-weight: 700;
-  --semantic-textStyle-title-section-family: Locator-Bold, Locator, var(--font-roboto), Roboto, system-ui, sans-serif;
-  --semantic-textStyle-title-section-letterSpacing: -0.96px;
-  --semantic-textStyle-title-section-lineHeight: 40px;
-  --semantic-textStyle-title-section-size: 32px;
-  --semantic-textStyle-title-section-weight: 400;
 }
 
 @media (max-width: 1199.98px) {
   :root {
+    --semantic-textStyle-body-bold-size: 18px;
+    --semantic-textStyle-body-large-bold-size: 16px;
     --semantic-textStyle-body-large-size: 16px;
     --semantic-textStyle-body-size: 18px;
     --semantic-textStyle-display-letterSpacing: -1.26px;
     --semantic-textStyle-display-lineHeight: 50px;
     --semantic-textStyle-display-size: 42px;
     --semantic-textStyle-option-size: 18px;
-    --semantic-textStyle-title-card-letterSpacing: -0.16px;
-    --semantic-textStyle-title-card-lineHeight: 24px;
-    --semantic-textStyle-title-card-size: 16px;
-    --semantic-textStyle-title-section-letterSpacing: -0.72px;
-    --semantic-textStyle-title-section-lineHeight: 30px;
-    --semantic-textStyle-title-section-size: 24px;
   }
 }
 
 @media (max-width: 1024.98px) {
   :root {
     --semantic-textStyle-accordion-size: 16px;
+    --semantic-textStyle-body-paragraph-bold-lineHeight: 1.38;
+    --semantic-textStyle-body-paragraph-bold-size: 16px;
     --semantic-textStyle-body-paragraph-lineHeight: 1.38;
     --semantic-textStyle-body-paragraph-size: 16px;
     --semantic-textStyle-heading-1-lineHeight: 1.29;
@@ -910,6 +888,8 @@
     --semantic-textStyle-heading-3-size: 18px;
     --semantic-textStyle-heading-4-lineHeight: 1.38;
     --semantic-textStyle-heading-4-size: 16px;
-    --semantic-textStyle-heading-5-size: 14px;
+    --semantic-textStyle-heading-5-lineHeight: 20px;
+    --semantic-textStyle-heading-5-size: 15px;
+    --semantic-textStyle-heading-6-size: 14px;
   }
 }

@@ -102,7 +102,7 @@ $sheet: 1024.98px;
 }
 
 .title {
-  @include text-style(title-modal);
+  @include text-style(heading-4);
   margin: 0;
   color: var(--semantic-modal-modal-title);
 }

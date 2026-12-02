@@ -15,7 +15,7 @@
 }
 
 .title {
-  @include text-style(title-section);
+  @include text-style(heading-2);
   margin: 0;
   color: var(--semantic-content-section-title);
 }
@@ -50,7 +50,7 @@
 }
 
 .question {
-  @include text-style(title-card);
+  @include text-style(body-large-bold);
   color: var(--semantic-content-faq-text);
 }
 

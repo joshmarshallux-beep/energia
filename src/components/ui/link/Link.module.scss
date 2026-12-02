@@ -16,7 +16,7 @@
 }
 
 .default {
-  @include text-style(link-strong);
+  @include text-style(body-bold);
   color: var(--semantic-link-link-default);
   text-decoration: underline;
 
@@ -44,7 +44,7 @@
 }
 
 .inverse {
-  @include text-style(link-strong);
+  @include text-style(body-bold);
   color: var(--semantic-link-link-inverse);
   text-decoration: underline dotted;
   text-decoration-thickness: 2px;
