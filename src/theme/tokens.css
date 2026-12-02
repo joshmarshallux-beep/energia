@@ -623,6 +623,8 @@
     --semantic-textStyle-heading-3-size: 18px;
     --semantic-textStyle-heading-4-lineHeight: 1.38;
     --semantic-textStyle-heading-4-size: 16px;
+    --semantic-textStyle-heading-5-lineHeight: 20px;
+    --semantic-textStyle-heading-5-size: 15px;
     --semantic-textStyle-heading-6-size: 14px;
   }
 }
